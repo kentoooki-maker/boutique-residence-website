@@ -64,4 +64,27 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
+
+    // 3. CVR計測 — 主要CTAクリックとフォーム送信を GA4 イベントとして送信
+    function brcoTrack(name, params) {
+        if (typeof gtag === 'function') { gtag('event', name, params || {}); }
+    }
+    window.brcoTrack = brcoTrack;
+
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-cta]');
+        if (!el) return;
+        brcoTrack('cta_click', {
+            cta_id: el.getAttribute('data-cta'),
+            page_path: location.pathname,
+            link_url: el.getAttribute('href') || ''
+        });
+    });
+
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            brcoTrack('mail_click', { page_path: location.pathname });
+        });
+    });
+
 });
