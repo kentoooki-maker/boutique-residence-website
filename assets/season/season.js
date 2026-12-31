@@ -4,8 +4,10 @@
 const SEASON = {
   from: '2026-12-31T00:00:00+09:00', to: '2027-01-08T00:00:00+09:00', // 日本時間の1月7日の終わりまで
   countries: ['JP'], zones: ['Asia/Tokyo'], // zones は国が分からないときに端末の時間帯で見分けるため
+  // ほかの国の方には小さなボタンを出し、選んだ方にだけ同じものを見せる。[見る, 元に戻す]
+  invite: { ja: ['日本のお正月を見る', 'いつもの画面に戻す'], en: ['See Japan’s New Year', 'Back to the usual view'], zh: ['看看日本的新年', '恢复平常的画面'], tw: ['看看日本的新年', '恢復平常的畫面'], ko: ['일본의 새해 보기', '원래 화면으로'] },
   // ひとこと。words は greetFrom を過ぎてから出る。それまでは絵だけ
-  words: 'Happy New Year.', greetFrom: '2027-01-01T00:00:00+09:00',
+  words: 'Happy New Year!!', greetFrom: '2027-01-01T00:00:00+09:00',
   // ドット絵。#=黒 o=白 .=透明。blink はまばたきのときに差し替える行
   face: `.....###.#####.###.....
 ....#ooo#ooooo#ooo#....
@@ -22,43 +24,48 @@ const SEASON = {
 .......#ooooooo#.......
 ........#######........`,
   blink: { 7: '#oo#oo#ooooooooo#oo#oo#', 8: '.#ooo##o###o###o##ooo#.' },
-  // ポインター。矢印の先（左上）が指す場所。押せるところでは over に変わる
-  pointer: `#.....................
-##....................
-#o#...................
-#oo#..................
-#ooo#.....###.###.....
-#oooo#...#ooo#ooo##...
-#oo###..#ooooooooo#...
-#o#.####oo#oooo#ooo#..
-##.#oooo#oooooooooo##.
-..#o#ooo#ooo#oooo#oo#.
-..#ooooo#oooooooooo#..
-...####o#oo#oooo#oo#..
-......##ooooooooooo#..
-.......#ooo#ooo#oo#...
-........##ooooooo#....
-........#o####o###....
-........#o#..#o#......
-........###..###......`,
-  over: `o........o....o....o..
-oo........o...o...o...
-o#o...................
-o##o......###.###.....
-o###o....#ooo#ooo##...
-o####o..#ooooooooo#...
-o##ooo##oo#oooo#ooo#..
-o#o#oooo#oooooooooo##.
-oo##o#oo#ooo#oooo#oo#.
-..#o#o#o#oooooooooo#..
-..#ooooo#oo#oooo#oo#..
-...###oo#oooooooooo#..
-......##ooo#ooo#oo#...
-........##ooooooo#....
-.......#o####o###.....
-......#o#...##o#......
-......##......##......
-......................`,
+  // 鳴いているときに差し替える行
+  call: { 11: '......#ooo###ooo#......', 12: '.......#oo###oo#.......' },
+  // ポインター。顔の真ん中の鼻（point の点）が指す場所。押せるところでは over（メェと鳴く顔）に変わる
+  point: [11, 10],
+  pointer: `.....###.#####.###.....
+....#ooo#ooooo#ooo#....
+..##ooooooooooooooo##..
+.#ooo##ooooooooo##ooo#.
+#oo##oo#ooo#ooo#oo##oo#
+#o#oo#oo###o###oo#oo#o#
+#o#o##ooooooooooo##o#o#
+#oo#oo#oo#ooo#oo#oo#oo#
+.#ooo##oo#ooo#oo##ooo#.
+..###.#ooooooooo#.###..
+......#ooo###ooo#......
+.....##oooo#oooo##.....
+....#oo#oo#o#oo#oo#....
+....#ooo#ooooo#ooo#....
+...#ooooo#####ooooo#...
+...#ooooooooooooooo#...
+....#ooo#ooooo#ooo#....
+.....###.#####.###.....`,
+  over: `.....###.#####.###.....
+....#ooo#ooooo#ooo#....
+..##ooooooooooooooo##..
+.#ooo##ooooooooo##ooo#.
+#oo##oo#ooo#ooo#oo##oo#
+#o#oo#oo###o###oo#oo#o#
+#o#o##ooooooooooo##o#o#
+#oo#oo#oo#ooo#oo#oo#oo#
+.#ooo#o#oo#o#oo#o#ooo#.
+..###.#ooooooooo#.###..
+......#ooo###ooo#......
+.....##oooo#oooo##.....
+....#oo#oo###oo#oo#....
+....#ooo#o###o#ooo#....
+...#ooooo#####ooooo#...
+...#ooooooooooooooo#...
+....#ooo#ooooo#ooo#....
+.....###.#####.###.....`,
+  // 音のボタン。期間中は、森の鳥の声に羊の声が加わる
+  sound: { ja: '羊の声を出す', en: 'Hear the sheep', zh: '听听羊的叫声', tw: '聽聽羊的叫聲', ko: '양 울음소리 듣기' },
   // コマの並び：24コマの歩き、6コマの正面への振り向き、10コマの頭を下げる動き、4コマの草をはむ動き、6コマのこちらを見る動き
   sheet: 'assets/season/2027-sheep.webp', cell: [440, 340], cols: 9, foot: [.445, .965], tall: .94, stride: .4,
   // photo=写真、x=歩く範囲、y=足もと、h=背の高さ（どれも写真の画素）、tint=場所の暗さ、water=水に映り込む高さ
@@ -73,15 +80,20 @@ oo##o#oo#ooo#oooo#oo#.
 
 (() => {
   const now = Date.now(), from = Date.parse(SEASON.from), to = Date.parse(SEASON.to);
-  // 確認用の画面（deploy-preview-…）では、期間と国にかかわらず見える。?season=real を付けると本番と同じ条件になる
+  // 確認用の画面（deploy-preview-…）では、期間と国にかかわらず見える。?season=real を付けると本番と同じ条件、?season=abroad を付けると海外の方の見え方になる
   const preview = /^(deploy-preview-|localhost)/.test(location.hostname) && location.search !== '?season=real';
+  const abroad = preview && location.search === '?season=abroad';
   if (!preview && (now < from || now >= to)) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const made = []; let over = false;
   const end = () => { over = true; made.forEach(e => e.remove()); };
   const timer = setInterval(() => { if (!preview && Date.now() >= to) { clearInterval(timer); end(); } }, 30000);
 
+  // 海外の方が選んだかどうか。このタブを閉じるまで、どのページでも続く
+  const chosen = { get on() { try { return sessionStorage.getItem('brco-season') === SEASON.to; } catch (e) { return false; } }, set on(v) { try { v ? sessionStorage.setItem('brco-season', SEASON.to) : sessionStorage.removeItem('brco-season'); } catch (e) { /* 保存できないときは選べない */ } } };
+  const lang = () => { const h = document.documentElement.lang.toLowerCase(); return /tw|hant/.test(h) ? 'tw' : h.slice(0, 2); };
   const here = async () => {
+    if (abroad) return false;
     if (preview) return true;
     try {
       const r = await fetch('/region?in=' + SEASON.countries.join(','), { signal: AbortSignal.timeout(4000) });
@@ -102,7 +114,7 @@ oo##o#oo#ooo#oooo#oo#.
   // --- ポインター（マウスのある端末だけ。入力欄はいつもの形のまま） ---
   const pointer = () => {
     if (!SEASON.pointer || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    const cur = (art, base) => { const r = art.split('\n'), one = paint(r, 2).toDataURL(), two = paint(r, 4).toDataURL(); return `cursor:url(${one}) 0 0,${base}!important;cursor:-webkit-image-set(url(${one}) 1x,url(${two}) 2x) 0 0,${base}!important;cursor:image-set(url(${one}) 1x,url(${two}) 2x) 0 0,${base}!important`; };
+    const cur = (art, base) => { const r = art.split('\n'), one = paint(r, 2).toDataURL(), two = paint(r, 4).toDataURL(), at = SEASON.point.map(v => v * 2 + 1).join(' '); return `cursor:url(${one}) ${at},${base}!important;cursor:-webkit-image-set(url(${one}) 1x,url(${two}) 2x) ${at},${base}!important;cursor:image-set(url(${one}) 1x,url(${two}) 2x) ${at},${base}!important`; };
     style(`html,body{${cur(SEASON.pointer, 'auto')}}a,a *,button,button *,summary,summary *,label,select,[role=button],input:is([type=checkbox],[type=radio],[type=submit]){${cur(SEASON.over, 'pointer')}}`);
   };
 
@@ -114,15 +126,16 @@ oo##o#oo#ooo#oooo#oo#.
   };
   const greet = () => {
     const title = document.querySelector('.out .title'), h1 = title && title.querySelector('h1'); if (!h1 || !SEASON.face) return;
-    const row = document.createElement('div'), face = SEASON.face.split('\n'), shut = face.map((r, i) => SEASON.blink[i] || r), U = 4; row.className = 'season';
+    const row = document.createElement('div'), face = SEASON.face.split('\n'), shut = face.map((r, i) => SEASON.blink[i] || r), open = face.map((r, i) => SEASON.call[i] || r), U = 4; row.className = 'season';
     const c = paint(face, U); c.className = 'season-face'; row.append(c); title.insertBefore(row, h1); made.push(row);
     style(`.title .season{--u:3px;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:calc(var(--u)*5);margin:0 0 clamp(12px,1.5vw,26px)}.season canvas{display:block;flex:none;image-rendering:pixelated;filter:drop-shadow(0 2px 10px #0e131080)}.season-face{width:calc(var(--u)*${face[0].length})}`);
     // ドットが不ぞろいにならないよう、1ドットを端末の画素の整数倍にする
-    const size = () => { const d = devicePixelRatio || 1; row.style.setProperty('--u', Math.max(Math.min(3, Math.floor((title.clientWidth - 4) / 116 * d) / d), Math.min(5, Math.round(innerWidth * .0028 * d) / d)) + 'px'); };
+    const size = () => { const d = devicePixelRatio || 1; row.style.setProperty('--u', Math.max(Math.min(3, Math.floor((title.clientWidth - 4) / 118 * d) / d), Math.min(5, Math.round(innerWidth * .0028 * d) / d)) + 'px'); };
     size(); addEventListener('resize', size);
     const look = rows => { c.getContext('2d').clearRect(0, 0, c.width, c.height); paint(rows, U, { canvas: c }); };
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const blink = async () => { look(shut); await wait(150); look(face); };
+    addEventListener('brco-call', async e => { if (over || still) return; look(open); await wait(e.detail * 800); look(face); });
     const nod = () => { if (c.animate) c.animate([{ transform: 'none' }, { transform: 'translateY(calc(var(--u)*2))' }, { transform: 'none' }], { duration: 460, easing: 'steps(3)' }); };
     if (!still) (async () => { while (!over) { await wait(2600 + Math.random() * 3800); if (document.hidden) continue; await blink(); if (Math.random() < .3) { await wait(130); await blink(); } } })();
     const say = async () => {
@@ -139,6 +152,61 @@ oo##o#oo#ooo#oooo#oo#.
     const due = () => preview || Date.now() >= Date.parse(SEASON.greetFrom);
     const soon = () => { if (over) return; if (due()) say(); else setTimeout(soon, 1000); }; // 開いたまま0時を迎えたら、その場で話しかける
     setTimeout(soon, still ? 0 : 900);
+  };
+
+  // --- 羊の声：録音は使わず、その場で合成する。のどの震えを、口の開き具合（m→e）に合わせて響かせる ---
+  const bleat = (ctx, f0, len, big) => {
+    const sr = ctx.sampleRate, n = Math.floor(sr * len), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    // 響きの高さ：[閉じた口, 開いた口, 終わり]、幅、強さ
+    const bands = [[[260, 640, 560], 90, 1], [[1050, 1780, 1620], 150, .62], [[2300, 2650, 2500], 220, .34], [[3300, 3600, 3500], 320, .12]].map(([f, w, a]) => ({ f: f.map(v => v * big), w: w * big, a, y1: 0, y2: 0 }));
+    const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    const wob = 7.6 + Math.random() * 1.6; let ph = 0, jit = 0, low = 0, prev = 0, peak = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, u = t / len, mouth = smooth((t - .09) / .11), fall = smooth((u - .55) / .45), shake = smooth((t - .16) / .18);
+      const q = Math.sin(2 * Math.PI * wob * t);
+      if (i % 64 === 0) jit += (Math.random() - .5) * .01 - jit * .12;
+      const f = f0 * (.9 + .14 * smooth(t / .2) - .2 * fall) * (1 + .045 * q * shake + jit);
+      ph += f / sr; if (ph >= 1) ph -= 1;
+      const g = ph < .5 ? .5 - .5 * Math.cos(Math.PI * ph / .5) : ph < .64 ? Math.cos(Math.PI / 2 * (ph - .5) / .14) : 0; // 声帯の息の流れ：ゆっくり開いて、すっと閉じる
+      const breath = (Math.random() * 2 - 1) * .012 * (.3 + g);
+      let x = g - prev + breath * .25; prev = g; low += (x - low) * .72; x = low;
+      const env = smooth(t / .05) * smooth((len - t) / (len * .3)) * (.45 + .55 * mouth) * (1 - (.24 + .22 * u) * shake * (.5 - .5 * q));
+      let y = 0;
+      for (const b of bands) {
+        const c = b.f[0] + (b.f[1] - b.f[0]) * mouth + (b.f[2] - b.f[1]) * fall, k = Math.exp(-Math.PI * b.w / sr);
+        const o = x * (1 - k) + 2 * k * Math.cos(2 * Math.PI * c / sr) * b.y1 - k * k * b.y2; b.y2 = b.y1; b.y1 = o; y += o * b.a * c / 640 * (b === bands[0] ? 1 : .25 + .75 * mouth);
+      }
+      d[i] = y * env; peak = Math.max(peak, Math.abs(d[i]));
+    }
+    for (let i = 0; i < n; i++) d[i] /= peak;
+    return buf;
+  };
+  window.brcoBleat = (ctx, out) => {
+    let next = 0;
+    const say = (t, f0, len, big, vol, pan) => {
+      const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
+      s.buffer = bleat(ctx, f0, len, big); g.gain.value = vol; p.pan.value = pan; s.connect(g); g.connect(p); p.connect(out); s.start(t);
+      setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: len })), Math.max(0, (t - ctx.currentTime) * 1000));
+    };
+    const r = (a, b) => a + Math.random() * (b - a);
+    return {
+      now(t) { next = t; }, // ボタンを押したら、すぐ鳴く
+      fill(from, until) {
+        next = Math.max(next, from);
+        while (next < until) {
+          const len = r(.95, 1.2), pan = r(-.35, .35);
+          say(next, r(205, 235), len, 1, .075, pan);
+          if (Math.random() < .55) say(next + len + r(.35, .7), r(370, 420), r(.55, .75), 1.22, .05, -pan); // 子羊が返事をする
+          next += r(14, 26);
+        }
+      }
+    };
+  };
+  const sound = () => {
+    const s = window.brcoSound, label = document.querySelector('.sound span'); if (!s || !label) return;
+    const was = label.textContent, key = lang();
+    label.textContent = SEASON.sound[key] || SEASON.sound.ja; s.add(window.brcoBleat);
+    made.push({ remove() { label.textContent = was; s.add(null); } });
   };
 
   // --- パースの中を歩く ---
@@ -216,6 +284,7 @@ oo##o#oo#ooo#oooo#oo#.
     fit(); draw(); img.addEventListener('load', () => { fit(); draw(); });
     new ResizeObserver(() => { fit(); draw(); }).observe(img);
     if (still) return;
+    addEventListener('brco-call', () => { const a = actors && actors[actors.length - 1]; if (a && a.mode !== 'play') a.play([...LOOK, ...Array(14).fill(49), ...[...LOOK].reverse()], 11, () => a.walk()); });
     let on = false, last = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(img);
     const loop = now => {
       if (over) return; requestAnimationFrame(loop);
@@ -227,9 +296,22 @@ oo##o#oo#ooo#oooo#oo#.
   };
 
   // 年始のあいさつ（new-year.js）は、これが true なら出さない
-  window.brcoSeason = here();
-  window.brcoSeason.then(yes => {
-    if (!yes) return; pointer(); greet();
+  // --- 海外の方が、日本のお正月を選んで見るためのボタン（トップページだけ） ---
+  const invite = () => {
+    const hero = document.querySelector('.out'); if (!hero || !SEASON.invite) return;
+    const b = document.createElement('button'), t = document.createElement('span'), on = chosen.on;
+    b.type = 'button'; b.className = 'season-invite'; t.textContent = (SEASON.invite[lang()] || SEASON.invite.en)[on ? 1 : 0];
+    if (!on) b.append(paint(SEASON.face.split('\n'), 4));
+    b.append(t); hero.append(b); made.push(b);
+    style('.season-invite{position:absolute;z-index:5;right:var(--pad);top:136px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0e1310b3;color:var(--fog);font:15px/1.3 var(--body);display:flex;align-items:center;gap:10px;cursor:pointer}.season-invite:hover{background:#0e1310}.season-invite:focus-visible{outline:2px solid #e8896a;outline-offset:3px}.season-invite canvas{width:46px;image-rendering:pixelated}body:has(.nav details[open]) .season-invite{visibility:hidden}');
+    b.addEventListener('click', () => { chosen.on = !on; location.reload(); });
+  };
+
+  const home = here(); // 対象の国からの方か
+  window.brcoSeason = home.then(v => v || chosen.on);
+  Promise.all([home, window.brcoSeason]).then(([local, yes]) => {
+    if (!local) invite();
+    if (!yes) return; pointer(); greet(); sound();
     const spots = [['.out img', 'forest'], ['.in img', 'living']].map(([sel, name]) => [document.querySelector(sel), name]).filter(([img]) => img);
     if (!spots.length) return; const sheet = new Image(); sheet.src = SEASON.sheet;
     sheet.decode().then(() => spots.forEach(([img, name]) => img.decode().catch(() => {}).then(() => scene(img, name, sheet)))).catch(() => { /* 読めないときは、いつもの画面のまま */ });

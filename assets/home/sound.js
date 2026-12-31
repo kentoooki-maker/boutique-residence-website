@@ -32,7 +32,9 @@ window.makeForest = ctx => {
     for (let i = Math.floor(rnd(0, 2)); i < 4; i++) { const len = rnd(.16, .3); note(t, len, song[i].map(f => f * k), v, out); t += len + rnd(.06, .16); }
   };
   let nextBird = 2, nextTit = 14;
+  const near = bus(1, wall); near.connect(bus(.35, echo));
   return {
+    near, // 季節の声（assets/season/season.js）の出口
     // until 秒までの音を予約する
     fill(from, until) {
       nextBird = Math.max(nextBird, from); nextTit = Math.max(nextTit, from);
@@ -51,7 +53,7 @@ window.makeForest = ctx => {
 const button = document.querySelector('.sound'); if (!button) return;
 const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
 button.hidden = false;
-let ctx, forest, off = false;
+let ctx, forest, off = false, extra = null, voice = null;
 try { off = localStorage.getItem('brco-sound') === 'off'; } catch {}
 const sounding = () => !off && ctx && ctx.state === 'running';
 const show = () => { button.setAttribute('aria-pressed', String(!!sounding())); button.setAttribute('aria-label', sounding() ? (button.dataset.on || '音を消す') : (button.dataset.off || '音を出す')); button.classList.toggle('wait', !sounding() && !off); };
@@ -60,6 +62,8 @@ const seen = el => { const r = el.getBoundingClientRect(); return Math.max(0, Ma
 const tick = () => {
   if (!sounding()) return;
   forest.fill(ctx.currentTime + .05, ctx.currentTime + 1.6);
+  if (extra && !voice) voice = extra(ctx, forest.near);
+  if (voice && !document.hidden) voice.fill(ctx.currentTime + .35, ctx.currentTime + .8);
   const p = window.walkProgress ? walkProgress() : 0, a = seen(walk), b = seen(room) * .7;
   forest.mix(document.hidden ? 0 : Math.max(a, b), a >= b ? Math.max(0, Math.min(1, (p - .3) / .3)) : .35, ctx.currentTime);
 };
@@ -68,11 +72,13 @@ const play = () => {
   if (!ctx) { ctx = new AC(); ctx.onstatechange = show; forest = makeForest(ctx); setInterval(tick, 400); }
   if (ctx.state !== 'running') ctx.resume().then(() => { show(); tick(); }).catch(() => {});
 };
+// 季節の声を足す・外す（assets/season/season.js）
+window.brcoSound = { add(make) { extra = make; voice = null; tick(); } };
 // まず自動で鳴らす。ブラウザーが止めた場合は、最初のクリック・タップ・キー操作で鳴り始める
 play(); show();
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, ev => { if (!button.contains(ev.target)) play(); }, { passive: true });
 button.addEventListener('click', () => {
-  if (sounding()) { off = true; ctx.suspend(); } else { off = false; play(); }
+  if (sounding()) { off = true; ctx.suspend(); } else { off = false; if (voice) voice.now(ctx.currentTime + .3); play(); }
   try { localStorage.setItem('brco-sound', off ? 'off' : 'on'); } catch {}
   show();
 });
