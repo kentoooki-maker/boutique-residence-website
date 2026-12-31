@@ -64,6 +64,30 @@ const SEASON = {
 ...#ooooooooooooooo#...
 ....#ooo#ooooo#ooo#....
 .....###.#####.###.....`,
+  // ロゴの両脇の飾り（門松）。右側は左右を返して置く。文字ごとの色は inks
+  gate: `.........#.......
+........#l#......
+.......#ll#......
+......#llG#......
+.....##lgG#..#...
+....#l#ggG#.#l#..
+...#ll#ggG##ll#..
+..#llG#DDD#llG#..
+..#lgG#ggG#lgG#..
+..#ggG#ggG#ggG#..
+p.pggG#ggG#ggGp.p
+.pppDp#DDD#pDppp.
+pppppppgpGppppppp
+.ppprrpppppppppp.
+p.pprrppppprrpp.p
+...#sssssssss#p..
+...#SSSSSSSSS#...
+...#sSssSssSs#...
+...#sSssSssSs#...
+...#SSSSSSSSS#...
+...#sssssssss#...
+...###########...`,
+  inks: { l: '#eee8c4', g: '#86aa60', G: '#567c42', D: '#466836', p: '#3a6846', r: '#c8442e', s: '#d6b87c', S: '#967042' },
   voice: 'assets/season/2027-sheep.mp3',
   // 羊の声だけを出す・消すボタン。[出す, 消す]
   sound: { ja: ['羊の声を出す', '羊の声を消す'], en: ['Sheep voice on', 'Mute the sheep'], zh: ['打开羊的叫声', '关闭羊的叫声'], tw: ['開啟羊的叫聲', '關閉羊的叫聲'], ko: ['양 울음소리 켜기', '양 울음소리 끄기'] },
@@ -107,7 +131,7 @@ const SEASON = {
   const INK = '#101411', PAPER = '#f6f2e8';
   const paint = (rows, u, { ink = INK, x = 0, y = 0, canvas } = {}) => {
     const c = canvas || Object.assign(document.createElement('canvas'), { width: Math.max(...rows.map(r => r.length)) * u, height: rows.length * u }), g = c.getContext('2d');
-    rows.forEach((r, j) => [...r].forEach((p, i) => { if (p !== '.') { g.fillStyle = p === '#' ? ink : PAPER; g.fillRect((x + i) * u, (y + j) * u, u, u); } }));
+    rows.forEach((r, j) => [...r].forEach((p, i) => { if (p !== '.') { g.fillStyle = p === '#' ? ink : (SEASON.inks && SEASON.inks[p]) || PAPER; g.fillRect((x + i) * u, (y + j) * u, u, u); } }));
     return c;
   };
   const style = css => { const e = document.createElement('style'); e.textContent = css; document.head.append(e); made.push(e); };
@@ -119,6 +143,15 @@ const SEASON = {
     style(`html.season-call *{${cur(SEASON.over, 'auto')}}`); // 鳴いているあいだは、ポインターの羊も口を開ける
     let shut = 0; addEventListener('brco-call', e => { document.documentElement.classList.add('season-call'); clearTimeout(shut); shut = setTimeout(() => document.documentElement.classList.remove('season-call'), e.detail * 800); });
     style(`html,body{${cur(SEASON.pointer, 'auto')}}a,a *,button,button *,summary,summary *,label,select,[role=button],input:is([type=checkbox],[type=radio],[type=submit]){${cur(SEASON.over, 'pointer')}}`);
+  };
+
+  // --- ロゴの両脇の飾り（全ページ） ---
+  const gate = () => {
+    const logo = document.querySelector('nav .logo'); if (!logo || !SEASON.gate) return;
+    const art = SEASON.gate.split('\n'), pair = [paint(art, 4), paint(art.map(r => [...r].reverse().join('')), 4)];
+    pair.forEach(c => { c.className = 'season-gate'; c.setAttribute('aria-hidden', 'true'); }); logo.prepend(pair[0]); logo.append(pair[1]); made.push(...pair);
+    // 1ドットは、広い画面で2、スマホで1.5（狭い機種は1）
+    style('nav .logo{display:flex;align-items:center;gap:9px}.season-gate{width:34px;height:44px;flex:none;image-rendering:pixelated}@media(max-width:820px){nav .logo{gap:6px}.season-gate{width:25.5px;height:33px}}@media(max-width:379px){nav .logo{gap:5px}.season-gate{width:17px;height:22px}}');
   };
 
   // --- ひとこと：小さなドット絵が、少し間をおいてから話しかける ---
@@ -297,7 +330,7 @@ const SEASON = {
   window.brcoSeason = home.then(v => v || chosen.on);
   Promise.all([home, window.brcoSeason]).then(([local, yes]) => {
     if (!local) invite();
-    if (!yes) return; pointer(); greet(); sound();
+    if (!yes) return; pointer(); gate(); greet(); sound();
     const spots = [['.out img', 'forest'], ['.in img', 'living']].map(([sel, name]) => [document.querySelector(sel), name]).filter(([img]) => img);
     if (!spots.length) return; const sheet = new Image(); sheet.src = SEASON.sheet;
     sheet.decode().then(() => spots.forEach(([img, name]) => img.decode().catch(() => {}).then(() => scene(img, name, sheet)))).catch(() => { /* 読めないときは、いつもの画面のまま */ });
