@@ -7,7 +7,7 @@
 
 const BR_NEWS = [
   {
-    date:     "2027.01.04",
+    date:     "2026.12.31",
     category: "Media",
     type:     "Announcement",
     title:    "経済誌「ふくおか経済」2027年1月号に、代表・大木健人が掲載されました",
@@ -19,7 +19,7 @@ const BR_NEWS = [
     }
   },
   {
-    date:     "2027.01.04",
+    date:     "2026.12.31",
     category: "Event",
     type:     "Announcement",
     title:    "代表・大木健人が「採用ウルトラキャンプ2026 in 福岡」に登壇しました",
