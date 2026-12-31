@@ -57,12 +57,13 @@ header{height:300vh;view-timeline:--walk block}
 .ways{padding:clamp(72px,10vw,168px) 0 clamp(64px,9vw,150px)}
 .ways h2{padding:0 var(--pad);font-size:18px;margin-bottom:22px}
 .ways li{border-top:1px solid var(--line)}.ways li:last-child{border-bottom:1px solid var(--line)}
-.ways a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.2fr) 40px;gap:8px 4vw;align-items:center;padding:clamp(24px,2.9vw,46px) var(--pad);transition:background .35s,color .35s,padding .5s cubic-bezier(.2,.7,.2,1)}
+.ways li a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.2fr) 40px;gap:8px 4vw;align-items:center;padding:clamp(24px,2.9vw,46px) var(--pad);transition:background .35s,color .35s,padding .5s cubic-bezier(.2,.7,.2,1)}
 .ways h3{font-size:clamp(25px,3.25vw,56px);line-height:1.35}
 .ways p{color:var(--soft);font-size:16px;transition:color .35s}
-.ways a>span{font:400 30px/1 var(--en);text-align:right}
-.ways a:hover,.ways a:focus-visible{background:var(--night);color:var(--fog);padding-left:calc(var(--pad) + 2vw)}.ways a:hover p,.ways a:focus-visible p{color:#c3cbc5}
-@media(max-width:820px){.ways a{grid-template-columns:minmax(0,1fr) 30px}.ways p{grid-column:1/-1}.ways a>span{grid-row:1;grid-column:2;font-size:24px}}
+.ways .also{padding:26px var(--pad) 0;display:flex;flex-wrap:wrap;gap:14px 5vw;align-items:center;justify-content:space-between}.ways .also p:first-child{flex:1 1 420px;max-width:44em}.ways .also p+p{display:flex;flex-wrap:wrap;gap:10px 32px;color:inherit}
+.ways li a>span{font:400 30px/1 var(--en);text-align:right}
+.ways li a:hover,.ways li a:focus-visible{background:var(--night);color:var(--fog);padding-left:calc(var(--pad) + 2vw)}.ways li a:hover p,.ways li a:focus-visible p{color:#c3cbc5}
+@media(max-width:820px){.ways li a{grid-template-columns:minmax(0,1fr) 30px}.ways p{grid-column:1/-1}.ways li a>span{grid-row:1;grid-column:2;font-size:24px}}
 
 .dev figure{height:min(56.25vw,100vh);overflow:hidden}
 .dev .txt{padding:clamp(28px,3.4vw,56px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 6vw}
