@@ -22,7 +22,7 @@ window.makeForest = ctx => {
   const w1 = bed('lowpass', 420, .4, air), w2 = bed('bandpass', 1500, .5, bus(.35, air));
   const lfo = (f, depth, param) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.value = depth; o.connect(g); g.connect(param); o.start(); };
   lfo(.07, 170, w1.frequency); lfo(.11, .022, air.gain); lfo(.05, 500, w2.frequency);
-  bed('bandpass', 900, .7, water); bed('bandpass', 2300, 1.1, bus(.5, water)); bed('lowpass', 210, .5, bus(.12, fire));
+  bed('lowpass', 210, .5, bus(.12, fire));
 
   const place = (out, pan) => { const p = ctx.createStereoPanner(); p.pan.value = pan; p.connect(out); return p; };
   const tone = (t, len, freqs, vol, out, rich = .18) => {
@@ -58,14 +58,14 @@ window.makeForest = ctx => {
       nextBird = Math.max(nextBird, from); nextTit = Math.max(nextTit, from); nextDrop = Math.max(nextDrop, from); nextCrack = Math.max(nextCrack, from);
       for (; nextBird < until; nextBird += rnd(.7, 3.2)) sparrow(nextBird);
       for (; nextTit < until; nextTit += rnd(5, 11)) tit(nextTit);
-      for (; nextDrop < until; nextDrop += rnd(.12, .7)) drop(nextDrop);
-      for (; nextCrack < until; nextCrack += Math.random() < .3 ? rnd(.01, .06) : rnd(.08, .5)) crack(nextCrack);
+      for (; nextDrop < until; nextDrop += rnd(1.2, 4)) drop(nextDrop);
+      for (; nextCrack < until; nextCrack += Math.random() < .3 ? rnd(.01, .06) : rnd(.15, .9)) crack(nextCrack);
     },
     // level=全体の音量、inside=室内の割合
     mix(level, inside, now) {
       const to = (p, v) => p.setTargetAtTime(v, now, .45);
       to(master.gain, level * 1.3); to(birds.gain, 1 - inside * .62); to(air.gain, .05 - inside * .03);
-      to(wall.frequency, 16000 - inside * 11500); to(water.gain, .012 + inside * .028); to(fire.gain, inside * .34);
+      to(wall.frequency, 16000 - inside * 11500); to(water.gain, .012 + inside * .028); to(fire.gain, inside * .2);
     }
   };
 };
