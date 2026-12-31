@@ -5,28 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BR&CO. | A Curated Residence for the Discerning Few.</title>
     <meta name="description" content="Curated real estate for the world's discerning few.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Shippori+Antique&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/home/home.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVHG55W3J"></script>
     <script>
@@ -254,293 +236,102 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body>
+<header>
+<div class="stage">
+<nav class="nav" aria-label="Menu">
+<a class="logo" href="#">BR&amp;CO.</a>
+<a href="service_en.html" data-nav="service" data-cta="nav_service">Services</a>
+<a href="projects_en.html">Projects</a>
+<a href="fukuoka_en.html">Fukuoka</a>
+<a href="international_desk_en.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language, choose a language"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="index.html" lang="ja" hreflang="ja">日本語</a><a href="index_en.html" aria-current="true">English</a><a href="index_zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="index_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="index_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu"><summary>Menu</summary><div>
+<a href="service_en.html" data-nav="service" data-cta="nav_service">Services</a>
+<a href="projects_en.html">Projects</a>
+<a href="fukuoka_en.html">Fukuoka</a>
+<a href="international_desk_en.html">International Desk</a></div></details>
+</nav>
+<div class="out">
+<picture><source media="(max-width:820px)" srcset="assets/home/forest-tall.jpg"><img fetchpriority="high" src="assets/home/forest.jpg" alt="A building of stone and wood among trees. Concept image of a planned project"></picture>
+<div class="title"><p class="hny" data-new-year hidden lang="en">Happy New Year</p><h1>Your Japan, Tailored</h1>
+<div><span><span style="display:inline-block;margin-right:1em">Real estate, end to end.</span><a class="go" href="service_en.html" data-cta="home_hero_service">For individuals and companies, in Japan and abroad</a></span><a class="go" id="news-strip" href="news_fukuoka_keizai_2027_en.html">Featured in the January 2027 issue of Fukuoka Keizai</a></div></div>
+</div>
+<div class="in">
+<figure><img src="assets/home/living.jpg" alt="A living room around a hearth, open to the water. Concept image of a planned project"></figure>
+<div class="said"><h2>What we mean<br>by “Tailored”</h2>
+<div><p>Property search, planning, interiors, operations and sale. We look across the work of many specialists and bring it together in one plan: a private real estate service shaped around each client.</p>
+<a class="go" style="margin-top:14px" href="service_en.html" data-cta="home_service">See our services</a><p class="cap" style="color:#c3cbc5;margin-top:14px">The building and interiors are concept images of a planned project, not a completed building.</p></div></div>
+</div>
+</div>
+</header>
 
-    <!-- Header / Nav -->
-    <nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700" id="navbar">
-        <a href="#" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mix-blend-difference nav-text transition-colors relative z-10">
-            BR&CO.
-        </a>
-        <div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-white mix-blend-difference nav-text transition-colors">
-            <details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="Language">English <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><a href="index.html" lang="ja" hreflang="ja" class="block px-5 py-2 hover:text-gold transition-colors">日本語</a><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">English</span><a href="index_zh.html" lang="zh-Hans" hreflang="zh-Hans" class="block px-5 py-2 hover:text-gold transition-colors">简体中文</a><a href="index_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="index_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service_en.html" data-nav="service" data-cta="nav_service" class="font-en hover:text-gold transition-colors">Services</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="fukuoka_en.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="international_desk_en.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-        </div>
-    </nav>
+<section class="ways">
+<h2>Where to start</h2>
+<ul>
+<li><a href="property_advisory_en.html" data-cta="home_buy"><h3>Before you buy in Fukuoka</h3><p>From how you plan to use a property to comparison and brokerage, seen from both architecture and real estate.</p><span aria-hidden="true">→</span></a></li>
+<li><a href="fukuoka_en.html" data-cta="home_fukuoka"><h3>Set up a base in Fukuoka</h3><p>Offices, business sites and homes for your staff. Support for companies opening in Fukuoka.</p><span aria-hidden="true">→</span></a></li>
+<li><a href="international_desk_en.html" data-cta="home_intl"><h3>Talk to us in English</h3><p>From enquiries before you arrive to the contract process, for property in Tokyo and Fukuoka.</p><span aria-hidden="true">→</span></a></li>
+<li><a href="service_en.html" data-cta="home_produce"><h3>Plan a new use for land or a building</h3><p>Selling, leasing, a change of use or succession. We shape the plan and its operation from the site and the owner’s wishes.</p><span aria-hidden="true">→</span></a></li>
+</ul>
+</section>
 
-    <!-- Hero Section -->
-    <header class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-accent">
-        <div class="absolute inset-0 z-0 bg-accent">
-            <img src="assets/images/1.jpg" alt="Serene Architecture" class="w-full h-full object-cover object-center opacity-80 scale-100 transform transition-transform duration-[20s] ease-out hover:scale-105 parallax-bg"/>
-        </div>
-        <div class="relative z-10 text-center text-base px-6 mt-12">
-            <h1 class="text-4xl lg:text-5xl lg:leading-loose font-en font-light tracking-[0.15em] fade-in-up delay-100">Your Japan, Tailored</h1>
-            <p class="mt-6 text-sm lg:text-lg tracking-widest leading-loose text-white fade-in-up delay-200"><span class="font-en text-xl lg:text-2xl tracking-[0.12em]">Real estate, end to end.</span><br><a href="service_en.html" data-cta="home_hero_service" class="inline-block py-2 text-xs lg:text-sm text-white/80 hover:text-gold transition-colors"><span class="border-b border-white/50 pb-1">For individuals and companies, in Japan and abroad <span aria-hidden="true">→</span></span></a></p>
-        </div>
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-10 fade-in-up delay-300">
-            <span class="block w-[1px] h-16 bg-white/30 overflow-hidden relative">
-                <span class="block w-full h-full bg-white absolute top-0 left-0 animate-scroll-line"></span>
-            </span>
-        </div>
-    </header>
+<section class="work">
+<div class="dev"><figure><img loading="lazy" src="assets/home/dining.jpg" alt="A dining room facing a great rock and a skylight. Concept image of a planned project"></figure>
+<div class="txt"><h2>Real Estate Development</h2>
+<div><p>We begin with a question: what does this place want to become? By unraveling the history held in ryokans, ryotei, and the land itself, we shape spaces where modern sensibility and Japanese tradition meet without effort.</p>
+<a class="go" href="projects_en.html">See all projects</a>
+<p class="cap">The photograph is a concept image of a planned project, not a completed building.</p></div></div></div>
+<div class="pair">
+<article><figure style="aspect-ratio:3/2"><img loading="lazy" src="assets/home/town.jpg" alt="A street corner under tram wires"></figure>
+<h3>Comprehensive Production</h3><p>Production begins where an owner's aesthetic meets the spirit of a place. Working with world-class creators, we carry that vision from concept to operation — without compromise.</p>
+<a class="go" href="projects_en.html#concepts">Proposals and concepts</a></article>
+<article><figure style="aspect-ratio:3/4"><img loading="lazy" src="assets/home/green.jpg" alt="Trees in sunlight"></figure>
+<h3>Real Estate Brokerage</h3><p>Some of the best properties never appear in a search. We work with owners and partners who share our values to move carefully selected real estate — residential, investment, commercial, and resort — guided by sensibility, not algorithms. English-language service available for all enquiries.</p>
+<a class="go" href="brokerage_en.html">Our brokerage service</a><a class="go" href="international_desk_en.html">International Desk</a></article>
+</div>
+</section>
 
-    <!-- Entry points -->
-    <section class="py-16 lg:py-24 px-6 lg:px-12 bg-base">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-10 lg:mb-14">Where to start</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
-                <a href="property_advisory_en.html" data-cta="home_buy" class="group flex flex-col border-t border-gold/60 pt-6 pb-2">
-                    <span class="font-en text-sm tracking-[0.15em] mb-3" style="color:#7d6138">Buy in Fukuoka</span>
-                    <h3 class="text-lg lg:text-xl tracking-widest font-light mb-4 group-hover:text-gold transition-colors">Before you buy in Fukuoka</h3>
-                    <p class="text-sm leading-loose tracking-wider text-accent/80 mb-6">From how you plan to use a property to comparison and brokerage, seen from both architecture and real estate.</p>
-                    <span class="mt-auto text-sm tracking-widest border-b border-accent/20 self-start pb-1">Read more →</span>
-                </a>
-                <a href="fukuoka_en.html" data-cta="home_fukuoka" class="group flex flex-col border-t border-gold/60 pt-6 pb-2">
-                    <span class="font-en text-sm tracking-[0.15em] mb-3" style="color:#7d6138">Set up in Fukuoka</span>
-                    <h3 class="text-lg lg:text-xl tracking-widest font-light mb-4 group-hover:text-gold transition-colors">Set up a base in Fukuoka</h3>
-                    <p class="text-sm leading-loose tracking-wider text-accent/80 mb-6">Offices, business sites and homes for your staff. Support for companies opening in Fukuoka.</p>
-                    <span class="mt-auto text-sm tracking-widest border-b border-accent/20 self-start pb-1">Read more →</span>
-                </a>
-                <a href="international_desk_en.html" data-cta="home_intl" class="group flex flex-col border-t border-gold/60 pt-6 pb-2">
-                    <span class="font-en text-sm tracking-[0.15em] mb-3" style="color:#7d6138">In English</span>
-                    <h3 class="text-lg lg:text-xl tracking-widest font-light mb-4 group-hover:text-gold transition-colors">Talk to us in English</h3>
-                    <p class="text-sm leading-loose tracking-wider text-accent/80 mb-6">From enquiries before you arrive to the contract process, for property in Tokyo and Fukuoka.</p>
-                    <span class="mt-auto text-sm tracking-widest border-b border-accent/20 self-start pb-1">Read more →</span>
-                </a>
-                <a href="service_en.html" data-cta="home_produce" class="group flex flex-col border-t border-gold/60 pt-6 pb-2">
-                    <span class="font-en text-sm tracking-[0.15em] mb-3" style="color:#7d6138">Plan & Produce</span>
-                    <h3 class="text-lg lg:text-xl tracking-widest font-light mb-4 group-hover:text-gold transition-colors">Plan a new use for land or a building</h3>
-                    <p class="text-sm leading-loose tracking-wider text-accent/80 mb-6">Selling, leasing, a change of use or succession. We shape the plan and its operation from the site and the owner’s wishes.</p>
-                    <span class="mt-auto text-sm tracking-widest border-b border-accent/20 self-start pb-1">Read more →</span>
-                </a>
-            </div>
-        </div>
-    </section>
+<section class="proj" aria-label="Projects">
+<div class="tea"><figure><img loading="lazy" src="assets/home/tearoom.jpg" alt="A tea room lit from a triangular skylight. Concept image of a planned project"></figure>
+<div><p class="st">Being planned</p><h3>Boutique Residence Fukuoka</h3>
+<p>A project planned for a hilltop sheltered by forest, in Chuo-ku, Fukuoka. It carries the history of a beloved local ryotei on to the next generation.</p>
+<a class="go" href="project_brf_en.html">See the project</a>
+<p class="cap">Concept image. This is not a completed building.</p></div></div>
+<div class="lamp"><figure><img loading="lazy" src="assets/home/lamp.jpg" alt="Glass pendant lights in the double-height space of BR&amp;CO.’s prototype house"></figure>
+<div><p class="st done">Completed</p><h3>A Prototype for BR&amp;CO.</h3>
+<p>Before proposing an idea to others, we build it ourselves and see. This private residence is a prototype in which we carried out every step, from acquiring the land to choosing the furniture.</p>
+<a class="go" href="project_houseo_en.html">See the house</a></div></div>
+</section>
 
-    <!-- Tailored -->
-    <section class="py-16 lg:py-24 px-6 lg:px-12 bg-accent text-white">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-start">
-            <h2 class="text-2xl lg:text-3xl font-light tracking-widest leading-relaxed">What we mean by “Tailored”</h2>
-            <div><p class="text-[15px] lg:text-[16px] leading-loose tracking-wider">Property search, planning, interiors, operations and sale. We look across the work of many specialists and bring it together in one plan: a private real estate service shaped around each client.</p>
-            <a href="service_en.html" data-cta="home_service" class="inline-block mt-8 text-sm tracking-widest border-b border-gold pb-1 hover:text-gold transition-colors">See our services →</a></div>
-        </div>
-    </section>
+<section class="read">
+<div><h2>News</h2><ul>
+<li><a href="news_fukuoka_keizai_2027_en.html"><time datetime="2026-12-31">2026.12.31</time><span>Kento Oki featured in the January 2027 issue of Fukuoka Keizai</span></a></li>
+<li><a href="news_recruit_camp_2026_en.html"><time datetime="2026-12-31">2026.12.31</time><span>Kento Oki spoke at Recruiting Ultra Camp 2026 in Fukuoka</span></a></li>
+<li><a href="news_becat.html"><time datetime="2026-04-01">2026.04.01</time><span>Kento Oki, CEO, appointed Project Incubator at BeCAT, Kyushu University</span></a></li>
+</ul><a class="go" href="news_en.html">All news</a>
+<h2 style="margin-top:64px">Guides</h2><ul>
+<li><a style="display:block" href="guide_hotel_property_fukuoka_en.html">Before buying a property for a hotel in Fukuoka: five questions to clarify</a></li>
+<li><a style="display:block" href="international_desk_en.html">How a property contract works in Japan: steps and terms</a></li></ul></div>
+<div><h2>About us</h2>
+<p style="margin-bottom:26px">BoutiqueResidence&amp;Co. is a real estate company based in Fukuoka. We provide brokerage, planning and development for individuals and companies in Japan and abroad.</p>
+<dl><div><dt>CEO</dt><dd>Kento Oki (First-Class Architect, Licensed Real Estate Broker)</dd></div><div><dt>Founded</dt><dd>January 29, 2025</dd></div><div><dt>Office</dt><dd>1-2-46-208 Tani, Chuo-ku, Fukuoka</dd></div><div><dt>Areas</dt><dd>We focus on Fukuoka and Tokyo, and support clients in other parts of Japan and overseas by working with partners.</dd></div><div><dt>License</dt><dd>Governor of Fukuoka (1) No. 21165</dd></div></dl>
+<a class="go" href="representative_en.html">Company overview</a></div>
+</section>
 
-    <!-- Business Pillars -->
-    <section id="expertise" class="py-16 lg:py-24 px-6 lg:px-12 bg-[#F3F0EA]">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="font-en text-gold text-lg lg:text-xl tracking-[0.3em] mb-12 lg:mb-16 fade-in-up text-center uppercase">Our Expertise</h2>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-                <!-- Pillar 1 -->
-                <div class="flex flex-col gap-6 fade-in-up">
-                    <div class="aspect-[4/3] w-full overflow-hidden">
-                        <img src="assets/images/5.jpg" alt="Development" class="w-full h-full object-cover grayscale-[20%] hover:scale-105 transition-transform duration-[1.5s] ease-out">
-                    </div>
-                    <div class="flex flex-col flex-grow">
-                        <span class="font-en text-gold text-xs tracking-[0.2em] block mb-2 uppercase">01. Development</span>
-                        <h3 class="text-xl lg:text-2xl tracking-widest mb-4 font-light">Real Estate Development</h3>
-                        <p class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 mb-4">
-                            We begin with a question: what does this place want to become? By unraveling the history held in ryokans, ryotei, and the land itself, we shape spaces where modern sensibility and Japanese tradition meet without effort.
-                        </p>
-                        <div class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 border-t border-accent/10 pt-4 mt-auto">
-                            <span class="block text-accent/60 mb-2 text-[10px] tracking-[0.3em] font-en uppercase">Featured Works</span>
-                            <ul class="space-y-1">
-                                <li>・ <a href="project_brf_en.html" class="hover:text-gold transition-colors">Boutique Residence Fukuoka (planned)</a></li>
-                                <li>・ <a href="project_houseo_en.html" class="hover:text-gold transition-colors">Prototype of BR&amp;CO. (completed)</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 2 -->
-                <div class="flex flex-col gap-6 fade-in-up delay-100">
-                    <div class="aspect-[4/3] w-full overflow-hidden">
-                        <img src="assets/images/kumamoto.jpg" alt="Comprehensive Production" class="w-full h-full object-cover grayscale-[40%] hover:scale-105 transition-transform duration-[1.5s] ease-out">
-                    </div>
-                    <div class="flex flex-col flex-grow">
-                        <span class="font-en text-gold text-xs tracking-[0.2em] block mb-2 uppercase">02. Produce</span>
-                        <h3 class="text-xl lg:text-2xl tracking-widest mb-4 font-light">Comprehensive Production</h3>
-                        <p class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 mb-4">
-                            Production begins where an owner's aesthetic meets the spirit of a place. Working with world-class creators, we carry that vision from concept to operation — without compromise.
-                        </p>
-                        <div class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 border-t border-accent/10 pt-4 mt-auto">
-                            <span class="block text-accent/60 mb-2 text-[10px] tracking-[0.3em] font-en uppercase">Featured Works</span>
-                            <ul class="space-y-1">
-                                <li>・ <a href="projects_en.html#concepts" class="hover:text-gold transition-colors">Proposals and concepts</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 3 -->
-                <div class="flex flex-col gap-6 fade-in-up delay-200">
-                    <div class="aspect-[4/3] w-full overflow-hidden">
-                        <img src="assets/images/office.JPG" alt="Real Estate Brokerage" class="w-full h-full object-cover grayscale-[30%] hover:scale-105 transition-transform duration-[1.5s] ease-out">
-                    </div>
-                    <div class="flex flex-col flex-grow">
-                        <span class="font-en text-gold text-xs tracking-[0.2em] block mb-2 uppercase">03. Brokerage</span>
-                        <h3 class="text-xl lg:text-2xl tracking-widest mb-4 font-light">Real Estate Brokerage</h3>
-                        <p class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 mb-4">
-                            Some of the best properties never appear in a search. We work with owners and partners who share our values to move carefully selected real estate — residential, investment, commercial, and resort — guided by sensibility, not algorithms. English-language service available for all enquiries.
-                        </p>
-                        <div class="text-xs lg:text-sm leading-loose tracking-widest text-accent/80 border-t border-accent/10 pt-4 mt-auto">
-                            <span class="block text-accent/60 mb-2 text-[10px] tracking-[0.3em] font-en uppercase">Featured Works</span>
-                            <ul class="space-y-1">
-                                <li>・ <a href="brokerage_en.html" class="hover:text-gold transition-colors">Our brokerage service</a></li>
-                                <li>・ <a href="international_desk_en.html" class="hover:text-gold transition-colors text-gold">International Desk →</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Portfolio -->
-    <section class="py-16 lg:py-24 px-0 border-t border-accent/10 relative overflow-hidden">
-        <div class="px-6 lg:px-12 max-w-7xl mx-auto mb-8 lg:mb-12 flex justify-between items-end fade-in-up">
-            <div>
-                <h2 class="font-en text-gold text-lg lg:text-xl tracking-[0.3em] mb-4 uppercase">Selected Projects</h2>
-                <h3 class="text-2xl font-light tracking-widest">Curated Iconic Projects</h3>
-            </div>
-        </div>
-        
-        <!-- 完成と計画を分けて表示 -->
-        <div class="px-6 lg:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 fade-in-up delay-100">
-            <div><p class="text-sm tracking-widest mb-4">Completed</p>
-            <a href="project_houseo_en.html" class="h-[46vh] lg:h-[52vh] relative group cursor-pointer overflow-hidden block">
-                <div class="w-full h-full bg-[#1A1A1A] transition-transform duration-1000 group-hover:scale-105 flex items-center justify-center overflow-hidden">
-                    <img src="assets/images/houseo.jpg" alt="Glass pendant lights in the double-height space of BR&amp;CO.’s prototype house" loading="lazy" class="w-full h-full object-cover opacity-80">
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-t from-accent/90 via-transparent to-transparent flex flex-col justify-end p-8 lg:p-10">
-                    <span class="text-gold font-en tracking-widest text-xs lg:text-sm mb-2">Completed</span>
-                    <h4 class="text-white text-xl lg:text-2xl font-light tracking-widest">A Prototype for BR&CO.</h4>
-                </div>
-            </a></div>
-            <div><p class="text-sm tracking-widest mb-4">Being planned</p>
-            <a href="project_brf_en.html" class="h-[46vh] lg:h-[52vh] relative group cursor-pointer overflow-hidden block">
-                <img src="assets/images/tearoom.JPEG" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Boutique Residence Fukuoka">
-                <div class="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent flex flex-col justify-end p-8 lg:p-10">
-                    <span class="text-gold font-en tracking-widest text-xs lg:text-sm mb-2">Planned</span>
-                    <h4 class="text-white text-xl lg:text-2xl font-light tracking-widest">Boutique Residence Fukuoka</h4>
-                </div>
-            </a>
-            <p class="mt-3 text-xs tracking-wider" style="color:#4a5260">Concept image. This is not a completed building.</p></div>
-        </div>
-        <p class="px-6 lg:px-12 max-w-7xl mx-auto mt-10"><a href="projects_en.html" class="inline-block text-sm tracking-widest border-b border-gold pb-1 hover:text-gold transition-colors">See all projects →</a></p>
-    </section>
-
-    <!-- News & Guides -->
-    <section class="py-16 lg:py-24 px-6 lg:px-12 border-t border-accent/10">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-14 lg:gap-20">
-            <div class="lg:col-span-3">
-                <h2 class="text-2xl font-light tracking-widest mb-6">News</h2>
-                <ul class="border-t border-accent/10">
-                    <li class="border-b border-accent/10 py-5">
-                        <time datetime="2026-12-31" class="font-en text-sm tracking-widest text-accent/70">2026.12.31</time><span class="font-en text-xs tracking-widest ml-4" style="color:#7d6138">Media</span>
-                        <a href="news_fukuoka_keizai_2027_en.html" class="block text-[16px] leading-loose tracking-wider mt-1 hover:text-gold transition-colors">Kento Oki featured in the January 2027 issue of Fukuoka Keizai</a>
-                    </li>
-                    <li class="border-b border-accent/10 py-5">
-                        <time datetime="2026-12-31" class="font-en text-sm tracking-widest text-accent/70">2026.12.31</time><span class="font-en text-xs tracking-widest ml-4" style="color:#7d6138">Event</span>
-                        <a href="news_recruit_camp_2026_en.html" class="block text-[16px] leading-loose tracking-wider mt-1 hover:text-gold transition-colors">Kento Oki spoke at Recruiting Ultra Camp 2026 in Fukuoka</a>
-                    </li>
-                    <li class="border-b border-accent/10 py-5">
-                        <time datetime="2026-04-01" class="font-en text-sm tracking-widest text-accent/70">2026.04.01</time><span class="font-en text-xs tracking-widest ml-4" style="color:#7d6138">Academia</span>
-                        <a href="news_becat.html" class="block text-[16px] leading-loose tracking-wider mt-1 hover:text-gold transition-colors">Kento Oki, CEO, appointed Project Incubator at BeCAT, Kyushu University</a>
-                    </li>
-                </ul>
-                <a href="news_en.html" class="inline-block mt-6 text-sm tracking-widest border-b border-accent/20 pb-1">All news →</a>
-            </div>
-            <div class="lg:col-span-2">
-                <h2 class="text-2xl font-light tracking-widest mb-6">Guides</h2>
-                <ul class="border-t border-accent/10">
-                    <li class="border-b border-accent/10 py-5"><a href="guide_hotel_property_fukuoka_en.html" class="block text-[16px] leading-loose tracking-wider hover:text-gold transition-colors">Before buying a property for a hotel in Fukuoka: five questions to clarify →</a></li>
-                    <li class="border-b border-accent/10 py-5"><a href="international_desk_en.html" class="block text-[16px] leading-loose tracking-wider hover:text-gold transition-colors">How a property contract works in Japan: steps and terms →</a></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section class="py-16 lg:py-24 px-6 lg:px-12 bg-[#F3F0EA]">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
-            <div>
-                <h2 class="text-2xl font-light tracking-widest mb-6">About us</h2>
-                <p class="text-[16px] leading-loose tracking-wider">BoutiqueResidence&amp;Co. is a real estate company based in Fukuoka. We provide brokerage, planning and development for individuals and companies in Japan and abroad.</p>
-                <a href="representative_en.html" class="inline-block mt-6 text-sm tracking-widest border-b border-accent/20 pb-1">Company overview →</a>
-            </div>
-            <dl class="border-t border-accent/10">
-                    <div class="flex gap-6 border-b border-accent/10 py-4"><dt class="w-20 shrink-0 text-sm text-accent/70">CEO</dt><dd class="text-sm leading-loose tracking-wider">Kento Oki (First-Class Architect, Licensed Real Estate Broker)</dd></div>
-                    <div class="flex gap-6 border-b border-accent/10 py-4"><dt class="w-20 shrink-0 text-sm text-accent/70">Founded</dt><dd class="text-sm leading-loose tracking-wider">January 29, 2025</dd></div>
-                    <div class="flex gap-6 border-b border-accent/10 py-4"><dt class="w-20 shrink-0 text-sm text-accent/70">Office</dt><dd class="text-sm leading-loose tracking-wider">1-2-46-208 Tani, Chuo-ku, Fukuoka</dd></div>
-                    <div class="flex gap-6 border-b border-accent/10 py-4"><dt class="w-20 shrink-0 text-sm text-accent/70">Areas</dt><dd class="text-sm leading-loose tracking-wider">We focus on Fukuoka and Tokyo, and support clients in other parts of Japan and overseas by working with partners.</dd></div>
-                    <div class="flex gap-6 border-b border-accent/10 py-4"><dt class="w-20 shrink-0 text-sm text-accent/70">License</dt><dd class="text-sm leading-loose tracking-wider">Governor of Fukuoka (1) No. 21165</dd></div>
-            </dl>
-        </div>
-    </section>
-
-    <!-- Contact & Footer -->
-    <footer class="bg-accent text-base py-16 lg:py-24 px-6 lg:px-12 border-t border-white/10 text-center lg:text-left relative overflow-hidden">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center lg:items-end gap-16 lg:gap-0 z-10 relative fade-in-up">
-            
-            <div class="space-y-6 lg:w-1/2">
-                <h2 class="font-en text-gold text-sm tracking-[0.3em] uppercase">Invitation & Inquiry</h2>
-                <h3 class="text-2xl lg:text-3xl font-light tracking-widest mb-8">Concierge Desk</h3>
-                <p class="text-sm lg:text-[16px] leading-loose tracking-widest text-base/70">
-                    From property enquiries to ideas not yet fully formed —<br class="hidden lg:block"/>
-                    our Concierge Desk is here to think alongside you.
-                </p>
-                <a href="mailto:info@boutiqueresidenceandco.com" class="inline-block font-en text-base lg:text-lg tracking-widest border-b border-gold/50 pb-2 hover:border-gold transition-colors text-white mt-4">
-                    info@boutiqueresidenceandco.com
-                </a>
-            </div>
-
-            <div class="lg:text-right flex flex-col items-center lg:items-end space-y-4">
-                <div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2">
-                    BR&CO.
-                </div>
-                
-                <!-- Corporate Links -->
-                <div class="flex flex-wrap gap-x-6 gap-y-3 mb-8 text-xs tracking-[0.2em] font-en uppercase border-b border-white/10 pb-6 w-full justify-center lg:justify-end">
-                    <a href="mission_en.html" class="hover:text-gold transition-colors text-white/80">Mission & Value</a>
-                    <a href="representative_en.html" class="hover:text-gold transition-colors text-white/80">Company</a>
-                    <a href="service_en.html" class="hover:text-gold transition-colors text-white/80">Service</a>
-                    <a href="projects_en.html" class="hover:text-gold transition-colors text-white/80">Projects</a>
-                    <a href="fukuoka_en.html" class="hover:text-gold transition-colors text-white/80">Fukuoka</a>
-                    <a href="property_advisory_en.html" class="hover:text-gold transition-colors text-white/80">Buying</a>
-                    <a href="news_en.html" class="hover:text-gold transition-colors text-white/80">News</a>
-                    <a href="international_desk_en.html" class="hover:text-gold transition-colors text-gold">Intl Desk</a>
-                </div>
-
-                <p class="text-xs lg:text-sm tracking-widest text-base/60 leading-loose mt-4">
-                    Boutique Residence & Co. Inc.<br/>
-                    1-2-46-208 Tani, Chuo-ku,<br/>
-                    Fukuoka 810-0031
-                </p>
-                <p class="text-xs tracking-widest text-base/40 mt-6 font-en uppercase">
-                    Real Estate Brokerage License:<br/>Governor of Fukuoka (1) No. 21165
-                </p>
-                <div class="mt-8 flex justify-center lg:justify-end items-center gap-3">
-                    <span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-                    <a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                    </a>
-                </div>
-                <a href="privacy_en.html" class="font-en text-[10px] tracking-widest text-base/30 hover:text-gold transition-colors mt-6 uppercase block">Privacy Policy</a>
-                <div class="font-en text-[10px] tracking-widest text-base/30 mt-2 uppercase">
-                    &copy; 2026 Boutique Residence & Co. All Rights Reserved.
-                </div>
-            </div>
-            
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<footer class="end">
+<figure><img loading="lazy" src="assets/home/room.jpg" alt="A guest room facing the forest. Concept image of a planned project"></figure>
+<div class="ask"><h2>From property enquiries to ideas not yet fully formed.</h2>
+<p>Our Concierge Desk is here to think alongside you. Please write to us about property, business succession or production.</p>
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a></div>
+<div class="foot"><div><a href="mission_en.html">Mission &amp; Value</a><a href="representative_en.html">Company</a><a href="service_en.html">Services</a><a href="projects_en.html">Projects</a><a href="fukuoka_en.html">Fukuoka</a><a href="property_advisory_en.html">Buying</a><a href="international_desk_en.html">International Desk</a><a href="news_en.html">News</a><a href="privacy_en.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>Boutique Residence &amp; Co. Inc.　1-2-46-208 Tani, Chuo-ku, Fukuoka 810-0031<br>Real Estate Brokerage License: Governor of Fukuoka (1) No. 21165<br>© 2026 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
+</footer>
+<button class="sound" type="button" hidden aria-pressed="false" aria-label="Sound on" data-on="Sound off" data-off="Sound on"><span>Play forest sounds</span><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19.5v5h3.5l5 4.5V15l-5 4.5z"/><path class="w" d="M25.5 18.5c1.8 2 1.8 5 0 7M28.5 16c3.3 3.4 3.3 8.6 0 12"/><path class="x" d="M26 19.5l5 5M31 19.5l-5 5"/></svg></button>
+<script src="news-data.js"></script>
+<script src="assets/home/home.js"></script>
+<script src="assets/home/new-year.js"></script>
+<script src="assets/home/scene.js"></script>
+<script src="assets/home/sound.js"></script>
 </body>
 </html>

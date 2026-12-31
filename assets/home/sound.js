@@ -1,5 +1,5 @@
 // 森の音。録音は使わず、すべてその場で合成している（権利の確認が要らない）。
-// 鳥・風・炉の3つを（水盤は静かな水面なので鳴らさない）、森→室内の進み具合に合わせて混ぜる。
+// 葉のそよぎを主役に、遠い鳥と炉を足した3つを（水盤は静かな水面なので鳴らさない）、森→室内の進み具合に合わせて混ぜる。
 (() => {
 const rnd = (a, b) => a + Math.random() * (b - a);
 window.makeForest = ctx => {
@@ -23,6 +23,21 @@ window.makeForest = ctx => {
   const w1 = bed('lowpass', 300, .3, air); // 高い成分は水音のように聞こえるので入れない
   const lfo = (f, depth, param) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.value = depth; o.connect(g); g.connect(param); o.start(); };
   lfo(.07, 90, w1.frequency); lfo(.11, .006, air.gain);
+  // 葉のそよぎ：細かな擦れの粒を集めた音。風が寄せて、引いていく
+  const leaves = bus(.022, wall), gust = bus(.22, leaves), LEN = 11, grains = ctx.createBuffer(2, ctx.sampleRate * LEN, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = grains.getChannelData(c), step = Math.round(ctx.sampleRate / 34); let v0 = 0, v1 = 0;
+    for (let i = 0; i < d.length; i++) {
+      const k = i % step; if (!k) { v0 = v1; v1 = i > d.length - step * 2 ? 0 : .12 + Math.pow(Math.random(), 2.4); }
+      const e = (1 - Math.cos(Math.PI * k / step)) / 2; d[i] = (Math.random() * 2 - 1) * (v0 + (v1 - v0) * e);
+    }
+  }
+  for (const [rate, at] of [[1, 0], [.83, 5]]) {
+    const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(); n.buffer = grains; n.loop = true; n.playbackRate.value = rate;
+    hp.type = 'highpass'; hp.frequency.value = 1900; hp.Q.value = .3; lp.type = 'lowpass'; lp.frequency.value = 5200; lp.Q.value = .3;
+    n.connect(hp); hp.connect(lp); lp.connect(gust); n.start(0, at);
+  }
+  const breeze = t => { const up = rnd(2, 3.4), top = rnd(.55, 1); gust.gain.setTargetAtTime(top, t, up / 2.2); gust.gain.setTargetAtTime(.2, t + up, rnd(1.2, 2)); };
   bed('lowpass', 210, .5, bus(.12, fire));
 
   const place = (out, pan) => { const p = ctx.createStereoPanner(); p.pan.value = pan; p.connect(out); return p; };
@@ -58,19 +73,20 @@ window.makeForest = ctx => {
     g.gain.setValueAtTime(Math.pow(Math.random(), 2.6) * 1.6 + .06, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
     s.connect(f); f.connect(g); g.connect(place(fire, -.45)); s.start(t, rnd(0, 3.5), len + .01);
   };
-  let nextBird = 1.5, nextTit = 7, nextCrack = .1;
+  let nextBreeze = .3, nextBird = 5, nextTit = 14, nextCrack = .1;
   return {
     // until 秒までの音を予約する
     fill(from, until) {
-      nextBird = Math.max(nextBird, from); nextTit = Math.max(nextTit, from); nextCrack = Math.max(nextCrack, from);
-      for (; nextBird < until; nextBird += rnd(5, 12)) sparrow(nextBird);
-      for (; nextTit < until; nextTit += rnd(13, 26)) thrush(nextTit);
+      nextBreeze = Math.max(nextBreeze, from); nextBird = Math.max(nextBird, from); nextTit = Math.max(nextTit, from); nextCrack = Math.max(nextCrack, from);
+      for (; nextBreeze < until; nextBreeze += rnd(6.5, 11)) breeze(nextBreeze);
+      for (; nextBird < until; nextBird += rnd(9, 20)) sparrow(nextBird);
+      for (; nextTit < until; nextTit += rnd(24, 45)) thrush(nextTit);
       for (; nextCrack < until; nextCrack += Math.random() < .3 ? rnd(.01, .06) : rnd(.15, .9)) crack(nextCrack);
     },
     // level=全体の音量、inside=室内の割合
     mix(level, inside, now) {
       const to = (p, v) => p.setTargetAtTime(v, now, .45);
-      to(master.gain, level * 2.6); to(birds.gain, 1 - inside * .62); to(air.gain, .016 - inside * .008);
+      to(master.gain, level * 2.6); to(birds.gain, .7 - inside * .45); to(leaves.gain, .022 - inside * .013); to(air.gain, .016 - inside * .008);
       to(wall.frequency, 16000 - inside * 11500); to(fire.gain, inside * .09);
     }
   };

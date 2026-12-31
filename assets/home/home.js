@@ -1,4 +1,4 @@
-// トップページ（日本語）：計測、言語メニュー、最新ニュース。計測のイベント名は script.js と同じ。
+// トップページ（5言語共通）：計測、言語メニュー、最新ニュース。計測のイベント名は script.js と同じ。
 (() => {
   const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
   document.addEventListener('click', (e) => {
@@ -14,7 +14,10 @@
   // 配信側が .html を外すので、ページ名だけで比べる
   const page = (u) => u.split('/').pop().replace(/\.html$/, '');
   const strip = document.getElementById('news-strip');
-  if (typeof BR_NEWS !== 'undefined' && BR_NEWS.length && strip && page(strip.getAttribute('href')) !== page(BR_NEWS[0].url)) {
-    strip.href = BR_NEWS[0].url; strip.textContent = BR_NEWS[0].title;
+  const lang = document.documentElement.lang;
+  const top = typeof BR_NEWS !== 'undefined' && BR_NEWS[0];
+  const latest = top && (lang === 'ja' ? top : (top.i18n || {})[lang]); // 訳がまだ無い言語では、いまの1行を残す
+  if (latest && strip && page(strip.getAttribute('href')) !== page(latest.url || top.url)) {
+    strip.href = latest.url || top.url; strip.textContent = latest.title;
   }
 })();

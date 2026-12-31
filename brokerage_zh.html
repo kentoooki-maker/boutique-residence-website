@@ -7,25 +7,10 @@
 <title>房地产中介服务 | BR&amp;CO.</title>
 <meta name="description" content="BoutiqueResidence&amp;Co. 的房地产中介服务。以福冈市为中心，中介事业用地、投资收益物业、高端住宅与度假用地，规模为1,000万日元至200亿日元。非公开交易，严守秘密。宅建业执照：福岡県知事（1）第21165号。">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif SC', 'Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Noto+Serif+SC:wght@300;400;500;600&amp;family=Noto+Serif+JP:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="assets/site/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
 <style>
         .scroll-ticker { display: flex; white-space: nowrap; animation: ticker 35s linear infinite; }
         @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -283,49 +268,41 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br br-lit bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 <!-- Header / Nav -->
-<nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-<a href="index_zh.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&amp;CO.
-        </a>
-<div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent items-center">
-<a href="#forsale" class="hover:text-gold transition-colors hidden 2xl:block">出售物业</a>
-<a href="#rental" class="hover:text-gold transition-colors hidden 2xl:block">出租物业</a>
-<a href="#wanted" class="hover:text-gold transition-colors hidden 2xl:block">征集物业</a>
-<a href="#transactions" class="hover:text-gold transition-colors hidden 2xl:block">交易实绩</a>
-<a href="#contact" class="hover:text-gold transition-colors hidden 2xl:block">联系我们</a>
-<span class="opacity-10 ml-2 mr-2 hidden 2xl:block">|</span>
-<details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="语言">简体中文 <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><a href="brokerage.html" lang="ja" hreflang="ja" class="block px-5 py-2 hover:text-gold transition-colors">日本語</a><a href="brokerage_en.html" lang="en" hreflang="en" class="block px-5 py-2 hover:text-gold transition-colors">English</a><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">简体中文</span><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service_zh.html" data-nav="service" data-cta="nav_service" class="font-serif tracking-wider hover:text-gold transition-colors">服务</a>
-<span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-<a href="index_zh.html" class="hidden lg:inline hover:text-gold transition-colors">HOME</a>
-<span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-<a href="fukuoka_zh.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-<span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-<a href="international_desk_en.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-</div>
+<nav class="br-nav" aria-label="菜单">
+<a class="logo" href="index_zh.html">BR&amp;CO.</a>
+<a href="service_zh.html" data-nav="service" data-cta="nav_service">服务</a>
+<a href="projects_en.html">项目</a>
+<a href="fukuoka_zh.html">福冈</a>
+<a href="international_desk_en.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language，选择语言"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="brokerage.html" lang="ja" hreflang="ja">日本語</a><a href="brokerage_en.html" lang="en" hreflang="en">English</a><a href="brokerage_zh.html" aria-current="true">简体中文</a><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>菜单</summary><div>
+<a href="service_zh.html" data-nav="service" data-cta="nav_service">服务</a>
+<a href="projects_en.html">项目</a>
+<a href="fukuoka_zh.html">福冈</a>
+<a href="international_desk_en.html">International Desk</a></div></details>
 </nav>
 <!-- Ticker Bar -->
-<div class="fixed top-[77px] lg:top-[85px] w-full z-40 bg-accent/5 border-b border-accent/10 overflow-hidden py-2">
-<div class="scroll-ticker">
-<span class="inline-block px-8 text-[10px] tracking-[0.3em] font-en text-accent/50 uppercase"> 现正积极征集事业用地、投资物业与高端住宅的出售信息 | 非公开交易，严守秘密 | ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA | CONFIDENTIAL INQUIRIES WELCOME | 现正积极征集事业用地、投资物业与高端住宅的出售信息 | 非公开交易，严守秘密 | ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA | CONFIDENTIAL INQUIRIES WELCOME | </span>
-</div>
-</div>
+
 <!-- Hero -->
-<section class="pt-[140px] lg:pt-[160px] pb-20 lg:pb-32 px-6 lg:px-12 bg-base">
-<div class="max-w-4xl mx-auto fade-in-up">
-<span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-6">Boutique Real Estate Brokerage</span>
-<h1 class="text-3xl lg:text-5xl font-light tracking-widest mb-12 border-b border-accent/10 pb-12">房地产中介服务</h1>
-<p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl"> 从法人的事业用地，到个人与法人的投资物业及自用需求，我们受理1,000万日元至约200亿日元规模的项目，涵盖以下领域：高端住宅、度假物业、商业领域与艺术画廊。<br><br> 对于能为城市带来文化、滋养与影响力的各类房地产，我们兼具房地产企业与建筑创作者两种身份，并以科技加以强化，推进着眼未来的中介事业，为业主及相关各方的价值创造与资产构建作出贡献。 </p>
-<p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl mt-6">以福冈与东京为中心，其他地区及海外则通过与合作伙伴的协作提供支持。</p>
-<div class="mt-10 flex gap-4">
-<a href="#wanted" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors"> 提供物业信息 </a>
-<a href="#contact" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors"> 联系我们 </a>
+<header class="br-hero wide">
+<figure><img src="assets/home/dining.jpg" alt="" width="1920" height="1080" fetchpriority="high"></figure>
+<div>
+<p class="label">Boutique Real Estate Brokerage</p>
+<h1 class="big">房地产中介服务</h1>
+
+
+<p class="note">此为研究示意图，并非已完工的建筑。</p>
+</div>
+</header>
+<div class="br-tick">
+<div class="scroll-ticker">
+<span style="padding:0 16px"> 现正积极征集事业用地、投资物业与高端住宅的出售信息 | 非公开交易，严守秘密 | ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA | CONFIDENTIAL INQUIRIES WELCOME | 现正积极征集事业用地、投资物业与高端住宅的出售信息 | 非公开交易，严守秘密 | ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA | CONFIDENTIAL INQUIRIES WELCOME | </span>
 </div>
 </div>
-</section>
+<nav class="br-local" aria-label="服务"><a href="#forsale">出售物业</a><a href="#rental">出租物业</a><a href="#wanted">征集物业</a><a href="#transactions">交易实绩</a><a href="#contact">联系我们</a></nav>
+<div class="br-lead"><p> 从法人的事业用地，到个人与法人的投资物业及自用需求，我们受理1,000万日元至约200亿日元规模的项目，涵盖以下领域：高端住宅、度假物业、商业领域与艺术画廊。<br><br> 对于能为城市带来文化、滋养与影响力的各类房地产，我们兼具房地产企业与建筑创作者两种身份，并以科技加以强化，推进着眼未来的中介事业，为业主及相关各方的价值创造与资产构建作出贡献。 </p><p>以福冈与东京为中心，其他地区及海外则通过与合作伙伴的协作提供支持。</p><div class="acts"><a class="br-act" href="#wanted">提供物业信息</a><a class="br-act" href="#contact">联系我们</a></div></div>
 <!-- For Sale Listings -->
 <section id="forsale" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
 <div class="max-w-4xl mx-auto fade-in-up">
@@ -350,6 +327,7 @@
 <p class="text-sm leading-loose tracking-widest text-accent/60"> 目前未公开。 </p>
 </div>
 </section>
+<figure class="br-band"><div><img src="assets/home/green.jpg" alt="" width="1500" height="1125" loading="lazy"></div></figure>
 <!-- Wanted Section -->
 <section id="wanted" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
 <div class="max-w-4xl mx-auto fade-in-up">
@@ -362,7 +340,7 @@
 <div class="flex items-start gap-6">
 <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">01</span>
 <div>
-<h3 class="tracking-widest mb-3" style="color:#1a2332">事业用地・开发用地</h3>
+<h3 class="tracking-widest mb-3" style="color:#141b17">事业用地・开发用地</h3>
 <p class="text-xs leading-loose text-accent/60 tracking-widest"> 100坪（约330平方米）以上的土地（空地或有旧屋均可）。对象地区为福冈市内及近郊、九州各城市。 </p>
 </div>
 </div>
@@ -371,7 +349,7 @@
 <div class="flex items-start gap-6">
 <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">02</span>
 <div>
-<h3 class="tracking-widest mb-3" style="color:#1a2332">投资收益物业</h3>
+<h3 class="tracking-widest mb-3" style="color:#141b17">投资收益物业</h3>
 <p class="text-xs leading-loose text-accent/60 tracking-widest"> 收益率4%以上的整栋公寓、大楼与商业设施。交易规模：1,000万日元至200亿日元。可介绍给日本国内外的投资者。 </p>
 </div>
 </div>
@@ -380,7 +358,7 @@
 <div class="flex items-start gap-6">
 <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">03</span>
 <div>
-<h3 class="tracking-widest mb-3" style="color:#1a2332">高端住宅・旅馆・料亭</h3>
+<h3 class="tracking-widest mb-3" style="color:#141b17">高端住宅・旅馆・料亭</h3>
 <p class="text-xs leading-loose text-accent/60 tracking-widest"> 具有历史的料亭、旅馆与奢华住宅的事业承继项目。也可由 BR&amp;CO. 集团提出再生与开发方案。 </p>
 </div>
 </div>
@@ -389,7 +367,7 @@
 <div class="flex items-start gap-6">
 <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">04</span>
 <div>
-<h3 class="tracking-widest mb-3" style="color:#1a2332">度假用地</h3>
+<h3 class="tracking-widest mb-3" style="color:#141b17">度假用地</h3>
 <p class="text-xs leading-loose text-accent/60 tracking-widest"> 海岸、山间、温泉地等自然环境优越的用地。正在研究开发为 Auberge（附住宿的餐厅）或高级别墅用地。 </p>
 </div>
 </div>
@@ -398,7 +376,7 @@
 <div class="flex items-start gap-6">
 <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">05</span>
 <div>
-<h3 class="tracking-widest mb-3" style="color:#1a2332">其他（具有历史价值、文化背景，或受当地喜爱的设施等）</h3>
+<h3 class="tracking-widest mb-3" style="color:#141b17">其他（具有历史价值、文化背景，或受当地喜爱的设施等）</h3>
 <p class="text-xs leading-loose text-accent/60 tracking-widest"> 即使是在一般市场上难以获得评价的物业，也可以通过解读创作者与历史背景，创造新的价值。欢迎与我们一同思考活用方式。 </p>
 </div>
 </div>
@@ -416,41 +394,29 @@
 <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-4 border-b border-accent/10 pb-8">关于个人信息的处理</h2>
 <p class="text-xs leading-loose tracking-widest text-accent/60 mt-8 mb-12"> BoutiqueResidence&amp;Co.株式会社（以下称“本公司”）遵守日本个人信息保护法及其他相关法令，并将妥善管理与保护客户的个人信息视为重要责任。 </p>
 <div class="space-y-0 text-sm leading-loose tracking-widest text-accent/80">
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — 个人信息的收集</h3>
-<p>本公司仅在处理咨询、物业商谈及买卖中介业务所必需的范围内，收集姓名、联系方式、物业信息等个人信息。收集时采用合法且公正的方式，并事先向客户说明使用目的。</p>
-</div>
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — 使用目的</h3>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — 个人信息的收集</h3><div>
+<p>本公司仅在处理咨询、物业商谈及买卖中介业务所必需的范围内，收集姓名、联系方式、物业信息等个人信息。收集时采用合法且公正的方式，并事先向客户说明使用目的。</p></div></div>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — 使用目的</h3><div>
 <p>所取得的个人信息仅用于以下目的，不会超出目的范围使用。</p>
 <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
 <li>・ 执行房地产买卖与中介业务，以及与之相关的联系</li>
 <li>・ 提供物业信息与市场信息（在取得您同意的情况下）</li>
 <li>・ 回复咨询</li>
 <li>・ 履行法令规定的义务</li>
-</ul>
-</div>
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — 禁止向第三方提供</h3>
+</ul></div></div>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — 禁止向第三方提供</h3><div>
 <p>除下列情况外，本公司绝不向第三方提供或披露客户的个人信息。</p>
 <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
 <li>・ 取得客户本人同意时</li>
 <li>・ 法令规定有披露义务时</li>
 <li>・ 为保护生命、身体或财产所必需，且难以取得本人同意时</li>
-</ul>
-</div>
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — 安全管理措施</h3>
-<p>为防止个人信息的泄露、灭失与毁损，本公司采取组织上与技术上适当的安全管理措施，并对处理个人信息的从业人员进行必要且适当的监督。</p>
-</div>
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — 披露、更正与删除的请求</h3>
-<p>客户有权就本公司持有的本人个人信息，请求披露、更正、补充、删除或停止使用。请通过下列联系方式与我们联系。我们将在确认本人身份后，于合理期间内处理。</p>
-</div>
-<div class="border-t border-accent/10 py-8">
-<h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — 遵守法令与指引</h3>
-<p>本公司遵守日本《个人信息保护法》、国土交通省《不动产业个人信息保护法指引》及其他相关法令与指引，并持续改进个人信息保护方针。</p>
-</div>
+</ul></div></div>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — 安全管理措施</h3><div>
+<p>为防止个人信息的泄露、灭失与毁损，本公司采取组织上与技术上适当的安全管理措施，并对处理个人信息的从业人员进行必要且适当的监督。</p></div></div>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — 披露、更正与删除的请求</h3><div>
+<p>客户有权就本公司持有的本人个人信息，请求披露、更正、补充、删除或停止使用。请通过下列联系方式与我们联系。我们将在确认本人身份后，于合理期间内处理。</p></div></div>
+<div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — 遵守法令与指引</h3><div>
+<p>本公司遵守日本《个人信息保护法》、国土交通省《不动产业个人信息保护法指引》及其他相关法令与指引，并持续改进个人信息保护方针。</p></div></div>
 <div class="border-t border-accent/10 pt-8">
 <p class="text-accent/40 text-xs tracking-widest leading-loose"> BoutiqueResidence&amp;Co.株式会社<br> 宅地建物取引業 福岡県知事（1）第21165号<br> 〒810-0031 福冈市中央区谷1-2-46-208<br>
                         E-mail: info@boutiqueresidenceandco.com
@@ -487,24 +453,14 @@
 </div>
 </section>
 <!-- Footer -->
-<aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">内容确认者：<a href="representative_zh.html" class="underline underline-offset-4">代表取缔役 大木 健人（一级建筑士・宅地建物取引士）</a><br><time datetime="2026-12-31">更新日期：2026年12月31日</time></aside>
-<p data-note class="py-6 px-6 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">本页为日语页面的参考译文，内容以日语页面为准。目前以日语或英语回复咨询。</p>
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center lg:text-left relative overflow-hidden">
-<div class="max-w-7xl mx-auto">
-<div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2 lg:text-center text-center">
-                BR&amp;CO.
-            </div>
-<div class="mt-8 flex justify-center items-center gap-3">
-<span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-<a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"></path></svg>
-</a>
-</div>
-<div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase lg:text-center text-center">
-                © 2026 Boutique Residence &amp; Co. All Rights Reserved.
-            </div>
-</div>
+<aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049">内容确认者：<a href="representative_zh.html" class="underline underline-offset-4">代表取缔役 大木 健人（一级建筑士・宅地建物取引士）</a><br><time datetime="2026-12-31">更新日期：2026年12月31日</time></aside>
+<p data-note class="py-6 px-6 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049">本页为日语页面的参考译文，内容以日语页面为准。目前以日语或英语回复咨询。</p>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission_en.html">Mission &amp; Value</a><a href="representative_zh.html">公司概要</a><a href="service_zh.html">服务</a><a href="projects_en.html">项目</a><a href="fukuoka_zh.html">福冈</a><a href="property_advisory_zh.html">购买前的咨询</a><a href="international_desk_en.html">International Desk</a><a href="news_en.html">消息</a><a href="privacy_en.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>BoutiqueResidence&amp;Co.株式会社　〒810-0031 福冈市中央区谷1-2-46-208<br>宅地建物取引業 福岡県知事（1）第21165号<br>© 2026 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
 </footer>
 <script src="script.js"></script>
+<script defer src="assets/home/scene.js"></script>
 </body>
 </html>

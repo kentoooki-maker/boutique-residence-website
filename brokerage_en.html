@@ -6,25 +6,10 @@
     <title>Real Estate Brokerage | BR&amp;CO.</title>
     <meta name="description" content="Real estate brokerage by BoutiqueResidence&amp;Co.: development land, income-producing investments, high-end residences and resort land in Fukuoka, from JPY 10 million to JPY 20 billion. Off-market and fully confidential.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="assets/site/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Shippori+Antique&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
     <style>
         .scroll-ticker { display: flex; white-space: nowrap; animation: ticker 35s linear infinite; }
         @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -282,36 +267,40 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br br-lit bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 
     <!-- Header / Nav -->
-    <nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-        <a href="index_en.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&amp;CO.
-        </a>
-        <div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent items-center">
-            <a href="#forsale" class="hover:text-gold transition-colors hidden 2xl:block">For Sale</a>
-            <a href="#rental" class="hover:text-gold transition-colors hidden 2xl:block">Rentals</a>
-            <a href="#wanted" class="hover:text-gold transition-colors hidden 2xl:block">Seeking</a>
-            <a href="#transactions" class="hover:text-gold transition-colors hidden 2xl:block">Track Record</a>
-            <a href="#contact" class="hover:text-gold transition-colors hidden 2xl:block">Contact</a>
-            <span class="opacity-10 ml-2 mr-2 hidden 2xl:block">|</span>
-            <details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="Language">English <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><a href="brokerage.html" lang="ja" hreflang="ja" class="block px-5 py-2 hover:text-gold transition-colors">日本語</a><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">English</span><a href="brokerage_zh.html" lang="zh-Hans" hreflang="zh-Hans" class="block px-5 py-2 hover:text-gold transition-colors">简体中文</a><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service_en.html" data-nav="service" data-cta="nav_service" class="font-en hover:text-gold transition-colors">Services</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="index_en.html" class="hidden lg:inline hover:text-gold transition-colors">HOME</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="fukuoka_en.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="international_desk_en.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-        </div>
-    </nav>
+    <nav class="br-nav" aria-label="Menu">
+<a class="logo" href="index_en.html">BR&amp;CO.</a>
+<a href="service_en.html" data-nav="service" data-cta="nav_service">Services</a>
+<a href="projects_en.html">Projects</a>
+<a href="fukuoka_en.html">Fukuoka</a>
+<a href="international_desk_en.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language, choose a language"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="brokerage.html" lang="ja" hreflang="ja">日本語</a><a href="brokerage_en.html" aria-current="true">English</a><a href="brokerage_zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>Menu</summary><div>
+<a href="service_en.html" data-nav="service" data-cta="nav_service">Services</a>
+<a href="projects_en.html">Projects</a>
+<a href="fukuoka_en.html">Fukuoka</a>
+<a href="international_desk_en.html">International Desk</a></div></details>
+</nav>
 
     <!-- Ticker Bar -->
-    <div class="fixed top-[77px] lg:top-[85px] w-full z-40 bg-accent/5 border-b border-accent/10 overflow-hidden py-2">
+    
+
+    <!-- Hero -->
+    <header class="br-hero wide">
+<figure><img src="assets/home/dining.jpg" alt="" width="1920" height="1080" fetchpriority="high"></figure>
+<div>
+<p class="label">Boutique Real Estate Brokerage</p>
+<h1 class="big">Real Estate Brokerage</h1>
+
+
+<p class="note">Concept image. This is not a completed building.</p>
+</div>
+</header>
+<div class="br-tick">
         <div class="scroll-ticker">
-            <span class="inline-block px-8 text-[10px] tracking-[0.3em] font-en text-accent/50 uppercase">
+            <span style="padding:0 16px">
                 ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA &nbsp;|&nbsp;
                 CONFIDENTIAL INQUIRIES WELCOME &nbsp;|&nbsp;
                 OFF-MARKET TRANSACTIONS HANDLED WITH FULL DISCRETION &nbsp;|&nbsp;
@@ -323,27 +312,11 @@
             </span>
         </div>
     </div>
-
-    <!-- Hero -->
-    <section class="pt-[140px] lg:pt-[160px] pb-20 lg:pb-32 px-6 lg:px-12 bg-base">
-        <div class="max-w-4xl mx-auto fade-in-up">
-            <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-6">Boutique Real Estate Brokerage</span>
-            <h1 class="font-en text-3xl lg:text-5xl font-light tracking-widest mb-12 border-b border-accent/10 pb-12">Real Estate Brokerage</h1>
-            <p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl">
+<nav class="br-local" aria-label="Services"><a href="#forsale">For Sale</a><a href="#rental">Rentals</a><a href="#wanted">Seeking</a><a href="#transactions">Track Record</a><a href="#contact">Contact</a></nav>
+<div class="br-lead"><p>
                 We pursue real estate information and transactions guided by sensibility — reaching places that conventional search-and-filter brokerage simply cannot. Together with owners and partners who share our values, we contribute to activating exceptional off-market properties that never reach the open market.<br/><br/>
                 Our portfolio spans corporate land, investment properties (¥10M–¥20B), high-end residences, resorts, and commercial developments. With the perspective of both a real estate professional and an architectural creator — amplified by technology — we are committed to deep value creation and enduring asset building for our clients and stakeholders.
-            </p>
-            <p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl mt-6">We focus on Fukuoka and Tokyo, and support clients in other parts of Japan and overseas by working with partners.</p>
-            <div class="mt-10 flex gap-4">
-                <a href="#wanted" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors">
-                    Submit a Property
-                </a>
-                <a href="#contact" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors">
-                    Get in Touch
-                </a>
-            </div>
-        </div>
-    </section>
+            </p><p>We focus on Fukuoka and Tokyo, and support clients in other parts of Japan and overseas by working with partners.</p><div class="acts"><a class="br-act" href="#wanted">Submit a Property</a><a class="br-act" href="#contact">Get in Touch</a></div></div>
 
     <!-- For Sale Listings -->
     <section id="forsale" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
@@ -378,7 +351,8 @@
         </div>
     </section>
 
-    <!-- Wanted Section -->
+    <figure class="br-band"><div><img src="assets/home/green.jpg" alt="" width="1500" height="1125" loading="lazy"></div></figure>
+<!-- Wanted Section -->
     <section id="wanted" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
         <div class="max-w-4xl mx-auto fade-in-up">
             <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-4">Actively Seeking</span>
@@ -394,7 +368,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">01</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">Commercial &amp; Development Land</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">Commercial &amp; Development Land</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 Land of 330㎡+ (vacant or with existing structure). Fukuoka city and surrounding areas, as well as major cities across Kyushu.
                             </p>
@@ -405,7 +379,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">02</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">Investment Properties</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">Investment Properties</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 Whole-building apartments, office buildings, and commercial facilities with a yield of 4%+. Transaction range: ¥10M–¥20B. Introduction to domestic and international investors available.
                             </p>
@@ -416,7 +390,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">03</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">High-End Residences, Ryokan &amp; Ryotei</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">High-End Residences, Ryokan &amp; Ryotei</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 Business succession opportunities for historic restaurants, traditional inns, and luxury residences. Regeneration and redevelopment proposals available through the BR&amp;CO. group.
                             </p>
@@ -427,7 +401,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">04</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">Resort Land</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">Resort Land</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 Sites in coastal, mountain, or hot spring areas with strong natural surroundings. Development potential for auberges and luxury villa communities under consideration.
                             </p>
@@ -438,7 +412,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">05</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">Other — Historic, Cultural &amp; Community-Rooted Properties</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">Other — Historic, Cultural &amp; Community-Rooted Properties</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 Even properties that are difficult to evaluate in conventional markets can be reimagined through the lens of creators and cultural history. We would love to explore new possibilities together.
                             </p>
@@ -464,41 +438,29 @@
                 Boutique Residence &amp; Co. Inc. (the "Company") recognises the protection of personal information as an important responsibility, and complies with the Act on the Protection of Personal Information and all other applicable laws and regulations.
             </p>
             <div class="space-y-0 text-sm leading-loose tracking-widest text-accent/80">
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — Collection of Personal Information</h3>
-                    <p>The Company collects personal information such as names, contact details, and property information only to the extent necessary for handling enquiries, property consultations, and brokerage transactions. Collection is carried out through lawful and fair means, with the purpose of use disclosed to the individual in advance.</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — Purpose of Use</h3>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — Collection of Personal Information</h3><div>
+                    <p>The Company collects personal information such as names, contact details, and property information only to the extent necessary for handling enquiries, property consultations, and brokerage transactions. Collection is carried out through lawful and fair means, with the purpose of use disclosed to the individual in advance.</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — Purpose of Use</h3><div>
                     <p>Personal information obtained will be used solely for the following purposes. It will not be used beyond the stated scope.</p>
                     <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
                         <li>· Conducting real estate sales and brokerage services and related communications</li>
                         <li>· Providing property and market information (with consent)</li>
                         <li>· Responding to enquiries</li>
                         <li>· Fulfilling obligations required by law</li>
-                    </ul>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — No Disclosure to Third Parties</h3>
+                    </ul></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — No Disclosure to Third Parties</h3><div>
                     <p>The Company will not provide or disclose personal information to any third party, except in the following cases.</p>
                     <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
                         <li>· With the consent of the individual</li>
                         <li>· When disclosure is required by law</li>
                         <li>· When necessary to protect life, body, or property and consent is difficult to obtain</li>
-                    </ul>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — Security Management</h3>
-                    <p>The Company implements appropriate organisational and technical security measures to prevent leakage, loss, or damage of personal information, and ensures proper supervision of all personnel handling such information.</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — Rights of Access, Correction &amp; Deletion</h3>
-                    <p>Individuals have the right to request disclosure, correction, addition, deletion, or suspension of use of their personal information held by the Company. Please contact us using the details below. Requests will be handled within a reasonable period following identity verification.</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — Compliance</h3>
-                    <p>The Company complies with the Act on the Protection of Personal Information, the Ministry of Land, Infrastructure, Transport and Tourism's guidelines on personal information protection in the real estate industry, and all other applicable laws and guidelines, and will continually improve its privacy practices.</p>
-                </div>
+                    </ul></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — Security Management</h3><div>
+                    <p>The Company implements appropriate organisational and technical security measures to prevent leakage, loss, or damage of personal information, and ensures proper supervision of all personnel handling such information.</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — Rights of Access, Correction &amp; Deletion</h3><div>
+                    <p>Individuals have the right to request disclosure, correction, addition, deletion, or suspension of use of their personal information held by the Company. Please contact us using the details below. Requests will be handled within a reasonable period following identity verification.</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — Compliance</h3><div>
+                    <p>The Company complies with the Act on the Protection of Personal Information, the Ministry of Land, Infrastructure, Transport and Tourism's guidelines on personal information protection in the real estate industry, and all other applicable laws and guidelines, and will continually improve its privacy practices.</p></div></div>
                 <div class="border-t border-accent/10 pt-8">
                     <p class="text-accent/40 text-xs tracking-widest leading-loose">
                         Boutique Residence &amp; Co. Inc.<br>
@@ -546,24 +508,14 @@
     </section>
 
     <!-- Footer -->
-    <aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">Reviewed by: <a href="representative_en.html" class="underline underline-offset-4">Kento Oki, CEO (first-class architect, licensed real estate transaction specialist)</a><br><time datetime="2026-12-31">Updated: December 31, 2026</time></aside>
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center lg:text-left relative overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2 lg:text-center text-center">
-                BR&amp;CO.
-            </div>
-            <div class="mt-8 flex justify-center items-center gap-3">
-                <span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-                <a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                </a>
-            </div>
-            <div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase lg:text-center text-center">
-                &copy; 2026 Boutique Residence &amp; Co. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+    <aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049">Reviewed by: <a href="representative_en.html" class="underline underline-offset-4">Kento Oki, CEO (first-class architect, licensed real estate transaction specialist)</a><br><time datetime="2026-12-31">Updated: December 31, 2026</time></aside>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission_en.html">Mission &amp; Value</a><a href="representative_en.html">Company</a><a href="service_en.html">Services</a><a href="projects_en.html">Projects</a><a href="fukuoka_en.html">Fukuoka</a><a href="property_advisory_en.html">Buying</a><a href="international_desk_en.html">International Desk</a><a href="news_en.html">News</a><a href="privacy_en.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>Boutique Residence &amp; Co. Inc.　1-2-46-208 Tani, Chuo-ku, Fukuoka 810-0031<br>Real Estate Brokerage License: Governor of Fukuoka (1) No. 21165<br>© 2026 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
+</footer>
 
     <script src="script.js"></script>
+<script defer src="assets/home/scene.js"></script>
 </body>
 </html>

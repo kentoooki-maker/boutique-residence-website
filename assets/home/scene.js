@@ -156,6 +156,8 @@ if (!still) {
   watch('.in img', () => !layered || walkProgress() > .36);
   watch('.pair img[src$="green.jpg"]');
   watch('.end figure img');
+  watch('.br-hero img');
+  watch('.br-band img');
   const loop = now => {
     if (!document.hidden) for (const s of scenes) if (s.visible()) s.draw(now / 1000 % 3600);
     requestAnimationFrame(loop);
