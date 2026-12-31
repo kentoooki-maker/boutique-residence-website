@@ -151,7 +151,7 @@ p.pprrppppprrpp.p
     const art = SEASON.gate.split('\n'), pair = [paint(art, 4), paint(art.map(r => [...r].reverse().join('')), 4)];
     pair.forEach(c => { c.className = 'season-gate'; c.setAttribute('aria-hidden', 'true'); }); logo.prepend(pair[0]); logo.append(pair[1]); made.push(...pair);
     // 1ドットは、広い画面で2、スマホで1.5（狭い機種は1）
-    style('nav .logo{display:flex;align-items:center;gap:9px}.season-gate{width:34px;height:44px;flex:none;image-rendering:pixelated}@media(max-width:820px){nav .logo{gap:6px}.season-gate{width:25.5px;height:33px}}@media(max-width:379px){nav .logo{gap:5px}.season-gate{width:17px;height:22px}}');
+    style('nav .logo{display:flex;align-items:center;gap:9px}.season-gate{width:34px;height:44px;flex:none;image-rendering:pixelated}@media(max-width:820px){nav .logo{gap:6px}.season-gate{width:25.5px;height:33px}}@media(max-width:389px){nav .logo{gap:5px}.season-gate{width:17px;height:22px}}');
   };
 
   // --- ひとこと：小さなドット絵が、少し間をおいてから話しかける ---
