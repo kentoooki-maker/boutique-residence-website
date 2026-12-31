@@ -6,25 +6,10 @@
     <title>Mission & Vision | BR&CO.</title>
     <meta name="description" content="BR&amp;CO.の目指す使命とビジョン。">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="assets/site/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Shippori+Antique&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVHG55W3J"></script>
     <script>
@@ -94,38 +79,39 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br br-lit bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 
     <!-- Header / Nav -->
-    <nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-        <a href="index.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&CO.
-        </a>
-        <div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent transition-colors items-center">
-            <details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="言語">日本語 <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">日本語</span><a href="mission_en.html" lang="en" hreflang="en" class="block px-5 py-2 hover:text-gold transition-colors">English</a><a href="index_zh.html" lang="zh-Hans" hreflang="zh-Hans" class="block px-5 py-2 hover:text-gold transition-colors">简体中文</a><a href="index_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="index_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service.html" data-nav="service" data-cta="nav_service" class="font-serif tracking-wider hover:text-gold transition-colors">サービス</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="index.html" class="hidden lg:inline hover:text-gold transition-colors">BACK TO HOME</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="fukuoka.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="international_desk.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-        </div>
-    </nav>
+    <nav class="br-nav" aria-label="メニュー">
+<a class="logo" href="index.html">BR&amp;CO.</a>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html">福岡</a>
+<a href="international_desk.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language、言語を選ぶ"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="mission.html" aria-current="true">日本語</a><a href="mission_en.html" lang="en" hreflang="en">English</a><a href="index_zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="index_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="index_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>メニュー</summary><div>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html">福岡</a>
+<a href="international_desk.html">International Desk</a></div></details>
+</nav>
 
     <!-- Mission / Value -->
-    <main class="pt-32 pb-16 lg:pt-48 lg:pb-32 px-6 lg:px-12 bg-base min-h-screen">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="font-en text-gold text-lg lg:text-xl tracking-[0.3em] mb-20 fade-in-up uppercase border-b border-accent/10 pb-8">Mission & Value</h1>
-            
-            <div class="space-y-16 lg:space-y-24 mb-20">
-                <!-- Mission -->
-                <div class="fade-in-up delay-100">
-                    <span class="block font-en text-gold text-xs lg:text-sm tracking-[0.3em] mb-6 uppercase">Mission</span>
-                    <h2 class="font-en text-4xl lg:text-6xl font-light tracking-[0.1em]">Elevate Every Street</h2>
-                </div>
+    <header class="br-hero wide">
+<figure><img src="assets/home/town.jpg" alt="" width="1500" height="844" fetchpriority="high"></figure>
+<div>
+<h1 class="label">Mission & Value<span>Mission</span></h1>
+<h2 class="big">Elevate Every Street</h2>
 
+
+
+</div>
+</header>
+<main class="pt-32 pb-16 lg:pt-48 lg:pb-32 px-6 lg:px-12 bg-base min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            
+            
+            <div class="br-value">
                 <!-- Value -->
                 <div class="fade-in-up delay-200">
                     <span class="block font-en text-gold text-xs lg:text-sm tracking-[0.3em] mb-6 uppercase">Value</span>
@@ -134,29 +120,24 @@
             </div>
 
             <!-- Description -->
-            <div class="pt-16 border-t border-accent/10 fade-in-up delay-300">
-                <p class="text-sm lg:text-[16px] leading-[2.5] tracking-widest text-accent/80">
-                    量産型のラグジュアリーではない。<br class="hidden lg:block"/>
-                    私たちが創り出すのは、一つひとつの土地や建築が持つ「物語性」と「文化的文脈」を重んじるブティックスタイルの不動産です。<br/><br/>
-                    歴史ある料亭や旅館の趣を受け継ぎ、現代の美意識と掛け合わせることで、<br class="hidden lg:block"/>
-                    国内外の目利き層へと日本独自の文化を体験するゲートウェイたらんとしています。
-                </p>
+            <div class="axis fade-in-up">
+                <p class="text-sm lg:text-[16px] leading-[2.5] tracking-widest text-accent/80">量産型のラグジュアリーは手がけません。<br/><br/>つくるのは、その土地の歴史や文化を引き継ぐ不動産です。料亭や旅館が受け継いできた趣を読み、いまの建築と組み合わせます。<br/><br/>国内外の方が、日本の文化に触れる入口になればと考えています。</p>
             </div>
             <!-- BRCO-EXPANDED -->
-            <div class="pt-20 mt-20 border-t border-accent/10 text-left max-w-3xl mx-auto space-y-16">
+            <div class="br-why">
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Why “Elevate Every Street”</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Why “Elevate Every Street”</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         街は、一度にはよくなりません。区画整理でも、再開発計画でもなく、実際に街の表情を変えるのは、一棟の建築です。ある通りに、その土地の文脈を正しく読んだ建築が一つ建つ。すると隣の敷地の使われ方が変わり、通りを歩く人の速度が変わり、やがてその一帯に対する評価が変わっていきます。
                     </p>
                     <p class="text-sm leading-loose tracking-widest text-accent/80 mt-6">
                         私たちが「Elevate Every Street」を掲げるのは、この順序を信じているからです。街全体の計画から入るのではなく、目の前の一棟から始める。そしてその一棟が、周囲に対して無関心でないこと。これが私たちの仕事の最小単位です。
                     </p>
-                </section>
+                </div></section>
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Why not mass-produced luxury</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Why not mass-produced luxury</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         量産型のラグジュアリーには、量産型の論理があります。再現性、スケール、どの土地でも同じ品質を担保できること。それは事業として合理的で、否定されるべきものではありません。
                     </p>
@@ -166,10 +147,10 @@
                     <p class="text-sm leading-loose tracking-widest text-accent/80 mt-6">
                         だから私たちは、規模ではなくブティックであることを選びました。手がけられる数は限られます。その代わり、一件ごとに文脈を読み切ります。
                     </p>
-                </section>
+                </div></section>
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">What “A Refined Japan” means</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">What “A Refined Japan” means</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         洗練とは、新しさのことではありません。文脈に対する解像度のことです。
                     </p>
@@ -179,10 +160,10 @@
                     <p class="text-sm leading-loose tracking-widest text-accent/80 mt-6">
                         私たちが料亭や旅館の事業承継・再生に関わるのは、懐古のためではありません。そこにある思想が、現代の住まいやホスピタリティにとって、いまも有効だと考えているからです。
                     </p>
-                </section>
+                </div></section>
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Three businesses, one question</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Three businesses, one question</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         BR&amp;CO. は、自社開発・プロデュース・不動産仲介という三つの事業を持っています。一見ばらばらに見えますが、いずれも「この場所は、本来どうあるべきか」という同じ問いの、異なる現れ方です。
                     </p>
@@ -203,10 +184,10 @@
                     <p class="text-sm leading-loose tracking-widest text-accent/80 mt-8">
                         三つを分けずに持っているのは、分業すると文脈が落ちるからです。企画した人間が事業計画を引かず、事業計画を引いた人間が運営を見なければ、最初に読んだはずの土地の物語は、工程のどこかで必ず失われます。
                     </p>
-                </section>
+                </div></section>
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Both operator and maker</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Both operator and maker</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         私たちは、不動産事業者であると同時に、つくり手であろうとしています。代表の大木健人は一級建築士であり、宅地建物取引士です。前職の野村不動産では累計1,000億円相当の分譲マンション企画開発に従事しグッドデザイン賞を受賞、デジタルガレージでは福岡支社長・オープンイノベーション統括責任者としてテクノロジー領域の事業立案に携わり、現在は九州大学大学院の建築系プログラム「BeCAT」でプロジェクトインキュベーターを務めています。
                     </p>
@@ -216,10 +197,10 @@
                     <p class="text-xs leading-loose tracking-widest text-accent/40 mt-6">
                         <a href="representative.html" class="hover:text-gold transition-colors border-b border-accent/20">会社概要・代表略歴を見る →</a>
                     </p>
-                </section>
+                </div></section>
 
-                <section class="fade-in-up">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">A gateway, in two languages</h3>
+                <section class="br-row fade-in-up">
+                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">A gateway, in two languages</h3><div>
                     <p class="text-sm leading-loose tracking-widest text-accent/80">
                         日本独自の文化を体験するゲートウェイでありたい ―― その対象は、国内の目利き層だけではありません。
                     </p>
@@ -229,7 +210,7 @@
                     <p class="text-xs leading-loose tracking-widest text-accent/40 mt-6">
                         <a href="international_desk.html" class="hover:text-gold transition-colors border-b border-accent/20">インターナショナルデスクを見る →</a>
                     </p>
-                </section>
+                </div></section>
 
             </div>
             <!-- /BRCO-EXPANDED -->
@@ -238,22 +219,11 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center lg:text-left relative overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2 lg:text-center text-center">
-                BR&CO.
-            </div>
-            <div class="mt-8 flex justify-center items-center gap-3">
-                <span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-                <a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                </a>
-            </div>
-            <div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase lg:text-center text-center">
-                &copy; 2026 Boutique Residence & Co. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission.html">Mission &amp; Value</a><a href="representative.html">会社概要</a><a href="service.html">サービス</a><a href="projects.html">プロジェクト</a><a href="fukuoka.html">福岡</a><a href="property_advisory.html">買う前のご相談</a><a href="international_desk.html">International Desk</a><a href="news.html">ニュース</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>BoutiqueResidence&amp;Co.株式会社　〒810-0031 福岡市中央区谷1-2-46-208<br>宅地建物取引業 福岡県知事（1）第21165号<br>© 2027 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
+</footer>
     <script src="script.js"></script>
 </body>
 </html>

@@ -7,25 +7,10 @@
 <title>公司概要 | BR&amp;CO.</title>
 <meta name="description" content="BoutiqueResidence&amp;Co.株式会社的公司概要。">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif SC', 'Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Noto+Serif+SC:wght@300;400;500;600&amp;family=Noto+Serif+JP:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="assets/site/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVHG55W3J"></script>
 <script>
@@ -265,28 +250,25 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 <!-- Header / Nav -->
-<nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-<a href="index_zh.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&amp;CO.
-        </a>
-<div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent transition-colors items-center">
-<details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="语言">简体中文 <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><a href="representative.html" lang="ja" hreflang="ja" class="block px-5 py-2 hover:text-gold transition-colors">日本語</a><a href="representative_en.html" lang="en" hreflang="en" class="block px-5 py-2 hover:text-gold transition-colors">English</a><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">简体中文</span><a href="representative_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="representative_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service_zh.html" data-nav="service" data-cta="nav_service" class="font-serif tracking-wider hover:text-gold transition-colors">服务</a>
-<span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-<a href="index_zh.html" class="hidden lg:inline hover:text-gold transition-colors">BACK TO HOME</a>
-<span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-<a href="fukuoka_zh.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-<span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-<a href="international_desk_en.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-</div>
+<nav class="br-nav" aria-label="菜单">
+<a class="logo" href="index_zh.html">BR&amp;CO.</a>
+<a href="service_zh.html" data-nav="service" data-cta="nav_service">服务</a>
+<a href="projects_en.html">项目</a>
+<a href="fukuoka_zh.html">福冈</a>
+<a href="international_desk_en.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language，选择语言"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="representative.html" lang="ja" hreflang="ja">日本語</a><a href="representative_en.html" lang="en" hreflang="en">English</a><a href="representative_zh.html" aria-current="true">简体中文</a><a href="representative_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="representative_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>菜单</summary><div>
+<a href="service_zh.html" data-nav="service" data-cta="nav_service">服务</a>
+<a href="projects_en.html">项目</a>
+<a href="fukuoka_zh.html">福冈</a>
+<a href="international_desk_en.html">International Desk</a></div></details>
 </nav>
+<header class="br-head"><h1 class="label">Company</h1><h2 class="big">公司概要</h2></header>
 <main class="pt-32 pb-16 lg:pt-48 lg:pb-32 px-6 lg:px-12 bg-base min-h-screen">
 <div class="max-w-5xl mx-auto">
-<h1 class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-6 fade-in-up">Company</h1>
-<h2 class="text-3xl lg:text-4xl font-light tracking-widest mb-16 border-b border-accent/10 pb-10 fade-in-up"> 公司概要 </h2>
+
 <!-- Company Info -->
 <div class="mb-16 fade-in-up">
 <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-8">Company Information</h3>
@@ -354,21 +336,12 @@
 </div>
 </main>
 <!-- Footer -->
-<aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">内容确认者：<a href="representative_zh.html" class="underline underline-offset-4">代表取缔役 大木 健人（一级建筑士・宅地建物取引士）</a><br><time datetime="2026-12-31">更新日期：2026年12月31日</time></aside>
-<p data-note class="py-6 px-6 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">本页为日语页面的参考译文，内容以日语页面为准。目前以日语或英语回复咨询。</p>
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center relative overflow-hidden">
-<div class="max-w-7xl mx-auto">
-<div class="text-2xl font-en tracking-[0.15em] uppercase text-white mb-2">BR&amp;CO.</div>
-<div class="mt-8 flex justify-center items-center gap-3">
-<span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-<a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"></path></svg>
-</a>
-</div>
-<div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase">
-                © 2026 Boutique Residence &amp; Co. All Rights Reserved.
-            </div>
-</div>
+<aside data-updated class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049"><time datetime="2026-12-31">更新日期：2026年12月31日</time></aside>
+<p data-note class="py-6 px-6 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049">本页为日语页面的参考译文，内容以日语页面为准。目前以日语或英语回复咨询。</p>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission_en.html">Mission &amp; Value</a><a href="representative_zh.html">公司概要</a><a href="service_zh.html">服务</a><a href="projects_en.html">项目</a><a href="fukuoka_zh.html">福冈</a><a href="property_advisory_zh.html">购买前的咨询</a><a href="international_desk_en.html">International Desk</a><a href="news_en.html">消息</a><a href="privacy_en.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>BoutiqueResidence&amp;Co.株式会社　〒810-0031 福冈市中央区谷1-2-46-208<br>宅地建物取引業 福岡県知事（1）第21165号<br>© 2027 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
 </footer>
 <script src="script.js"></script>
 </body>

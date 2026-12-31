@@ -6,25 +6,10 @@
     <title>不動産仲介サービス | BR&amp;CO.</title>
     <meta name="description" content="BoutiqueResidence&amp;Co.の不動産仲介サービス。福岡市を中心に、事業用地・投資用収益物件・ハイエンドレジデンス・リゾート用地を1,000万円〜200億円の規模で仲介。オフマーケット・秘密厳守で対応します。宅建業免許：福岡県知事（1）第21165号。">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="assets/site/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Shippori+Antique&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
     <style>
         .scroll-ticker { display: flex; white-space: nowrap; animation: ticker 35s linear infinite; }
         @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -282,36 +267,40 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br br-lit bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 
     <!-- Header / Nav -->
-    <nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-        <a href="index.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&amp;CO.
-        </a>
-        <div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent items-center">
-            <a href="#forsale" class="hover:text-gold transition-colors hidden 2xl:block">売買物件</a>
-            <a href="#rental" class="hover:text-gold transition-colors hidden 2xl:block">賃貸物件</a>
-            <a href="#wanted" class="hover:text-gold transition-colors hidden 2xl:block">物件募集</a>
-            <a href="#transactions" class="hover:text-gold transition-colors hidden 2xl:block">取引実績</a>
-            <a href="#contact" class="hover:text-gold transition-colors hidden 2xl:block">お問い合わせ</a>
-            <span class="opacity-10 ml-2 mr-2 hidden 2xl:block">|</span>
-            <details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="言語">日本語 <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">日本語</span><a href="brokerage_en.html" lang="en" hreflang="en" class="block px-5 py-2 hover:text-gold transition-colors">English</a><a href="brokerage_zh.html" lang="zh-Hans" hreflang="zh-Hans" class="block px-5 py-2 hover:text-gold transition-colors">简体中文</a><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service.html" data-nav="service" data-cta="nav_service" class="font-serif tracking-wider hover:text-gold transition-colors">サービス</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="index.html" class="hidden lg:inline hover:text-gold transition-colors">HOME</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="fukuoka.html" class="hidden lg:inline hover:text-gold transition-colors">FUKUOKA</a>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="international_desk.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-        </div>
-    </nav>
+    <nav class="br-nav" aria-label="メニュー">
+<a class="logo" href="index.html">BR&amp;CO.</a>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html">福岡</a>
+<a href="international_desk.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language、言語を選ぶ"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="brokerage.html" aria-current="true">日本語</a><a href="brokerage_en.html" lang="en" hreflang="en">English</a><a href="brokerage_zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="brokerage_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="brokerage_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>メニュー</summary><div>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html">福岡</a>
+<a href="international_desk.html">International Desk</a></div></details>
+</nav>
 
     <!-- Ticker Bar -->
-    <div class="fixed top-[77px] lg:top-[85px] w-full z-40 bg-accent/5 border-b border-accent/10 overflow-hidden py-2">
+    
+
+    <!-- Hero -->
+    <header class="br-hero wide">
+<figure><img src="assets/home/dining.jpg" alt="" width="1920" height="1080" fetchpriority="high"></figure>
+<div>
+<p class="label">Boutique Real Estate Brokerage</p>
+<h1 class="big">不動産仲介サービス</h1>
+
+
+<p class="note">検討イメージです。完成した建物ではありません。</p>
+</div>
+</header>
+<div class="br-tick">
         <div class="scroll-ticker">
-            <span class="inline-block px-8 text-[10px] tracking-[0.3em] font-en text-accent/50 uppercase">
+            <span style="padding:0 16px">
                 現在、事業用地・投資物件・ハイエンドレジデンスの売却情報を積極的にお待ちしております &nbsp;|&nbsp;
                 オフマーケット・秘密厳守にて対応いたします &nbsp;|&nbsp;
                 ACTIVELY SEEKING LAND &amp; INVESTMENT PROPERTIES IN FUKUOKA &nbsp;|&nbsp;
@@ -323,33 +312,14 @@
             </span>
         </div>
     </div>
-
-    <!-- Hero -->
-    <section class="pt-[140px] lg:pt-[160px] pb-20 lg:pb-32 px-6 lg:px-12 bg-base">
-        <div class="max-w-4xl mx-auto fade-in-up">
-            <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-6">Boutique Real Estate Brokerage</span>
-            <h1 class="text-3xl lg:text-5xl font-light tracking-widest mb-12 border-b border-accent/10 pb-12">不動産仲介サービス</h1>
-            <p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl">
-                法人様の事業用地から個人・法人様の投資物件・実需ニーズまで、1,000万円から200億円程度の規模に対応し、以下の領域において事業を展開しております：ハイエンドレジデンス、リゾート、商業領域、アートギャラリー。<br/><br/>
-                都市に文化形成や潤い、インパクトをもたらす様々な不動産に対し、不動産事業者並びに建築クリエイター両方の側面を持ち、それをテクノロジーでブーストさせる弊社らしい将来を見据えた仲介事業を推進し、オーナー様及びステークホルダー様の価値創造、資産の構築に深く貢献してまいります。
-            </p>
-            <p class="text-sm leading-loose tracking-widest text-accent/80 max-w-3xl mt-6">福岡と東京を中心に、ご相談をお受けしています。その他の地域と海外は、パートナーとの協業によりサポートいたします。</p>
-            <div class="mt-10 flex gap-4">
-                <a href="#wanted" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors">
-                    物件情報を提供する
-                </a>
-                <a href="#contact" class="border border-accent/30 text-accent px-8 py-4 text-xs tracking-[0.25em] font-en uppercase hover:border-gold hover:text-gold transition-colors">
-                    お問い合わせ
-                </a>
-            </div>
-        </div>
-    </section>
+<nav class="br-local" aria-label="サービス"><a href="#forsale">売買物件</a><a href="#rental">賃貸物件</a><a href="#wanted">物件募集</a><a href="#transactions">取引実績</a><a href="#contact">お問い合わせ</a></nav>
+<div class="br-lead"><p>法人の事業用地、投資物件、お住まいまで。1,000万円から200億円程度の物件を扱っています。ハイエンドレジデンス、リゾート、商業施設、アートギャラリーが主な領域です。<br><br>代表は一級建築士です。土地なら何が建つか、建物ならどう使えるかまで見たうえで、ご案内します。</p><p>福岡と東京を中心に、ご相談をお受けしています。その他の地域と海外は、パートナーとの協業によりサポートいたします。</p><div class="acts"><a class="br-act" href="#wanted">物件情報を提供する</a><a class="br-act" href="#contact">お問い合わせ</a></div></div>
 
     <!-- For Sale Listings -->
     <section id="forsale" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
         <div class="max-w-4xl mx-auto fade-in-up">
             <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-4">Properties For Sale</span>
-            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-12 border-b border-accent/10 pb-8">売買物件としてご案内が可能なものの一覧</h2>
+            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-12 border-b border-accent/10 pb-8">売買物件</h2>
             <p class="text-sm leading-loose tracking-widest text-accent/60">
                 現在は非公開とさせていただいています。
             </p>
@@ -360,7 +330,7 @@
     <section id="rental" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
         <div class="max-w-4xl mx-auto fade-in-up">
             <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-4">Rental Properties</span>
-            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-12 border-b border-accent/10 pb-8">お貸し出しでのご案内が可能な物件の一覧</h2>
+            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-12 border-b border-accent/10 pb-8">賃貸物件</h2>
 
             <p class="text-sm leading-loose tracking-widest text-accent/60">
                 現在は非公開とさせていただいています。
@@ -379,16 +349,13 @@
         </div>
     </section>
 
-    <!-- Wanted Section -->
+    <figure class="br-band"><div><img src="assets/home/green.jpg" alt="" width="1500" height="1125" loading="lazy"></div></figure>
+<!-- Wanted Section -->
     <section id="wanted" class="py-20 lg:py-32 px-6 lg:px-12 bg-base border-t border-accent/10">
         <div class="max-w-4xl mx-auto fade-in-up">
             <span class="font-en text-gold text-xs tracking-[0.4em] uppercase block mb-4">Actively Seeking</span>
-            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-4 border-b border-accent/10 pb-8">
-                土地・建物の売却情報、お待ちしています。
-            </h2>
-            <p class="text-sm leading-loose tracking-widest text-accent/70 mt-8 mb-12">
-                以下に該当する物件情報のご紹介をお待ちしております。オフマーケット・秘密厳守にて対応いたします。まずはお気軽にご相談ください。
-            </p>
+            <h2 class="font-en text-3xl lg:text-4xl font-light tracking-widest mb-4 border-b border-accent/10 pb-8">土地・建物の売却を<br>お考えの方へ</h2>
+            <p class="text-sm leading-loose tracking-widest text-accent/70 mt-8 mb-12">次のような物件を探しています。オフマーケット・秘密厳守にて承りますので、まずはお気軽にご相談ください。</p>
             <p class="text-xs leading-loose tracking-widest text-accent/40 mb-12">
                 取引態様：媒介（売主側・買受側）
             </p>
@@ -398,7 +365,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">01</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">事業用地・開発用地</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">事業用地・開発用地</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 100坪以上の土地（更地・古家あり問わず）。福岡市内および近郊、九州各都市を対象エリアとします。
                             </p>
@@ -409,7 +376,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">02</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">投資用収益物件</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">投資用収益物件</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 利回り4%以上の一棟マンション・ビル・商業施設。取引規模：1,000万円〜200億円。国内外投資家への紹介が可能です。
                             </p>
@@ -420,7 +387,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">03</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">ハイエンドレジデンス・旅館・料亭</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">ハイエンドレジデンス・旅館・料亭</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 歴史ある料亭・旅館・ラグジュアリー住宅の事業承継案件。BR&amp;CO.グループとしての再生・開発提案も可能です。
                             </p>
@@ -431,7 +398,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">04</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">リゾート用地</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">リゾート用地</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 海岸・山間部・温泉地など、自然環境に恵まれた用地。オーベルジュ・高級別荘地としての開発を検討中。
                             </p>
@@ -442,7 +409,7 @@
                     <div class="flex items-start gap-6">
                         <span class="font-en text-gold text-xl font-light leading-none mt-1 w-8 shrink-0">05</span>
                         <div>
-                            <h3 class="tracking-widest mb-3" style="color:#1a2332">その他（歴史的価値や文化背景、地域に愛されてきた施設など）</h3>
+                            <h3 class="tracking-widest mb-3" style="color:#141b17">その他（歴史的価値や文化背景、地域に愛されてきた施設など）</h3>
                             <p class="text-xs leading-loose text-accent/60 tracking-widest">
                                 通常のマーケットでは評価されにくい物件でも、クリエイターや歴史的背景などを紐解き、新しい価値を創造することは可能です。ぜひ一緒に活用方法を考えさせてください。
                             </p>
@@ -468,41 +435,29 @@
                 BoutiqueResidence&amp;Co.株式会社（以下「当社」）は、個人情報保護法およびその他関連法令を遵守し、お客様の個人情報を適切に管理・保護することを重要な責務と認識しております。
             </p>
             <div class="space-y-0 text-sm leading-loose tracking-widest text-accent/80">
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — 個人情報の収集</h3>
-                    <p>当社は、お問い合わせ・物件のご相談・売買仲介業務の遂行において必要な範囲に限り、氏名・連絡先・物件情報等の個人情報を収集いたします。収集にあたっては、適法かつ公正な手段によるものとし、お客様に利用目的を明示した上で行います。</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — 利用目的</h3>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">01 — 個人情報の収集</h3><div>
+                    <p>当社は、お問い合わせ・物件のご相談・売買仲介業務の遂行において必要な範囲に限り、氏名・連絡先・物件情報等の個人情報を収集いたします。収集にあたっては、適法かつ公正な手段によるものとし、お客様に利用目的を明示した上で行います。</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">02 — 利用目的</h3><div>
                     <p>取得した個人情報は、以下の目的にのみ使用いたします。目的の範囲を超えた利用は行いません。</p>
                     <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
                         <li>・ 不動産売買・仲介業務の遂行およびそれに付随するご連絡</li>
                         <li>・ 物件情報・市況情報のご提供（ご同意をいただいた場合）</li>
                         <li>・ お問い合わせへの対応</li>
                         <li>・ 法令に基づく義務の履行</li>
-                    </ul>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — 第三者への提供の禁止</h3>
+                    </ul></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">03 — 第三者への提供の禁止</h3><div>
                     <p>当社は、以下の場合を除き、お客様の個人情報を第三者へ提供・開示することは一切いたしません。</p>
                     <ul class="mt-4 space-y-2 text-accent/60 text-xs tracking-widest">
                         <li>・ お客様ご本人の同意がある場合</li>
                         <li>・ 法令に基づき開示が義務付けられている場合</li>
                         <li>・ 人命・身体・財産の保護のために必要であり、本人の同意を得ることが困難な場合</li>
-                    </ul>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — 安全管理措置</h3>
-                    <p>当社は、個人情報の漏洩・滅失・毀損を防止するため、組織的・技術的に適切な安全管理措置を講じます。また、個人情報を取り扱う従業者に対して、必要かつ適切な監督を行います。</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — 開示・訂正・削除のご請求</h3>
-                    <p>お客様は、当社が保有するご自身の個人情報について、開示・訂正・追加・削除・利用停止をご請求いただく権利を有します。ご請求の際は、下記お問い合わせ先までご連絡ください。ご本人確認の上、合理的な期間内に対応いたします。</p>
-                </div>
-                <div class="border-t border-accent/10 py-8">
-                    <h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — 法令・ガイドラインの遵守</h3>
-                    <p>当社は、個人情報の保護に関する法律、国土交通省「不動産業における個人情報保護法に関するガイドライン」その他関連法令・指針を遵守し、個人情報保護方針を継続的に改善してまいります。</p>
-                </div>
+                    </ul></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">04 — 安全管理措置</h3><div>
+                    <p>当社は、個人情報の漏洩・滅失・毀損を防止するため、組織的・技術的に適切な安全管理措置を講じます。また、個人情報を取り扱う従業者に対して、必要かつ適切な監督を行います。</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">05 — 開示・訂正・削除のご請求</h3><div>
+                    <p>お客様は、当社が保有するご自身の個人情報について、開示・訂正・追加・削除・利用停止をご請求いただく権利を有します。ご請求の際は、下記お問い合わせ先までご連絡ください。ご本人確認の上、合理的な期間内に対応いたします。</p></div></div>
+                <div class="br-row"><h3 class="font-en text-gold text-xs tracking-[0.3em] uppercase mb-4">06 — 法令・ガイドラインの遵守</h3><div>
+                    <p>当社は、個人情報の保護に関する法律、国土交通省「不動産業における個人情報保護法に関するガイドライン」その他関連法令・指針を遵守し、個人情報保護方針を継続的に改善してまいります。</p></div></div>
                 <div class="border-t border-accent/10 pt-8">
                     <p class="text-accent/40 text-xs tracking-widest leading-loose">
                         BoutiqueResidence&amp;Co.株式会社<br>
@@ -550,24 +505,14 @@
     </section>
 
     <!-- Footer -->
-    <aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">掲載内容の確認者：<a href="representative.html" class="underline underline-offset-4">代表取締役 大木 健人（一級建築士・宅地建物取引士）</a><br><time datetime="2026-12-31">更新日：2026年12月31日</time></aside>
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center lg:text-left relative overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2 lg:text-center text-center">
-                BR&amp;CO.
-            </div>
-            <div class="mt-8 flex justify-center items-center gap-3">
-                <span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-                <a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                </a>
-            </div>
-            <div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase lg:text-center text-center">
-                &copy; 2026 Boutique Residence &amp; Co. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+    <aside data-updated class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049"><time datetime="2026-12-31">更新日：2026年12月31日</time></aside>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission.html">Mission &amp; Value</a><a href="representative.html">会社概要</a><a href="service.html">サービス</a><a href="projects.html">プロジェクト</a><a href="fukuoka.html">福岡</a><a href="property_advisory.html">買う前のご相談</a><a href="international_desk.html">International Desk</a><a href="news.html">ニュース</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>BoutiqueResidence&amp;Co.株式会社　〒810-0031 福岡市中央区谷1-2-46-208<br>宅地建物取引業 福岡県知事（1）第21165号<br>© 2027 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
+</footer>
 
     <script src="script.js"></script>
+<script defer src="assets/home/scene.js"></script>
 </body>
 </html>

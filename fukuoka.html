@@ -6,25 +6,10 @@
     <title>福岡 — 東京と同水準の英語不動産サービス | BR&CO.</title>
     <meta name="description" content="福岡で外資法人・駐在員・海外投資家に英語で対応する不動産窓口。TEAM FUKUOKAによる国際金融誘致で外資が集まる福岡で、住まいと拠点づくりを英語と日本語でお手伝いします。拠点開設・社宅・事業用地・投資物件まで一つの窓口で。">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#F8F6F2',
-                        accent: '#1a2332',
-                        gold: '#B8956A'
-                    },
-                    fontFamily: {
-                        serif: ['Noto Serif JP', 'serif'],
-                        en: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="assets/site/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Shippori+Antique&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site/site.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVHG55W3J"></script>
     <script>
@@ -301,49 +286,34 @@
     </script>
 <!-- ===== /LLMO/SEO BLOCK ===== -->
 </head>
-<body class="bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
+<body class="br br-lit bg-base text-accent font-serif antialiased selection:bg-gold selection:text-base">
 
     <!-- Header / Nav -->
-    <nav class="fixed top-0 w-full z-50 p-6 lg:px-12 lg:py-6 flex justify-between items-center transition-all duration-700 backdrop-blur-md bg-[#F8F6F2]/90 shadow-sm border-b border-accent/5">
-        <a href="index.html" class="text-xl lg:text-3xl font-en tracking-[0.15em] uppercase text-accent transition-colors relative z-10">
-            BR&CO.
-        </a>
-        <div class="flex gap-2 lg:gap-4 whitespace-nowrap text-xs lg:text-sm font-en tracking-[0.2em] text-accent transition-colors items-center">
-            <details data-lang class="relative inline-block font-serif tracking-wider"><summary class="cursor-pointer list-none whitespace-nowrap" aria-label="言語">日本語 <span aria-hidden="true" style="font-size:.7em">▼</span></summary><div class="absolute right-0 top-full mt-3 py-2 z-50 whitespace-nowrap shadow-lg text-left" style="background:#fff;color:#1a2332;border:1px solid #e4ddd0"><span class="block px-5 py-2" style="color:#7d6138" aria-current="true">日本語</span><a href="fukuoka_en.html" lang="en" hreflang="en" class="block px-5 py-2 hover:text-gold transition-colors">English</a><a href="fukuoka_zh.html" lang="zh-Hans" hreflang="zh-Hans" class="block px-5 py-2 hover:text-gold transition-colors">简体中文</a><a href="fukuoka_tw.html" lang="zh-Hant" hreflang="zh-Hant" class="block px-5 py-2 hover:text-gold transition-colors">繁體中文（台灣）</a><a href="fukuoka_ko.html" lang="ko" hreflang="ko" class="block px-5 py-2 hover:text-gold transition-colors">한국어</a></div></details>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="service.html" data-nav="service" data-cta="nav_service" class="font-serif tracking-wider hover:text-gold transition-colors">サービス</a>
-            <span class="opacity-10 ml-2 mr-2 hidden lg:inline">|</span>
-            <a href="index.html" class="hidden lg:inline hover:text-gold transition-colors">BACK TO HOME</a>
-            <span class="opacity-10 lg:ml-2 lg:mr-2">|</span>
-            <a href="international_desk.html" class="text-gold hover:text-gold/70 transition-colors font-en tracking-[0.2em]" aria-label="International Desk">INTL<span class="hidden sm:inline"> DESK</span></a>
-        </div>
-    </nav>
+    <nav class="br-nav" aria-label="メニュー">
+<a class="logo" href="index.html">BR&amp;CO.</a>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html" aria-current="page">福岡</a>
+<a href="international_desk.html">International Desk</a>
+<details class="lang" data-lang><summary aria-label="Language、言語を選ぶ"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg>Language</summary><div><a href="fukuoka.html" aria-current="true">日本語</a><a href="fukuoka_en.html" lang="en" hreflang="en">English</a><a href="fukuoka_zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="fukuoka_tw.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="fukuoka_ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
+<details class="menu" data-lang><summary>メニュー</summary><div>
+<a href="service.html" data-nav="service" data-cta="nav_service">サービス</a>
+<a href="projects.html">プロジェクト</a>
+<a href="fukuoka.html" aria-current="page">福岡</a>
+<a href="international_desk.html">International Desk</a></div></details>
+</nav>
 
     <!-- Hero -->
-    <section class="relative pt-32 pb-24 lg:pt-48 lg:pb-40 px-6 lg:px-12 bg-accent overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-20">
-            <img src="assets/images/frompark.JPEG" alt="" class="w-full h-full object-cover object-center">
-        </div>
-        <div class="max-w-5xl mx-auto relative z-10">
-            <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-6 fade-in-up">Fukuoka</p>
-            <h1 class="text-3xl lg:text-5xl font-light tracking-widest text-white mb-8 leading-tight fade-in-up">
-                東京と同水準の英語サービスを、<br class="hidden lg:block">福岡で。
-            </h1>
-            <p class="text-base/90 text-sm lg:text-[16px] leading-loose tracking-widest max-w-2xl mb-12 fade-in-up">
-                アジアに最も近い日本の都市に、国際金融機能と外資が集まりはじめています。私たちは福岡に本社を置く不動産会社として、海外からの住まい探しと拠点づくりを英語と日本語でお手伝いします。
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 fade-in-up">
-                <a href="international_desk.html#contact" data-cta="fukuoka_hero_contact"
-                   class="inline-block font-en tracking-[0.2em] uppercase text-sm border border-gold px-8 py-4 text-gold hover:bg-gold hover:text-white transition-all duration-300">
-                    Talk to the Desk
-                </a>
-                <a href="international_desk.html" data-cta="fukuoka_hero_desk"
-                   class="inline-block font-en tracking-[0.2em] uppercase text-sm border border-white/30 px-8 py-4 text-white/70 hover:border-white hover:text-white transition-all duration-300">
-                    インターナショナルデスクを見る
-                </a>
-            </div>
-        </div>
-    </section>
+    <header class="br-hero">
+<figure><img src="assets/home/green.jpg" alt="" width="1500" height="1125" fetchpriority="high"></figure>
+<div>
+<p class="label">Fukuoka</p>
+<h1 class="big">福岡の拠点と住まい</h1>
+<div class="lead"><p>アジアに最も近い日本の都市、福岡に、国際金融と外資が集まりはじめています。福岡に本社を置く不動産会社として、住まい探しと拠点づくりを英語と日本語でお手伝いします。</p></div>
+<div class="acts"><a class="br-act" href="international_desk.html#contact" data-cta="fukuoka_hero_contact">Talk to the Desk</a><a class="br-act" href="international_desk.html" data-cta="fukuoka_hero_desk">インターナショナルデスクを見る</a></div>
+
+</div>
+</header>
 
     <main class="bg-base">
 
@@ -351,7 +321,7 @@
         <section class="py-16 lg:py-24 px-6 lg:px-12 border-b border-accent/10">
             <div class="max-w-5xl mx-auto">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">Why Fukuoka</p>
-                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">いま、外資と国際金融が集まりはじめている。</h2>
+                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">いまの福岡</h2>
                 <p class="text-sm leading-loose tracking-widest text-accent/70 max-w-3xl mb-14 fade-in-up">
                     福岡市は2020年、国際金融機能の誘致を目的に産学官連携組織「TEAM FUKUOKA」を設立しました。以来、金融機関・資産運用会社・フィンテック企業の進出が続いています。とりわけアジア系企業の比率が高いことが、東京への進出とは異なるこの街の特徴です。
                 </p>
@@ -381,7 +351,7 @@
         <section class="py-16 lg:py-24 px-6 lg:px-12 border-b border-accent/10">
             <div class="max-w-5xl mx-auto">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">The Gap</p>
-                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">企業が来れば、人が動く。</h2>
+                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">赴任する方とご家族の住まい</h2>
                 <div class="max-w-3xl space-y-6 fade-in-up">
                     <p class="text-sm leading-loose tracking-widest text-accent/70">
                         企業が進出すれば、人が動きます。拠点の開設には、オフィスだけでなく、駐在員の住まい、社宅、ご家族の生活圏の選定が伴います。しかしこの段階で、多くの企業と個人が同じ壁に突き当たります。日本語です。
@@ -396,14 +366,13 @@
             </div>
         </section>
 
-        <!-- What we do here -->
+        <figure class="br-band"><div><img src="assets/home/forest.jpg" alt="" width="2000" height="1200" loading="lazy"></div><figcaption>検討イメージです。完成した建物ではありません。</figcaption></figure>
+<!-- What we do here -->
         <section class="py-16 lg:py-24 px-6 lg:px-12 border-b border-accent/10">
             <div class="max-w-5xl mx-auto">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">Our Work in Fukuoka</p>
-                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-6 fade-in-up">この街で、実際に手を動かしています。</h2>
-                <p class="text-sm leading-loose tracking-widest text-accent/70 max-w-3xl mb-16 fade-in-up">
-                    福岡を語る会社は増えました。私たちがこの街について書けるのは、開発・プロデュース・仲介のいずれも、福岡で実際に事業として動かしているからです。
-                </p>
+                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-6 fade-in-up">福岡での仕事</h2>
+                <p class="text-sm leading-loose tracking-widest text-accent/70 max-w-3xl mb-16 fade-in-up">開発、プロデュース、仲介。いずれも福岡で、実際に事業として手がけています。</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
 
                     <div class="border-t border-accent/10 pt-8 fade-in-up">
@@ -450,7 +419,7 @@
         <section class="py-16 lg:py-24 px-6 lg:px-12 border-b border-accent/10">
             <div class="max-w-5xl mx-auto">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">For Corporates</p>
-                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-6 fade-in-up">福岡拠点の開設を、不動産の面から。</h2>
+                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-6 fade-in-up">オフィスと社宅</h2>
                 <p class="text-sm leading-loose tracking-widest text-accent/70 max-w-3xl mb-16 fade-in-up">
                     拠点開設に伴う不動産の論点を、一つの窓口でお引き受けします。人事・総務・リロケーション会社のご担当者様、そして海外本社への報告を必要とされる方に向けたサービスです。
                 </p>
@@ -481,7 +450,7 @@
         <section class="py-16 lg:py-24 px-6 lg:px-12 border-b border-accent/10">
             <div class="max-w-5xl mx-auto">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">Tokyo &amp; Fukuoka</p>
-                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">二つの都市を、一つの窓口で。</h2>
+                <h2 class="text-2xl lg:text-3xl font-light tracking-widest mb-8 fade-in-up">東京と福岡</h2>
                 <div class="max-w-3xl space-y-6 fade-in-up">
                     <p class="text-sm leading-loose tracking-widest text-accent/70">
                         本社は東京、拠点は福岡。あるいは、住まいは福岡、出張の多くは東京。日本での事業や生活は、しばしば二つの都市にまたがります。それぞれの都市で別の不動産会社とやり取りをすれば、条件の整理も、書類の形式も、その都度ばらばらになります。
@@ -503,9 +472,7 @@
         <section class="py-20 lg:py-32 px-6 lg:px-12 bg-accent">
             <div class="max-w-3xl mx-auto text-center">
                 <p class="font-en text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-in-up">Get in Touch</p>
-                <h2 class="text-2xl lg:text-4xl font-light tracking-widest text-white mb-6 fade-in-up">
-                    福岡でのご検討、お聞かせください。
-                </h2>
+                <h2 class="text-2xl lg:text-4xl font-light tracking-widest text-white mb-6 fade-in-up">お問い合わせ</h2>
                 <p class="text-base/50 text-sm leading-loose tracking-widest mb-12 fade-in-up">
                     法人の拠点開設も、個人の住まい探しも、投資のご相談も。1営業日以内に英語または日本語でご返信します。
                 </p>
@@ -522,23 +489,13 @@
     </main>
 
     <!-- Footer -->
-    <aside data-reviewed class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#F8F6F2;color:#4a5260">掲載内容の確認者：<a href="representative.html" class="underline underline-offset-4">代表取締役 大木 健人（一級建築士・宅地建物取引士）</a><br><time datetime="2026-12-31">更新日：2026年12月31日</time></aside>
-    <footer class="bg-accent text-base py-12 px-6 lg:px-12 text-center lg:text-left relative overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-2xl lg:text-3xl font-en tracking-[0.15em] uppercase text-white mb-2 lg:text-center text-center">
-                BR&CO.
-            </div>
-            <div class="mt-8 flex justify-center items-center gap-3">
-                <span class="font-en text-[10px] tracking-widest uppercase text-white/50">Follow us on</span>
-                <a href="https://www.instagram.com/boutiqueresidenceandco?igsh=aDFvYjR0NGdyaDJq&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-gold transition-colors">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                </a>
-            </div>
-            <div class="font-en text-[10px] tracking-widest text-base/30 mt-6 uppercase lg:text-center text-center">
-                &copy; 2026 Boutique Residence & Co. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+    <aside data-updated class="py-8 px-6 lg:px-12 text-center text-xs leading-loose" style="background:#e6e9e6;color:#465049"><time datetime="2026-12-31">更新日：2026年12月31日</time></aside>
+    <footer class="br-foot">
+<a class="mail" href="mailto:info@boutiqueresidenceandco.com">info@boutiqueresidenceandco.com</a>
+<div class="foot"><div><a href="mission.html">Mission &amp; Value</a><a href="representative.html">会社概要</a><a href="service.html">サービス</a><a href="projects.html">プロジェクト</a><a href="fukuoka.html">福岡</a><a href="property_advisory.html">買う前のご相談</a><a href="international_desk.html">International Desk</a><a href="news.html">ニュース</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/boutiqueresidenceandco" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<p>BoutiqueResidence&amp;Co.株式会社　〒810-0031 福岡市中央区谷1-2-46-208<br>宅地建物取引業 福岡県知事（1）第21165号<br>© 2027 Boutique Residence &amp; Co. All Rights Reserved.</p></div>
+</footer>
     <script src="script.js"></script>
+<script defer src="assets/home/scene.js"></script>
 </body>
 </html>

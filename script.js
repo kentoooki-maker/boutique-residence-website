@@ -41,6 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
             parallaxBg.style.transform = `translateY(${scrolled * 0.3}px) scale(1.05)`;
         }
 
+        // 新しいデザインのページには #navbar が無い
+        if (!navbar) return;
+
         // Navbar blur effect
         if (scrolled > 50) {
             navbar.classList.add('backdrop-blur-md', 'bg-[#F8F6F2]/90', 'shadow-sm', 'border-b', 'border-accent/5');
