@@ -44,7 +44,7 @@ header{height:300vh;view-timeline:--walk block}
 .out,.in{position:absolute;inset:0;height:auto}
 .out picture{transform-origin:54% 58%;animation:enter linear both;animation-timeline:--walk;animation-range:contain 0% contain 62%}
 .title,.nav{animation:leave linear both;animation-timeline:--walk;animation-range:contain 4% contain 26%}
-.in{animation:arrive linear both;animation-timeline:--walk;animation-range:contain 38% contain 54%}
+.in{animation:arrive linear both;animation-timeline:--walk;animation-range:contain 34% contain 56%}
 .in figure{animation:settle linear both;animation-timeline:--walk;animation-range:contain 34% contain 100%}
 .said{animation:speak linear both;animation-timeline:--walk;animation-range:contain 58% contain 76%}
 @keyframes enter{to{transform:scale(3.4)}}

@@ -1,0 +1,35 @@
+/* ページからページへの移り変わり（全57ページ共通）。
+   いまの画面が暗い森の色に沈み、次の写真がゆっくり浮かび、文字があとから静かに現れる。白い画面は挟まない。
+   ロゴと入口の列は、同じ場所にとどまる。対応していないブラウザーでは、次の画面が静かに浮かぶだけ。 */
+@view-transition{navigation:auto}
+.nav,.br-nav{view-transition-name:br-nav}
+::view-transition{background:#0e1310}
+::view-transition-group(root){animation-duration:1.1s}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:br-sink .55s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(root){animation:br-surface .95s cubic-bezier(.22,.61,.36,1) .3s both}
+::view-transition-group(br-nav){animation-duration:.7s;z-index:2}
+::view-transition-old(br-nav){animation:br-sink .5s ease both}
+::view-transition-new(br-nav){animation:br-surface .7s ease .25s both}
+@keyframes br-sink{to{opacity:0}}
+@keyframes br-surface{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+/* 扉の文字は、写真のあとから。ひとつずつ、少しだけ浮き上がる */
+.br-hero>div>*,.br-head>*{animation:br-speak .9s cubic-bezier(.22,.61,.36,1) both}
+.br-hero>div>*{animation-delay:.55s}.br-hero>div>*+*{animation-delay:.68s}.br-hero>div>*+*+*{animation-delay:.81s}
+.br-head>*{animation-delay:.4s}.br-head>*+*{animation-delay:.53s}
+@keyframes br-speak{from{opacity:0;transform:translateY(16px)}}
+@supports not (view-transition-name:none){body{animation:br-surface .7s ease both}}
+}
+/* 動きを減らす設定では、短く重ねるだけ */
+@media(prefers-reduced-motion:reduce){
+::view-transition-old(root),::view-transition-old(br-nav){animation:br-sink .2s linear both}
+::view-transition-new(root),::view-transition-new(br-nav){animation:br-surface .2s linear both}
+::view-transition-group(*){animation-duration:.2s}
+}
+/* スクロールで次の場面へ移るとき、写真と見出しがそっと現れる */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+:is(.ways,.work,.pair,.proj,.read) :is(figure,h2,article>h3,.proj h3,li),.br main :is(figure,h2){animation:br-meet linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes br-meet{from{opacity:0;transform:translateY(26px)}}
+}}
