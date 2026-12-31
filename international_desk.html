@@ -816,6 +816,8 @@
                             <option value="賃貸">賃貸物件のご相談</option>
                             <option value="購入・投資">購入・投資物件のご相談</option>
                             <option value="法人・リロケーション">法人・リロケーションのご相談</option>
+                            <option value="所有不動産の売却・活用">所有不動産の売却・活用のご相談</option>
+                            <option value="企画・プロデュース">企画・プロデュースのご相談</option>
                             <option value="オンライン内見">オンライン内見のご希望</option>
                             <option value="その他">その他</option>
                         </select>
@@ -879,6 +881,9 @@
             if (!form) return;
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
+                var btn = form.querySelector('button[type="submit"]');
+                if (btn.disabled) return; // 二重送信を防ぐ
+                btn.disabled = true;
                 var data = new FormData(form);
                 fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
                     .then(function(res) {
@@ -888,6 +893,7 @@
                         success.classList.remove('hidden');
                     })
                     .catch(function() {
+                        btn.disabled = false;
                         window.location.href = 'mailto:info@boutiqueresidenceandco.com?subject=International%20Desk%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B';
                     });
             });
