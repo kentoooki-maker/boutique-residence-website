@@ -37,5 +37,6 @@
   };
   let shown = false;
   const set = () => { const t = Date.now(), on = t < to && (preview || t >= from); el.hidden = !on; if (on && !shown) { shown = true; cheer(); } };
-  set(); setInterval(set, 30000); // 開いたまま日付が変わっても切り替わる
+  // 季節の演出（assets/season/season.js）が自分のあいさつを出すときは、こちらは出さない
+  document.addEventListener('DOMContentLoaded', async () => { if (await window.brcoSeason) return; set(); setInterval(set, 30000); }); // 開いたまま日付が変わっても切り替わる
 })();
