@@ -108,3 +108,6 @@ header{height:300vh;view-timeline:--walk block}
 :root[lang^=zh-Hant]{--jp:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--body:"Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 :root[lang=ko]{--jp:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Hanken Grotesk","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}:root[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
 .hny{font:600 clamp(32px,5.2vw,92px)/1.1 var(--en);letter-spacing:-.025em;margin-bottom:clamp(10px,1.2vw,20px)}.hny[hidden]{display:none}
+/* 見出し：大きな英語の名詞に、小さな日本語を添える */
+:is(h2,h3) .e{display:block;font-family:var(--en);font-weight:500;letter-spacing:-.03em;line-height:1.06}
+:is(h2,h3) .e+small{display:block;font-size:max(15px,.32em);line-height:1.6;margin-top:.7em}

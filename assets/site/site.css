@@ -139,7 +139,7 @@ body.br{background:var(--ground);color:var(--ink);font:400 16px/1.9 var(--body);
 .br-local{display:flex;flex-wrap:wrap;gap:0 32px;padding:14px var(--pad);border-bottom:1px solid var(--line)}.br-local a{min-height:44px;display:flex;align-items:center}.br-local a:hover{text-decoration:underline;text-underline-offset:6px}
 @media(prefers-reduced-motion:reduce){.scroll-ticker{animation:none!important}.br .fade-in-up{opacity:1;transform:none;transition:none}}
 
-.br aside[data-reviewed]{text-align:left;padding:28px var(--pad);border-top:1px solid var(--line)}
+.br aside[data-updated]{text-align:left;padding:28px var(--pad);border-top:1px solid var(--line)}
 
 /* 結び */
 .br-foot{background:var(--night);color:var(--fog);padding:clamp(56px,8vw,130px) var(--pad) 40px}
