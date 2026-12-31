@@ -11,7 +11,12 @@ const BR_NEWS = [
     category: "Media",
     type:     "Announcement",
     title:    "経済誌「ふくおか経済」2027年1月号に、代表・大木健人が掲載されました",
-    url:      "news_fukuoka_keizai_2027.html"
+    url:      "news_fukuoka_keizai_2027.html",
+    i18n: {
+      "zh-Hans": { title: "经济杂志《福冈经济》2027年1月号刊登了本公司代表大木健人的报道", url: "news_fukuoka_keizai_2027_en.html" },
+      "zh-Hant": { title: "經濟雜誌《福岡經濟》2027年1月號刊登了本公司代表大木健人的報導", url: "news_fukuoka_keizai_2027_en.html" },
+      "ko": { title: "경제지 《후쿠오카 경제》 2027년 1월호에 대표 오키 겐토가 소개되었습니다", url: "news_fukuoka_keizai_2027_en.html" }
+    }
   },
   {
     date:     "2027.01.04",

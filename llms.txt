@@ -35,6 +35,8 @@ An English-language desk for property in Fukuoka and Tokyo: pre-arrival consulta
 
 - [トップ / Home](https://boutiqueresidenceandco.com/): 事業全体と主要プロジェクト
 - [Home (English)](https://boutiqueresidenceandco.com/index_en)
+- [事業概要：テイラードに込めたもの](https://boutiqueresidenceandco.com/service): 仲介から企画、運営、売却までを一つの窓口でまとめるサービスの説明図、担当範囲、よくあるご質問
+- [Our Service: Tailored Real Estate](https://boutiqueresidenceandco.com/service_en)
 - [インターナショナルデスク](https://boutiqueresidenceandco.com/international_desk): 英語対応の窓口・契約フロー・FAQ・日英の不動産用語集
 - [福岡 / Fukuoka](https://boutiqueresidenceandco.com/fukuoka): 福岡の国際金融誘致と外資集積、法人拠点開設支援、東京⇄福岡の二拠点対応
 - [Fukuoka (English)](https://boutiqueresidenceandco.com/fukuoka_en)
@@ -49,6 +51,14 @@ An English-language desk for property in Fukuoka and Tokyo: pre-arrival consulta
 - [Mission & Value](https://boutiqueresidenceandco.com/mission): Elevate Every Street / A Refined Japan
 - [News](https://boutiqueresidenceandco.com/news): プレスリリース・お知らせ
 - [Sitemap](https://boutiqueresidenceandco.com/sitemap.xml)
+
+## 参考訳 / Reference translations
+
+日本語ページの参考訳です。ご相談へのお返事は日本語または英語で行います。 / Reference translations of the Japanese pages. We reply in Japanese or English.
+
+- 简体中文: [トップ](https://boutiqueresidenceandco.com/index_zh), [事業概要](https://boutiqueresidenceandco.com/service_zh), [不動産仲介サービス](https://boutiqueresidenceandco.com/brokerage_zh), [買う前のご相談](https://boutiqueresidenceandco.com/property_advisory_zh), [福岡](https://boutiqueresidenceandco.com/fukuoka_zh), [会社概要](https://boutiqueresidenceandco.com/representative_zh), [ホテル用物件の5つの確認](https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh)
+- 繁體中文（台灣）: [トップ](https://boutiqueresidenceandco.com/index_tw), [事業概要](https://boutiqueresidenceandco.com/service_tw), [不動産仲介サービス](https://boutiqueresidenceandco.com/brokerage_tw), [買う前のご相談](https://boutiqueresidenceandco.com/property_advisory_tw), [福岡](https://boutiqueresidenceandco.com/fukuoka_tw), [会社概要](https://boutiqueresidenceandco.com/representative_tw), [ホテル用物件の5つの確認](https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw)
+- 한국어: [トップ](https://boutiqueresidenceandco.com/index_ko), [事業概要](https://boutiqueresidenceandco.com/service_ko), [不動産仲介サービス](https://boutiqueresidenceandco.com/brokerage_ko), [買う前のご相談](https://boutiqueresidenceandco.com/property_advisory_ko), [福岡](https://boutiqueresidenceandco.com/fukuoka_ko), [会社概要](https://boutiqueresidenceandco.com/representative_ko), [ホテル用物件の5つの確認](https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko)
 
 ## 引用について / Citation
 

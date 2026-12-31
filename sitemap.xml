@@ -2,45 +2,283 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://boutiqueresidenceandco.com/artlounge_venue</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/fukuoka</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/fukuoka_en</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
-  </url>
-  <url>
     <loc>https://boutiqueresidenceandco.com/</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/index_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/index_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/index_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/index_ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/"/>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/index_en</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/index_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/index_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/index_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/index_ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/"/>
   </url>
   <url>
+    <loc>https://boutiqueresidenceandco.com/index_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/index_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/index_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/index_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/index_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/index_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/index_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/index_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/index_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/index_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/index_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/index_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/index_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/index_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/index_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/service</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/service_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/service_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/service_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/service_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/service"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/service_en</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/service_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/service_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/service_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/service_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/service"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/service_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/service_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/service_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/service_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/service_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/service"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/service_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/service_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/service_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/service_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/service_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/service"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/service_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/service_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/service_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/service_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/service_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/service"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/fukuoka</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/fukuoka_en</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/fukuoka_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/fukuoka_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/fukuoka_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/brokerage</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/brokerage_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/brokerage_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/brokerage_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/brokerage_en</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/brokerage_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/brokerage_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/brokerage_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/brokerage_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/brokerage_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/brokerage_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/brokerage_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/brokerage_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/brokerage_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/brokerage_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/brokerage_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/brokerage_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/brokerage_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/brokerage_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/brokerage_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/property_advisory</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/property_advisory_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/property_advisory_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/property_advisory_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/property_advisory_en</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/property_advisory_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/property_advisory_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/property_advisory_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/property_advisory_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/property_advisory_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/property_advisory_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/property_advisory_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/property_advisory_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/property_advisory_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/property_advisory_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/property_advisory_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/property_advisory_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/property_advisory_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/property_advisory_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/property_advisory_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+  </url>
+  <url>
     <loc>https://boutiqueresidenceandco.com/international_desk</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/international_desk"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/international_desk_en"/>
@@ -48,15 +286,73 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/international_desk_en</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/international_desk"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/international_desk_en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/international_desk"/>
   </url>
   <url>
+    <loc>https://boutiqueresidenceandco.com/artlounge_venue</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko</loc>
+    <lastmod>2027-01-04</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
+  </url>
+  <url>
     <loc>https://boutiqueresidenceandco.com/mission</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/mission"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/mission_en"/>
@@ -64,7 +360,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/mission_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/mission"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/mission_en"/>
@@ -72,7 +367,13 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news</loc>
-    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/news_en</loc>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_en"/>
@@ -80,56 +381,54 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news_artlounge</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news_becat</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news_cic</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/news_en</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news"/>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news_fgn</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/news_recruit_camp_2026</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
+  </url>
+  <url>
+    <loc>https://boutiqueresidenceandco.com/news_recruit_camp_2026_en</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/news_rem_koolhaas</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/brokerage</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/brokerage_en</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/brokerage"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/brokerage_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/brokerage"/>
-  </url>
-  <url>
     <loc>https://boutiqueresidenceandco.com/privacy</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/privacy_en"/>
@@ -137,7 +436,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/privacy_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/privacy_en"/>
@@ -145,12 +443,10 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_artlounge</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_brf</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_brf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_brf_en"/>
@@ -158,7 +454,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_brf_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_brf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_brf_en"/>
@@ -166,12 +461,10 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_brooklyn</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_houseo</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_houseo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_houseo_en"/>
@@ -179,7 +472,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_houseo_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_houseo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_houseo_en"/>
@@ -187,7 +479,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_kumamoto</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_kumamoto_en"/>
@@ -195,7 +486,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_kumamoto_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_kumamoto_en"/>
@@ -203,7 +493,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_overground</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_overground"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_overground_en"/>
@@ -211,7 +500,6 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_overground_en</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_overground"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_overground_en"/>
@@ -219,79 +507,61 @@
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_soho</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/representative</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/representative"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/representative_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/representative_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/representative_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/representative_ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/representative"/>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/representative_en</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-04</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/representative"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/representative_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/representative_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/representative_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/representative_ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/representative"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/property_advisory</loc>
+    <loc>https://boutiqueresidenceandco.com/representative_zh</loc>
     <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/representative"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/representative_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/representative_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/representative_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/representative_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/representative"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/property_advisory_en</loc>
+    <loc>https://boutiqueresidenceandco.com/representative_tw</loc>
     <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/property_advisory"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/property_advisory_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/property_advisory"/>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/representative"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/representative_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/representative_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/representative_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/representative_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/representative"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka</loc>
+    <loc>https://boutiqueresidenceandco.com/representative_ko</loc>
     <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en</loc>
-    <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027</loc>
-    <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en</loc>
-    <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_fukuoka_keizai_2027"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/news_recruit_camp_2026</loc>
-    <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/news_recruit_camp_2026_en</loc>
-    <lastmod>2027-01-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news_recruit_camp_2026"/>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/representative"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/representative_en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://boutiqueresidenceandco.com/representative_zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://boutiqueresidenceandco.com/representative_tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://boutiqueresidenceandco.com/representative_ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/representative"/>
   </url>
 </urlset>

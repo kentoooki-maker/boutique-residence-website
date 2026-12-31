@@ -48,3 +48,7 @@ html {
 .mix-blend-difference {
     mix-blend-mode: difference;
 }
+
+/* 言語メニュー */
+details[data-lang] summary::-webkit-details-marker { display: none; }
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }

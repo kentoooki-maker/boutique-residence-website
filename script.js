@@ -88,3 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+// 言語メニュー：外側を押す、または Esc で閉じる
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('details[data-lang][open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('details[data-lang][open]').forEach((d) => d.removeAttribute('open'));
+});
