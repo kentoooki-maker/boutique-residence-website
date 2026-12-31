@@ -1,5 +1,6 @@
-// クッキーの許諾。「許可する」を選んだ方にだけ Google アナリティクスを読み込む。
-// 選ぶ前と「許可しない」のときは、計測もクッキーの保存もしない。選んだ内容はこの端末に1年残す。
+// クッキーの許諾。ヨーロッパ（EEA・英国・スイス）からの方には先に聞き、「許可する」を選んだ方だけを計測する。
+// そのほかの地域の方には聞かずに Google アナリティクスを読み込む。どの地域の方も、フッターの「クッキーの設定」で止められる。
+// 地域は /region（netlify/edge-functions/region.js）が接続元の国から判断する。選んだ内容はこの端末に1年残す。
 (() => {
   const ID = 'G-FVVHG55W3J', KEY = 'brco-analytics', YEAR = 365 * 864e5;
   const T = { // 質問、許可する、許可しない、詳しく、フッターの入口、説明のページ
@@ -62,6 +63,18 @@
   document.head.append(make('style', { textContent: css }));
   const foot = document.querySelector('.foot div');
   if (foot) { const b = make('button', { type: 'button', className: 'ck-set', textContent: t[4] }); b.onclick = () => ask(b); foot.append(b); }
+  // 国が分からないときは端末の時間帯で見分ける
+  const europeByClock = () => { try { return /^(Europe\/(?!(Moscow|Istanbul|Minsk|Kiev|Kyiv|Samara|Volgograd))|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return true; } };
+  const mustAsk = async () => {
+    if (/^deploy-preview-/.test(location.hostname) && location.search === '?region=eu') return true; // 確認用の画面で表示を見るため
+    try { const v = sessionStorage.getItem(KEY); if (v) return v === 'ask'; } catch (e) { /* 使えないときは毎回たずねる */ }
+    try {
+      const r = await fetch('/region', { signal: AbortSignal.timeout(4000) });
+      const { ask } = await r.json(); if (typeof ask === 'boolean') { try { sessionStorage.setItem(KEY, ask ? 'ask' : 'ok'); } catch (e) { /* 覚えられなくても続ける */ } return ask; }
+    } catch (e) { /* 判断できないときは下へ */ }
+    return europeByClock();
+  };
   const ok = read();
-  if (ok === true) start(); else if (ok === false) stop(); else ask();
+  if (ok === true) start(); else if (ok === false) stop();
+  else mustAsk().then(yes => { if (read() !== null) return; if (yes) ask(); else start(); });
 })();
