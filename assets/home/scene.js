@@ -1,4 +1,4 @@
-// 写真を動かす：木々のそよぎ、水面の波紋、炉の炎。写真そのものは差し替えず、上に重ねて描く。
+// 写真を動かす：水面の波紋、炉の炎（木は動かさない）。写真そのものは差し替えず、上に重ねて描く。
 // WebGLが使えない環境や、動きを減らす設定では、元の写真がそのまま見える。
 (() => {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +14,7 @@ const layered = CSS.supports('animation-timeline:view()') && !still;
 const VERT = `attribute vec2 a;varying vec2 q;void main(){q=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
 const FRAG = `precision highp float;
 varying vec2 q;uniform sampler2D I,M;uniform vec4 C,MT,F,K;uniform float t,A;
-// C:切り抜き MT:マスクの位置 F:炎の根元と大きさ K:x=風の強さ y=水平線 z=波紋 w=1なら外観の水盤
+// C:切り抜き MT:マスクの位置 F:炎の根元と大きさ K:y=水平線 z=波紋 w=1なら外観の水盤
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -27,17 +27,6 @@ float lobe(vec2 p,float o,float h,float k){
  return (1.-abs(x)/w)*.85+(fbm(vec2(x*5.+k,y*2.3-t*1.7))-.5)*1.1-y*.12-step(1.,y)*2.;}
 void main(){
  vec2 uv=C.xy+q*C.zw,sq=uv*MT.zw+MT.xy;vec3 m=texture2D(M,sq).rgb;vec2 d=vec2(0.);float hi=0.;
- if(m.r>.01){
-  float gust=.45+.9*ns(vec2(uv.x*1.6-t*.22,t*.09));
-  float ph=ns(uv*1.8)*3.;
-  // 葉（緑）だけを細かく揺らし、幹は大きくゆっくり動かす
-  vec3 l=texture2D(I,uv+vec2(.004,.002)).rgb+texture2D(I,uv-vec2(.004,.002)).rgb+texture2D(I,uv+vec2(-.002,.005)).rgb+texture2D(I,uv+vec2(.002,-.005)).rgb;
-  float leaf=smoothstep(.02,.2,l.g-max(l.r,l.b));
-  d+=vec2(sin(t*.85+ph+uv.x*4.)+.4*sin(t*1.9+ph*1.7),.4*sin(t*1.15+ph*1.3))*.0021*gust;
-  vec2 u=uv*vec2(A,1.)*46.;
-  d+=(vec2(ns(u+vec2(t*1.5,t*.6)),ns(u+vec2(9.-t*.9,t*1.4)))-.5)*.005*gust*leaf;
-  d*=m.r*K.x;d.x/=max(A*.6,1.);
- }
  if(m.g>.01){
   float z=1./max(uv.y-K.y,.03);vec2 P=vec2((uv.x-.5)*A*z,z*1.35),s=vec2(0.);
   // 外観の水盤は、浅い角度から見た平らな面として扱う
@@ -89,11 +78,9 @@ const texture = (gl, unit, src) => {
 
 // plate=[炎を消した小さな写真, x, y]、fire=[根元x, 根元y, 幅, 高さ]（写真の画素）
 const SCENES = {
-  'forest.jpg':      { mask: 'mask-forest.png', at: [0, .22, 1, .6], wind: 1, ripple: 1, basin: 1, plate: ['fire-out.jpg', 1050, 640], fire: [1109, 708, 14, 12] },
-  'forest-tall.jpg': { mask: 'mask-forest.png', wind: 1, ripple: 1, basin: 1, plate: ['fire-tall.jpg', 840, 864], fire: [887.5, 918.5, 11.2, 9.6] },
-  'living.jpg':      { mask: 'mask-living.png', wind: 1.5, horizon: .35, ripple: 1, plate: ['fire-in.jpg', 265, 335], fire: [363, 453, 44, 38] },
-  'room.jpg':        { mask: 'mask-room.png', wind: 1.3 },
-  'green.jpg':       { wind: 1.5 },
+  'forest.jpg':      { mask: 'mask-forest.png', at: [0, .22, 1, .6], ripple: 1, basin: 1, plate: ['fire-out.jpg', 1050, 640], fire: [1109, 708, 14, 12] },
+  'forest-tall.jpg': { mask: 'mask-forest.png', ripple: 1, basin: 1, plate: ['fire-tall.jpg', 840, 864], fire: [887.5, 918.5, 11.2, 9.6] },
+  'living.jpg':      { mask: 'mask-living.png', horizon: .35, ripple: 1, plate: ['fire-in.jpg', 265, 335], fire: [363, 453, 44, 38] },
 };
 
 async function start(img, visible) {
@@ -124,7 +111,7 @@ async function start(img, visible) {
   gl.uniform1i(u('I'), 0); gl.uniform1i(u('M'), 1); gl.uniform1f(u('A'), W / H);
   gl.uniform4fv(u('MT'), s.at || [0, 0, 1, 1]);
   gl.uniform4fv(u('F'), s.fire ? [s.fire[0] / W, s.fire[1] / H, s.fire[2] / W, s.fire[3] / H] : [0, 0, 0, 0]);
-  gl.uniform4fv(u('K'), [s.wind || 0, s.horizon || .55, s.ripple || 0, s.basin || 0]);
+  gl.uniform4fv(u('K'), [0, s.horizon || .55, s.ripple || 0, s.basin || 0]);
   const fit = () => {
     const w = img.clientWidth, h = img.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.75);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
@@ -154,7 +141,6 @@ if (!still) {
   };
   watch('.out img', () => !layered || walkProgress() < .56);
   watch('.in img', () => !layered || walkProgress() > .36);
-  watch('.pair img[src$="green.jpg"]');
   watch('.end figure img');
   watch('.br-hero img');
   watch('.br-band img');
