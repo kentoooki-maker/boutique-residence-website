@@ -76,7 +76,7 @@ const play = () => {
 // 音のボタンを自分で押した方には、iPhoneの消音モードでも鳴らす（自動で鳴る音は、消音モードに従う）
 const asked = () => { try { navigator.audioSession.type = 'playback'; } catch {} };
 const start = () => { asked(); off = false; if (voice) voice.now(ctx.currentTime + .1); play(); try { localStorage.setItem('brco-sound', 'on'); } catch {} show(); };
-window.brcoSound = { add(make) { if (voice && voice.stop) voice.stop(); extra = make; voice = null; tick(); }, on: () => !!sounding(), start };
+window.brcoSound = { add(make) { if (voice && voice.stop) voice.stop(); extra = make; voice = null; tick(); }, on: () => !!sounding(), start, cry(high) { if (!voice || !sounding()) return; voice.now(ctx.currentTime, high); voice.fill(ctx.currentTime, ctx.currentTime + .01); } };
 const own = ev => ev.target.closest && ev.target.closest('.sound,.season-voice'); // 音のボタン自身
 // まず自動で鳴らす。ブラウザーが止めた場合は、最初のクリック・タップ・キー操作で鳴り始める
 play(); show();

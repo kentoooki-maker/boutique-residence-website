@@ -88,6 +88,19 @@ p.pprrppppprrpp.p
 ...#sssssssss#...
 ...###########...`,
   inks: { l: '#eee8c4', g: '#86aa60', G: '#567c42', D: '#466836', p: '#3a6846', r: '#c8442e', s: '#d6b87c', S: '#967042' },
+  // スクロールで近づいて驚いたときに、頭の上に出る印
+  shock: `.#####.
+#rrrrr#
+#rrrrr#
+#rrrrr#
+.#rrr#.
+.#rrr#.
+.#rrr#.
+..#r#..
+..###..
+.#rrr#.
+.#rrr#.
+..###..`,
   voice: 'assets/season/2027-sheep.mp3',
   // 羊の声だけを出す・消すボタン。[出す, 消す]
   sound: { ja: ['羊の声を出す', '羊の声を消す'], en: ['Sheep voice on', 'Mute the sheep'], zh: ['打开羊的叫声', '关闭羊的叫声'], tw: ['開啟羊的叫聲', '關閉羊的叫聲'], ko: ['양 울음소리 켜기', '양 울음소리 끄기'] },
@@ -208,17 +221,17 @@ p.pprrppppprrpp.p
   // --- 羊の声：録音のひと鳴きを、間をあけて鳴らす ---
   // 録音は「Sheep bleating」zachrau（freesound.org、383144、CC0）の、最初のひと鳴き
   window.brcoBleat = (ctx, out) => {
-    let next = 0, buf = null, last = null; const r = (a, b) => a + Math.random() * (b - a);
+    let next = 0, buf = null, last = null, pitch = 0; const r = (a, b) => a + Math.random() * (b - a);
     fetch(SEASON.voice).then(x => x.arrayBuffer()).then(x => new Promise((ok, no) => ctx.decodeAudioData(x, ok, no))).then(b => { buf = b; }).catch(() => { /* 読めないときは、鳥の声だけ */ });
     return {
-      now(t) { next = t; }, // ボタンを押したら、すぐ鳴く
+      now(t, high = 0) { next = t; pitch = high; }, // ボタンを押したら、すぐ鳴く
       stop() { if (last) last.gain.setTargetAtTime(0, ctx.currentTime, .02); },
       fill(from, until) {
         if (!buf) return; next = Math.max(next, from);
         while (next < until) {
           if (last) { last.gain.setTargetAtTime(0, next, .02); } // 続けて押されたら、前の声を引っこめて鳴き直す
           const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
-          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = matchMedia('(pointer:coarse)').matches ? .11 : .05; /* スマホの小さなスピーカーでは、同じ音量だと聞こえない */ last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
+          s.buffer = buf; s.playbackRate.value = pitch || r(.97, 1.04); pitch = 0; /* 驚いたときは、裏返った高い声 */ g.gain.value = matchMedia('(pointer:coarse)').matches ? .11 : .05; /* スマホの小さなスピーカーでは、同じ音量だと聞こえない */ last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
           setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: buf.duration })), Math.max(0, (next - ctx.currentTime) * 1000));
           next += r(14, 26);
         }
@@ -254,6 +267,17 @@ p.pprrppppprrpp.p
     constructor(a) { Object.assign(this, { dir: 1, mode: 'stand', t: 0, left: 1.2, f: STAND }, a); this.px = a.x[0] + (a.x[1] - a.x[0]) * (a.start ?? .55); this.phase = 0; }
     // 決まったコマを順に見せる。終わったら next へ
     play(frames, fps, next) { this.mode = 'play'; this.frames = frames; this.fps = fps; this.t = 0; this.next = next; }
+    // 驚く：しゃがむ→跳ね上がって「！」→べちゃっと着地→こちらを見て固まり、ぷるぷる→あわてて逃げる
+    startle(wait) { this.mode = 'startle'; this.t = -wait; this.high = (this.h < 60 ? .95 : .6) * (.9 + Math.random() * .2); }
+    get shape() { // [持ち上がり, 横の伸び, 縦の伸び, 傾き, 「！」の大きさ]
+      const t = this.t; if (this.mode !== 'startle' || t < 0) return [0, 1, 1, 0, 0];
+      const q = (a, b) => (t - a) / (b - a), hop = v => 4 * v * (1 - v), pop = t < .1 ? 0 : t < .24 ? 1.35 * q(.1, .24) : t < .34 ? 1.35 - .35 * q(.24, .34) : t < 1.5 ? 1 : Math.max(0, 1 - q(1.5, 1.6));
+      if (t < .1) return [0, 1 + .16 * q(0, .1), 1 - .26 * q(0, .1), 0, pop];
+      if (t < .56) { const v = q(.1, .56); return [hop(v) * this.high, .9 + .08 * v, 1.16 - .12 * v, Math.sin(v * Math.PI * 4) * .13, pop]; }
+      if (t < .7) { const v = hop(q(.56, .7)); return [0, 1 + .24 * v, 1 - .3 * v, 0, pop]; }
+      if (t < .86) return [hop(q(.7, .86)) * .1, 1, 1, 0, pop];
+      return [0, 1 + Math.sin(t * 95) * .018, 1, Math.sin(t * 80) * .012, pop];
+    }
     walk() { this.mode = 'walk'; this.left = 3 + Math.random() * 5; }
     rest(s = 1) { this.mode = 'stand'; this.left = s * (.6 + Math.random()); this.f = STAND; }
     choose() {
@@ -265,10 +289,13 @@ p.pprrppppprrpp.p
     step(dt) {
       this.t += dt;
       if (this.mode === 'walk') {
-        const unit = this.h / 1.12, cycle = 1.15; // 一巡りの秒数。足が滑らないよう、進む速さを歩幅から決める
+        const unit = this.h / 1.12, cycle = this.hurry > 0 ? .42 : 1.15; this.hurry = Math.max(0, (this.hurry || 0) - dt); // 一巡りの秒数。足が滑らないよう、進む速さを歩幅から決める
         this.phase = (this.phase + dt / cycle) % 1; this.px += this.dir * dt / cycle * SEASON.stride * unit; this.f = Math.floor(this.phase * WALK); this.left -= dt;
         if ((this.dir > 0 && this.px >= this.x[1]) || (this.dir < 0 && this.px <= this.x[0])) this.turn();
         else if (this.left < 0 && this.f < 2) { this.rest(.5); this.after = true; }
+      } else if (this.mode === 'startle') {
+        if (this.t >= 0) { this.f = 49; this.face = 0; }
+        if (this.t > 1.6) { this.dir = this.px - this.x[0] > this.x[1] - this.px ? -1 : 1; this.walk(); this.hurry = 1.5; this.left = 3; }
       } else if (this.mode === 'stand') { this.left -= dt; if (this.left < 0) { if (this.after) { this.after = false; this.choose(); } else this.walk(); } }
       else { const i = Math.floor(this.t * this.fps); if (i >= this.frames.length) this.next(); else { const f = this.frames[i]; if (f < 0) { this.f = -f; this.face = -this.dir; } else { this.f = f; this.face = 0; } } }
     }
@@ -282,7 +309,7 @@ p.pprrppppprrpp.p
     const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); canvas.style.cssText = 'position:absolute;pointer-events:none';
     img.parentNode.append(canvas); made.push(canvas);
     const ctx = canvas.getContext('2d'), tmp = document.createElement('canvas'), tc = tmp.getContext('2d'); const q0 = name === 'forest' ? .5 : 1, TW = CW * q0, TH = CH * q0; tmp.width = TW; tmp.height = TH; tc.imageSmoothingQuality = 'high'; // 小さく出すときは先に縮めて、毛のちらつきを抑える
-    let tall, actors, box, k, S;
+    const bang = paint(SEASON.shock.split('\n'), 4); let tall, actors, box, k, S;
     // 写真のどこが見えているか（object-fit: cover）に合わせ、動く範囲にだけ小さな描画面を重ねる
     const fit = () => {
       const w = img.clientWidth, h = img.clientHeight, W = img.naturalWidth, H = img.naturalHeight; if (!w || !W) return;
@@ -292,7 +319,7 @@ p.pprrppppprrpp.p
       const W1 = img.currentSrc.includes('forest') ? (t ? 1600 : 2000) : 1920, H1 = W1 === 1600 ? 1600 : W1 === 2000 ? 1200 : 890;
       k = Math.max(w / W1, h / H1);
       const [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-      const x0 = Math.min(...actors.map(a => a.x[0] - a.h)), x1 = Math.max(...actors.map(a => a.x[1] + a.h)), y0 = Math.min(...actors.map(a => a.y - a.h * 1.3)), y1 = Math.max(...actors.map(a => (a.water ? a.y + a.h * .7 : a.y + a.h * .15)));
+      const x0 = Math.min(...actors.map(a => a.x[0] - a.h)), x1 = Math.max(...actors.map(a => a.x[1] + a.h)), y0 = Math.min(...actors.map(a => a.y - a.h * (still ? 1.3 : 2.75))), y1 = Math.max(...actors.map(a => (a.water ? a.y + a.h * .7 : a.y + a.h * .15)));
       box = [x0, y0, x1, y1]; S = k * m[0];
       const zoom = name === 'forest' && progress() !== null ? 2 : 1, dpr = Math.min(devicePixelRatio || 1, 2) * zoom;
       canvas.style.left = (w - W1 * k) * ox + (x0 * m[0] + m[1]) * k + 'px'; canvas.style.top = (h - H1 * k) * oy + (y0 * m[0] + m[2]) * k + 'px';
@@ -303,15 +330,17 @@ p.pprrppppprrpp.p
       if (!box) return; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(S, 0, 0, S, -box[0] * S, -box[1] * S); ctx.imageSmoothingQuality = 'high';
       for (const a of actors) {
+        const [up, sx, sy, tilt, mark] = a.shape;
         tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, TW, TH);
         tc.drawImage(sheet, a.f % SEASON.cols * CW, Math.floor(a.f / SEASON.cols) * CH, CW, CH, 0, 0, TW, TH);
         if (a.tint) { tc.globalCompositeOperation = 'source-atop'; tc.fillStyle = a.tint; tc.fillRect(0, 0, TW, TH); }
         const h = a.h / SEASON.tall, w = h * CW / CH, d = a.face || a.dir;
         const put = () => ctx.drawImage(tmp, -w * SEASON.foot[0], -h * SEASON.foot[1], w, h);
-        ctx.save(); ctx.translate(a.px, a.y - a.h * .02); ctx.scale(1, .16); // 足もとの影
+        ctx.save(); ctx.translate(a.px, a.y - a.h * .02); ctx.scale(1 - up * .35, .16); // 足もとの影
         const r = a.h * .62, g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(8,8,8,.62)'); g.addColorStop(.55, 'rgba(8,8,8,.34)'); g.addColorStop(1, 'rgba(8,8,8,0)'); ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
-        if (a.water) { ctx.save(); ctx.beginPath(); ctx.rect(box[0], a.water, box[2] - box[0], 34); ctx.clip(); ctx.globalAlpha = .2; ctx.translate(a.px, a.y + (a.water - a.y) * .5); ctx.scale(d, -.62); put(); ctx.restore(); }
-        ctx.save(); ctx.translate(a.px, a.y); ctx.scale(d, 1); put(); ctx.restore();
+        if (a.water) { ctx.save(); ctx.beginPath(); ctx.rect(box[0], a.water, box[2] - box[0], 34); ctx.clip(); ctx.globalAlpha = .2; ctx.translate(a.px, a.y + (a.water - a.y) * .5); ctx.scale(d * sx, -.62 * sy); ctx.translate(0, -a.h * up); put(); ctx.restore(); }
+        ctx.save(); ctx.translate(a.px, a.y - a.h * up); ctx.rotate(tilt); ctx.scale(d * sx, sy); put(); ctx.restore();
+        if (mark > 0) { const mh = a.h * .62 * mark, mw = mh * bang.width / bang.height; ctx.imageSmoothingEnabled = false; ctx.drawImage(bang, a.px + d * a.h * .3 - mw / 2, a.y - a.h * (up + 1.1) - mh, mw, mh); ctx.imageSmoothingEnabled = true; }
         if (a.front) { // 手前の幹を、写真そのものから切り抜いて重ねる
           const m = tall ? .8 : 1, q = tall ? 352 : 0; ctx.save(); ctx.beginPath(); a.front.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y)); ctx.clip();
           ctx.drawImage(img, 700 * m, 780 * m + q, 90 * m, 220 * m, 700, 780, 90, 220); ctx.restore();
@@ -321,13 +350,21 @@ p.pprrppppprrpp.p
     fit(); draw(); img.addEventListener('load', () => { fit(); draw(); });
     new ResizeObserver(() => { fit(); draw(); }).observe(img);
     if (still) return;
-    addEventListener('brco-call', () => { const a = actors && actors[actors.length - 1]; if (a && a.mode !== 'play') a.play([...LOOK, ...Array(14).fill(49), ...[...LOOK].reverse()], 11, () => a.walk()); });
+    addEventListener('brco-call', () => { const a = actors && actors[actors.length - 1]; if (a && a.mode !== 'play' && a.mode !== 'startle') a.play([...LOOK, ...Array(14).fill(49), ...[...LOOK].reverse()], 11, () => a.walk()); });
+    // スクロールで建物に近づいたとき、室内に入ったときに驚く。離れて戻れば、また驚く
+    const near = p => p !== null ? p > (name === 'forest' ? .09 : .6) : name === 'forest' ? scrollY > innerHeight * .1 : canvas.getBoundingClientRect().bottom < innerHeight * .9;
+    const away = p => p !== null ? p < (name === 'forest' ? .03 : .5) : name === 'forest' ? scrollY < innerHeight * .03 : canvas.getBoundingClientRect().top > innerHeight;
+    let calm = !near(progress()), again = 0; // 途中から開いたときは、驚かせない
+    const surprise = (p, now) => {
+      if (!calm) { calm = away(p); return; } if (!near(p) || now < again) return;
+      calm = false; again = now + 4000; [...actors].reverse().forEach((a, i) => a.startle(i * .16)); if (window.brcoSound && window.brcoSound.cry) window.brcoSound.cry(1.32);
+    };
     let on = false, last = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(img);
     const loop = now => {
       if (over) return; requestAnimationFrame(loop);
       if (now - last < 30) return; const dt = Math.min((now - last) / 1000, .1); last = now;
       const p = progress(); if (document.hidden || !on || (p !== null && (name === 'forest' ? p > .56 : p < .34))) return;
-      actors.forEach(a => a.step(dt)); draw();
+      surprise(p, now); actors.forEach(a => a.step(dt)); draw();
     };
     requestAnimationFrame(loop);
   };
