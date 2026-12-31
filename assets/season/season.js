@@ -2,6 +2,7 @@
 // ・全ページ：マウスのポインター　・トップページ：ドット絵のひとことと、パースの中を歩くもの
 // 次の季節は、下の SEASON（期間、国、ドット絵、ひとこと、コマの画像、置く場所）を差し替える。
 const SEASON = {
+  name: '2027-new-year', // アナリティクスで季節を見分ける名前
   from: '2026-12-31T00:00:00+09:00', to: '2027-01-16T00:00:00+09:00', // 日本時間の1月15日（小正月）の終わりまで
   countries: ['JP'], zones: ['Asia/Tokyo'], // zones は端末の時間帯。これが合えば、国を聞かずにすぐ出す
   // ほかの国の方には小さなボタンを出し、選んだ方にだけ同じものを見せる。[見る, 元に戻す]
@@ -147,6 +148,13 @@ p.pprrppppprrpp.p
     return false;
   };
 
+  // 反応を数える（Google アナリティクス）。計測を許していない方の分は送らない。計測の準備が間に合わないときは少し待つ
+  const count = (name, params = {}, tries = 20) => {
+    if (typeof gtag === 'function') gtag('event', name, { season: SEASON.name, ...params });
+    else if (tries) setTimeout(() => count(name, params, tries - 1), 500);
+  };
+  const once = (key, f) => { try { if (sessionStorage.getItem(key) === SEASON.name) return; sessionStorage.setItem(key, SEASON.name); } catch (e) { /* 覚えられないときは毎回数える */ } f(); };
+
   // --- ドット絵 ---
   const INK = '#101411', PAPER = '#f6f2e8';
   const paint = (rows, u, { ink = INK, x = 0, y = 0, canvas } = {}) => {
@@ -259,7 +267,7 @@ p.pprrppppprrpp.p
     style('.season-voice.mute canvas{opacity:.45}');
     b.addEventListener('click', () => {
       mute = s.on() && !mute; try { sessionStorage.setItem('brco-sheep', mute ? 'off' : 'on'); } catch (e) { /* 覚えられないだけ */ }
-      s.add(mute ? null : window.brcoBleat); if (!mute) s.start(); show();
+      s.add(mute ? null : window.brcoBleat); if (!mute) s.start(); show(); count('season_voice', { state: mute ? 'off' : 'on' });
     });
     addEventListener('brco-sound', show); main.after(b); show(); if (!mute) s.add(window.brcoBleat);
     made.push(b, { remove() { s.add(null); } });
@@ -363,7 +371,7 @@ p.pprrppppprrpp.p
     let calm = !near(progress()), again = 0; // 途中から開いたときは、驚かせない
     const surprise = (p, now) => {
       if (!calm) { calm = away(p); return; } if (!near(p) || now < again) return;
-      calm = false; again = now + 4000; [...actors].reverse().forEach((a, i) => a.startle(i * .16)); if (window.brcoSound && window.brcoSound.cry) window.brcoSound.cry(1.32);
+      calm = false; again = now + 4000; count('season_startle', { scene: name }); [...actors].reverse().forEach((a, i) => a.startle(i * .16)); if (window.brcoSound && window.brcoSound.cry) window.brcoSound.cry(1.32);
     };
     let on = false, last = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(img);
     const loop = now => {
@@ -387,6 +395,7 @@ p.pprrppppprrpp.p
   const show = (local, yes) => {
     if (!local) invite();
     if (!yes) return; pointer(); gate(); greet(); sound();
+    const how = local ? 'japan' : 'chosen'; once('brco-seen-' + how, () => count('season_view', { how })); // 1回の訪問につき1回
     const spots = [['.out img', 'forest'], ['.in img', 'living']].map(([sel, name]) => [document.querySelector(sel), name]).filter(([img]) => img);
     if (!spots.length) return; const first = new Image(), sheet = new Image(); first.src = SEASON.first; sheet.src = SEASON.sheet;
     const ready = sheet.decode().then(() => sheet), stand = first.decode(); ready.catch(() => { /* 届かないときは、立ったまま */ });
