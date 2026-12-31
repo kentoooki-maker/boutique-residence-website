@@ -1,20 +1,30 @@
 /**
  * BR&CO. News Data
- * ─────────────────────────────────────────────
- * 新しいニュースを追加するときはこのファイルの先頭に
- * 以下の形式でオブジェクトを追加してください。
- * index.html の帯と news.html の一覧が自動で更新されます。
- *
- * {
- *   date:     "YYYY.MM.DD",
- *   category: "Space" | "Event" | "Academia" | "Startup" | ... （ゴールドバッジ）
- *   type:     "Announcement" | "Press Release" | ...           （グレーバッジ）
- *   title:    "記事タイトル",
- *   url:      "news_***.html"
- * }
+ * 新しいニュースは、この一覧の先頭に追加してください。
+ * index.html の帯に、先頭の1件が表示されます。
+ * news.html / news_en.html の一覧はHTML側にも同じ内容を書きます（検索やAIが読めるようにするため）。
  */
 
 const BR_NEWS = [
+  {
+    date:     "2026.12.31",
+    category: "Media",
+    type:     "Announcement",
+    title:    "経済誌「ふくおか経済」2027年1月号に、代表・大木健人が掲載されました",
+    url:      "news_fukuoka_keizai_2027.html",
+    i18n: {
+      "zh-Hans": { title: "经济杂志《福冈经济》2027年1月号刊登了本公司代表大木健人的报道", url: "news_fukuoka_keizai_2027_en.html" },
+      "zh-Hant": { title: "經濟雜誌《福岡經濟》2027年1月號刊登了本公司代表大木健人的報導", url: "news_fukuoka_keizai_2027_en.html" },
+      "ko": { title: "경제지 《후쿠오카 경제》 2027년 1월호에 대표 오키 겐토가 소개되었습니다", url: "news_fukuoka_keizai_2027_en.html" }
+    }
+  },
+  {
+    date:     "2026.12.31",
+    category: "Event",
+    type:     "Announcement",
+    title:    "代表・大木健人が「採用ウルトラキャンプ2026 in 福岡」に登壇しました",
+    url:      "news_recruit_camp_2026.html"
+  },
   {
     date:     "2026.04.01",
     category: "Academia",

@@ -1,0 +1,28 @@
+# 旧URLから新URLへ（仲介ページの名称変更）
+/oki_realty /brokerage 301
+/oki_realty.html /brokerage 301
+/oki_realty_en /brokerage_en 301
+/oki_realty_en.html /brokerage_en 301
+
+# 事例は一覧ページ（projects）へまとめる
+/project_soho /projects 301
+/project_soho.html /projects 301
+/project_kumamoto /projects 301
+/project_kumamoto.html /projects 301
+/project_kumamoto_en /projects_en 301
+/project_kumamoto_en.html /projects_en 301
+/project_brooklyn /projects 301
+/project_brooklyn.html /projects 301
+/project_overground /projects 301
+/project_overground.html /projects 301
+/project_overground_en /projects_en 301
+/project_overground_en.html /projects_en 301
+
+# 掲載を終えたページ
+/project_artlounge /projects 302
+/project_artlounge.html /projects 302
+/artlounge_venue / 302
+/artlounge_venue.html / 302
+/news_artlounge /news 302
+/news_artlounge.html /news 302
+/artlounge_venue.pdf / 302
