@@ -42,14 +42,14 @@ void main(){
   float z=1./max(uv.y-K.y,.03);vec2 P=vec2((uv.x-.5)*A*z,z*1.35),s=vec2(0.);
   // 外観の水盤は、浅い角度から見た平らな面として扱う
   bool basin=K.w>.5;if(basin)P=vec2(sq.x-.535,(sq.y-.635)*3.4)*15.;
-  s+=(vec2(ns(P*3.+t*.16),ns(P*3.+31.-t*.14))-.5)*.2;
+  s+=(vec2(ns(P*3.+t*.2),ns(P*3.+31.-t*.17))-.5)*.42;
   for(int i=0;i<5;i++){float fi=float(i),c=t/7.5+fi*.2,n=floor(c),age=fract(c)*7.5;
    vec2 o=vec2(mix(1.25,2.7,h1(vec2(n,fi+1.))),mix(2.3,5.2,h1(vec2(fi+3.,n))));
    if(basin)o=vec2(mix(-1.4,1.3,h1(vec2(n,fi+1.))),mix(-1.2,1.2,h1(vec2(fi+3.,n))));
-   vec2 e=P-o;float r=length(e)+.001,w=r-age*.26;
-   s+=e/r*sin(w*34.)*exp(-w*w*34.)*exp(-age*.42)*smoothstep(0.,.35,age)*2.5*K.z;}
-  if(basin){d+=s*vec2(.0014,.0011)/MT.zw*m.g;hi+=s.y*.16*m.g;}
-  else{d+=s*vec2(.0045,.0125)*m.g*clamp(2.2/z,.35,1.15);hi+=s.y*.14*m.g;}
+   vec2 e=P-o;float r=length(e)+.001,w=r-age*.2;
+   s+=e/r*sin(w*34.)*exp(-w*w*34.)*exp(-age*.42)*smoothstep(0.,.35,age)*.7*K.z;}
+  if(basin){d+=s*vec2(.0014,.0011)/MT.zw*m.g;hi+=s.y*.09*m.g;}
+  else{d+=s*vec2(.0045,.0125)*m.g*clamp(2.2/z,.35,1.15);hi+=s.y*.08*m.g;}
  }
  vec3 col=texture2D(I,uv+d).rgb;
  if(K.w>.5&&m.g>.01){vec3 b=vec3(0.);for(int i=0;i<8;i++){float f=float(i)-3.5;b+=texture2D(I,uv+d+vec2(f*.0032,mod(f+.5,2.)*.0024-.0012)).rgb;}col=mix(col,b/8.,.72*m.g);}
