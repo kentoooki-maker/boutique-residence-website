@@ -64,7 +64,7 @@ window.makeForest = ctx => {
     // level=全体の音量、inside=室内の割合
     mix(level, inside, now) {
       const to = (p, v) => p.setTargetAtTime(v, now, .45);
-      to(master.gain, level * 1.3); to(birds.gain, 1 - inside * .62); to(air.gain, .05 - inside * .03);
+      to(master.gain, level * 2.6); to(birds.gain, 1 - inside * .62); to(air.gain, .05 - inside * .03);
       to(wall.frequency, 16000 - inside * 11500); to(water.gain, .012 + inside * .028); to(fire.gain, inside * .2);
     }
   };
@@ -92,7 +92,7 @@ const play = () => {
 };
 // まず自動で鳴らす。ブラウザーが止めた場合は、最初のクリック・タップ・キー操作で鳴り始める
 play(); show();
-for (const e of ['pointerup', 'touchend', 'keydown']) addEventListener(e, ev => { if (!button.contains(ev.target)) play(); }, { passive: true });
+for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, ev => { if (!button.contains(ev.target)) play(); }, { passive: true });
 button.addEventListener('click', () => {
   if (sounding()) { off = true; ctx.suspend(); } else { off = false; play(); }
   try { localStorage.setItem('brco-sound', off ? 'off' : 'on'); } catch {}
