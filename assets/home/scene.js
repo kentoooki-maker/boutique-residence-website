@@ -73,7 +73,7 @@ void main(){
 
 const bitmap = async src => createImageBitmap(await (await fetch(src)).blob());
 const shader = (gl, type, src) => {
-  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  const s = gl.createShader(type); gl.shaderSource(s, src.replace(/\/\/.*$/gm, '')); /* 日本語の注記は、古いSafariがGLSLとして受け付けない */ gl.compileShader(s);
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
   return s;
 };
