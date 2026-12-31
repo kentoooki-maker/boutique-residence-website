@@ -65,8 +65,8 @@ const SEASON = {
 ....#ooo#ooooo#ooo#....
 .....###.#####.###.....`,
   voice: 'assets/season/2027-sheep.mp3',
-  // 音のボタン。期間中は、森の鳥の声に羊の声が加わる
-  sound: { ja: '羊の声を出す', en: 'Hear the sheep', zh: '听听羊的叫声', tw: '聽聽羊的叫聲', ko: '양 울음소리 듣기' },
+  // 羊の声だけを出す・消すボタン。[出す, 消す]
+  sound: { ja: ['羊の声を出す', '羊の声を消す'], en: ['Sheep voice on', 'Mute the sheep'], zh: ['打开羊的叫声', '关闭羊的叫声'], tw: ['開啟羊的叫聲', '關閉羊的叫聲'], ko: ['양 울음소리 켜기', '양 울음소리 끄기'] },
   // コマの並び：24コマの歩き、6コマの正面への振り向き、10コマの頭を下げる動き、4コマの草をはむ動き、6コマのこちらを見る動き
   sheet: 'assets/season/2027-sheep.webp', cell: [440, 340], cols: 9, foot: [.445, .965], tall: .94, stride: .4,
   // photo=写真、x=歩く範囲、y=足もと、h=背の高さ（どれも写真の画素）、tint=場所の暗さ、water=水に映り込む高さ
@@ -164,23 +164,38 @@ const SEASON = {
     fetch(SEASON.voice).then(x => x.arrayBuffer()).then(x => new Promise((ok, no) => ctx.decodeAudioData(x, ok, no))).then(b => { buf = b; }).catch(() => { /* 読めないときは、鳥の声だけ */ });
     return {
       now(t) { next = t; }, // ボタンを押したら、すぐ鳴く
+      stop() { if (last) last.gain.setTargetAtTime(0, ctx.currentTime, .02); },
       fill(from, until) {
         if (!buf) return; next = Math.max(next, from);
         while (next < until) {
           if (last) { last.gain.setTargetAtTime(0, next, .02); } // 続けて押されたら、前の声を引っこめて鳴き直す
           const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
-          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = .11; last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
+          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = .05; last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
           setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: buf.duration })), Math.max(0, (next - ctx.currentTime) * 1000));
           next += r(14, 26);
         }
       }
     };
   };
+  const PILL = 'z-index:20;right:var(--pad);min-height:44px;padding:0 18px 0 14px;border:0;border-radius:22px;background:#0e1310b3;color:var(--fog);font:15px/1.3 var(--body);display:flex;align-items:center;gap:10px;cursor:pointer';
+  const pill = (name, face, css) => {
+    const b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.className = name;
+    if (face) b.append(paint(SEASON.face.split('\n'), 4)); b.append(t);
+    style(`.${name}{${PILL};${css}}.${name}:hover{background:#0e1310}.${name}:focus-visible{outline:2px solid #e8896a;outline-offset:3px}.${name} canvas{width:46px;image-rendering:pixelated}body:has(.nav details[open]) .${name}{visibility:hidden}`);
+    return b;
+  };
   const sound = () => {
-    const s = window.brcoSound, label = document.querySelector('.sound span'); if (!s || !label) return;
-    const was = label.textContent, key = lang();
-    label.textContent = SEASON.sound[key] || SEASON.sound.ja; s.add(window.brcoBleat);
-    made.push({ remove() { label.textContent = was; s.add(null); } });
+    const s = window.brcoSound, main = document.querySelector('.sound'); if (!s || !main) return;
+    const words = SEASON.sound[lang()] || SEASON.sound.en, b = pill('season-voice', true, 'position:fixed;top:136px');
+    let mute = false; try { mute = sessionStorage.getItem('brco-sheep') === 'off'; } catch (e) { /* 覚えられないだけ */ }
+    const show = () => { const on = s.on() && !mute; b.lastChild.textContent = words[on ? 1 : 0]; b.classList.toggle('mute', !on); b.setAttribute('aria-pressed', String(on)); };
+    style('.season-voice.mute canvas{opacity:.45}');
+    b.addEventListener('click', () => {
+      mute = s.on() && !mute; try { sessionStorage.setItem('brco-sheep', mute ? 'off' : 'on'); } catch (e) { /* 覚えられないだけ */ }
+      s.add(mute ? null : window.brcoBleat); if (!mute) s.start(); show();
+    });
+    addEventListener('brco-sound', show); main.after(b); show(); if (!mute) s.add(window.brcoBleat);
+    made.push(b, { remove() { s.add(null); } });
   };
 
   // --- パースの中を歩く ---
@@ -273,11 +288,8 @@ const SEASON = {
   // --- 海外の方が、日本のお正月を選んで見るためのボタン（トップページだけ） ---
   const invite = () => {
     const hero = document.querySelector('.out'); if (!hero || !SEASON.invite) return;
-    const b = document.createElement('button'), t = document.createElement('span'), on = chosen.on;
-    b.type = 'button'; b.className = 'season-invite'; t.textContent = (SEASON.invite[lang()] || SEASON.invite.en)[on ? 1 : 0];
-    if (!on) b.append(paint(SEASON.face.split('\n'), 4));
-    b.append(t); hero.append(b); made.push(b);
-    style('.season-invite{position:absolute;z-index:5;right:var(--pad);top:136px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0e1310b3;color:var(--fog);font:15px/1.3 var(--body);display:flex;align-items:center;gap:10px;cursor:pointer}.season-invite:hover{background:#0e1310}.season-invite:focus-visible{outline:2px solid #e8896a;outline-offset:3px}.season-invite canvas{width:46px;image-rendering:pixelated}body:has(.nav details[open]) .season-invite{visibility:hidden}');
+    const on = chosen.on, b = pill('season-invite', !on, `position:absolute;top:${on ? 192 : 136}px${on ? ';padding-left:18px' : ''}`);
+    b.lastChild.textContent = (SEASON.invite[lang()] || SEASON.invite.en)[on ? 1 : 0]; hero.append(b); made.push(b);
     b.addEventListener('click', () => { chosen.on = !on; location.reload(); });
   };
 
