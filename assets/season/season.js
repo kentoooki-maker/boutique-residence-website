@@ -261,7 +261,7 @@ p.pprrppppprrpp.p
   };
   const sound = () => {
     const s = window.brcoSound, main = document.querySelector('.sound'); if (!s || !main) return;
-    const words = SEASON.sound[lang()] || SEASON.sound.en, b = pill('season-voice', true, 'position:fixed;top:136px');
+    const words = SEASON.sound[lang()] || SEASON.sound.en, b = pill('season-voice', true, 'position:fixed;top:192px');
     let mute = false; try { mute = sessionStorage.getItem('brco-sheep') === 'off'; } catch (e) { /* 覚えられないだけ */ }
     const show = () => { const on = s.on() && !mute; b.lastChild.textContent = words[on ? 1 : 0]; b.classList.toggle('mute', !on); b.setAttribute('aria-pressed', String(on)); };
     style('.season-voice.mute canvas{opacity:.45}');
@@ -387,7 +387,7 @@ p.pprrppppprrpp.p
   // --- 海外の方が、日本のお正月を選んで見るためのボタン（トップページだけ） ---
   const invite = () => {
     const hero = document.querySelector('.out'); if (!hero || !SEASON.invite) return;
-    const on = chosen.on, b = pill('season-invite', !on, `position:absolute;top:${on ? 192 : 136}px${on ? ';padding-left:18px' : ''}`);
+    const on = chosen.on, b = pill('season-invite', !on, `position:absolute;top:${on ? 248 : 192}px${on ? ';padding-left:18px' : ''}`);
     b.lastChild.textContent = (SEASON.invite[lang()] || SEASON.invite.en)[on ? 1 : 0]; hero.append(b); made.push(b);
     b.addEventListener('click', () => { chosen.on = !on; location.reload(); });
   };
