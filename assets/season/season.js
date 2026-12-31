@@ -155,22 +155,23 @@ const SEASON = {
   };
 
   // --- 羊の声：録音は使わず、その場で合成する。のどの震えを、口の開き具合（m→e）に合わせて響かせる ---
-  const bleat = (ctx, f0, len, big) => {
+  // soft=やわらかさ（0〜1。高いほど、とげのない丸い声）、shiver=震えの深さ
+  const bleat = (ctx, f0, len, big, soft = .7, shiver = .5) => {
     const sr = ctx.sampleRate, n = Math.floor(sr * len), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
     // 響きの高さ：[閉じた口, 開いた口, 終わり]、幅、強さ
     const bands = [[[260, 640, 560], 90, 1], [[1050, 1780, 1620], 150, .62], [[2300, 2650, 2500], 220, .34], [[3300, 3600, 3500], 320, .12]].map(([f, w, a]) => ({ f: f.map(v => v * big), w: w * big, a, y1: 0, y2: 0 }));
     const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-    const wob = 7.6 + Math.random() * 1.6; let ph = 0, jit = 0, low = 0, prev = 0, peak = 0;
+    const wob = 6.6 + Math.random() * .8; let ph = 0, jit = 0, low2 = 0, low = 0, prev = 0, peak = 0;
     for (let i = 0; i < n; i++) {
       const t = i / sr, u = t / len, mouth = smooth((t - .09) / .11), fall = smooth((u - .55) / .45), shake = smooth((t - .16) / .18);
       const q = Math.sin(2 * Math.PI * wob * t);
       if (i % 64 === 0) jit += (Math.random() - .5) * .01 - jit * .12;
-      const f = f0 * (.9 + .14 * smooth(t / .2) - .2 * fall) * (1 + .045 * q * shake + jit);
+      const f = f0 * (.8 + .26 * smooth(u / .32) - .2 * smooth((u - .4) / .6)) * (1 + .05 * shiver * q * shake + jit * .5); // 「メ」で上がり「ェ〜」で下りる
       ph += f / sr; if (ph >= 1) ph -= 1;
       const g = ph < .5 ? .5 - .5 * Math.cos(Math.PI * ph / .5) : ph < .64 ? Math.cos(Math.PI / 2 * (ph - .5) / .14) : 0; // 声帯の息の流れ：ゆっくり開いて、すっと閉じる
-      const breath = (Math.random() * 2 - 1) * .012 * (.3 + g);
-      let x = g - prev + breath * .25; prev = g; low += (x - low) * .72; x = low;
-      const env = smooth(t / .05) * smooth((len - t) / (len * .3)) * (.45 + .55 * mouth) * (1 - (.24 + .22 * u) * shake * (.5 - .5 * q));
+      const breath = (Math.random() * 2 - 1) * .006 * (.3 + g);
+      let x = g - prev + breath * .25; prev = g; low += (x - low) * (.8 - .55 * soft); low2 += (low - low2) * (.9 - .5 * soft); x = low2;
+      const env = smooth(t / .05) * smooth((len - t) / (len * .3)) * (.45 + .55 * mouth) * (1 - (.4 + .3 * u) * shiver * shake * (.5 - .5 * q));
       let y = 0;
       for (const b of bands) {
         const c = b.f[0] + (b.f[1] - b.f[0]) * mouth + (b.f[2] - b.f[1]) * fall, k = Math.exp(-Math.PI * b.w / sr);
@@ -183,9 +184,9 @@ const SEASON = {
   };
   window.brcoBleat = (ctx, out) => {
     let next = 0;
-    const say = (t, f0, len, big, vol, pan) => {
+    const say = (t, f0, len, big, vol, pan, soft, shiver) => {
       const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
-      s.buffer = bleat(ctx, f0, len, big); g.gain.value = vol; p.pan.value = pan; s.connect(g); g.connect(p); p.connect(out); s.start(t);
+      s.buffer = bleat(ctx, f0, len, big, soft, shiver); g.gain.value = vol; p.pan.value = pan; s.connect(g); g.connect(p); p.connect(out); s.start(t);
       setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: len })), Math.max(0, (t - ctx.currentTime) * 1000));
     };
     const r = (a, b) => a + Math.random() * (b - a);
@@ -194,9 +195,9 @@ const SEASON = {
       fill(from, until) {
         next = Math.max(next, from);
         while (next < until) {
-          const len = r(.95, 1.2), pan = r(-.35, .35);
-          say(next, r(205, 235), len, 1, .075, pan);
-          if (Math.random() < .55) say(next + len + r(.35, .7), r(370, 420), r(.55, .75), 1.22, .05, -pan); // 子羊が返事をする
+          const len = r(.72, .88), pan = r(-.35, .35);
+          say(next, r(400, 440), len, 1.28, .075, pan, .7, .5);
+          if (Math.random() < .55) say(next + len + r(.3, .55), r(520, 580), r(.4, .52), 1.42, .05, -pan, .85, .4); // 子羊が返事をする
           next += r(14, 26);
         }
       }
