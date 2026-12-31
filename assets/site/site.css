@@ -207,3 +207,5 @@ body.br{background:var(--ground);color:var(--ink);font:400 16px/1.9 var(--body);
 .br .text-gold[class*=text-xl]{color:var(--soft)}
 .br section .grid>div>h2{font-size:clamp(22px,2.3vw,36px);margin-top:10px;margin-bottom:16px}
 .br>p,.br>div>p.text-center,.br aside+p,.br aside+div{text-align:left!important;padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+.br .br-hero p.big{font-family:var(--jp);word-break:auto-phrase;text-wrap:balance}.br .br-hero h1.label{font:400 clamp(15px,1.15vw,18px)/1.6 var(--body);letter-spacing:0}
+.br .br-hero p.big:lang(en){font-weight:500}

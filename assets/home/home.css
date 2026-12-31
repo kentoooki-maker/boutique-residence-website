@@ -107,4 +107,4 @@ header{height:300vh;view-timeline:--walk block}
 :root[lang=zh-Hans]{--jp:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--body:"Hanken Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 :root[lang^=zh-Hant]{--jp:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--body:"Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 :root[lang=ko]{--jp:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Hanken Grotesk","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}:root[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
-.hny{font:500 clamp(24px,3.1vw,52px)/1.1 var(--en);letter-spacing:-.025em;margin-bottom:clamp(10px,1.2vw,20px)}.hny[hidden]{display:none}
+.hny{font:600 clamp(32px,5.2vw,92px)/1.1 var(--en);letter-spacing:-.025em;margin-bottom:clamp(10px,1.2vw,20px)}.hny[hidden]{display:none}
