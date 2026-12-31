@@ -11,8 +11,10 @@
     if (e.key === 'Escape') document.querySelectorAll('.nav details[open]').forEach((d) => { d.open = false; });
   });
   // news-data.js の先頭が新しくなったら、入口の1行を差し替える
+  // 配信側が .html を外すので、ページ名だけで比べる
+  const page = (u) => u.split('/').pop().replace(/\.html$/, '');
   const strip = document.getElementById('news-strip');
-  if (typeof BR_NEWS !== 'undefined' && BR_NEWS.length && strip && strip.getAttribute('href') !== BR_NEWS[0].url) {
+  if (typeof BR_NEWS !== 'undefined' && BR_NEWS.length && strip && page(strip.getAttribute('href')) !== page(BR_NEWS[0].url)) {
     strip.href = BR_NEWS[0].url; strip.textContent = BR_NEWS[0].title;
   }
 })();
