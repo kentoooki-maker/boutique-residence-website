@@ -73,18 +73,25 @@ const play = () => {
   if (ctx.state !== 'running') ctx.resume().then(() => { show(); tick(); }).catch(() => {});
 };
 // 季節の声を足す・外す（assets/season/season.js）
-const start = () => { off = false; if (voice) voice.now(ctx.currentTime + .1); play(); try { localStorage.setItem('brco-sound', 'on'); } catch {} show(); };
+// 音のボタンを自分で押した方には、iPhoneの消音モードでも鳴らす（自動で鳴る音は、消音モードに従う）
+const asked = () => { try { navigator.audioSession.type = 'playback'; } catch {} };
+const start = () => { asked(); off = false; if (voice) voice.now(ctx.currentTime + .1); play(); try { localStorage.setItem('brco-sound', 'on'); } catch {} show(); };
 window.brcoSound = { add(make) { if (voice && voice.stop) voice.stop(); extra = make; voice = null; tick(); }, on: () => !!sounding(), start };
 const own = ev => ev.target.closest && ev.target.closest('.sound,.season-voice'); // 音のボタン自身
 // まず自動で鳴らす。ブラウザーが止めた場合は、最初のクリック・タップ・キー操作で鳴り始める
 play(); show();
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, ev => { if (!own(ev)) play(); }, { passive: true });
 button.addEventListener('click', () => {
-  if (sounding()) { off = true; ctx.suspend(); } else { off = false; if (voice) voice.now(ctx.currentTime + .3); play(); }
+  if (sounding()) { off = true; ctx.suspend(); } else { off = false; asked(); if (voice) voice.now(ctx.currentTime + .3); play(); }
   try { localStorage.setItem('brco-sound', off ? 'off' : 'on'); } catch {}
   show();
 });
 // 季節の声があるときは、画面を押すたびに鳴く（音を消しているときは鳴かない）
-addEventListener('click', ev => { if (off || !voice || own(ev)) return; voice.now(ctx.currentTime); if (sounding()) voice.fill(ctx.currentTime, ctx.currentTime + .01); }, { passive: true });
+const call = ev => { if (off || !voice || own(ev)) return; voice.now(ctx.currentTime); if (sounding()) voice.fill(ctx.currentTime, ctx.currentTime + .01); };
+// iPhoneでは写真や余白をタップしても click が届かないので、指を離したときにも見る。スクロールや長押しは数えない
+let down = null, tapped = 0;
+addEventListener('touchstart', ev => { const t = ev.touches[0]; down = ev.touches.length === 1 ? [t.clientX, t.clientY, Date.now()] : null; }, { passive: true });
+addEventListener('touchend', ev => { const t = ev.changedTouches[0]; if (down && Math.hypot(t.clientX - down[0], t.clientY - down[1]) < 10 && Date.now() - down[2] < 500) { tapped = Date.now(); call(ev); } down = null; }, { passive: true });
+addEventListener('click', ev => { if (Date.now() - tapped > 800) call(ev); }, { passive: true });
 document.addEventListener('visibilitychange', () => { if (ctx && !off) document.hidden ? ctx.suspend() : ctx.resume().catch(() => {}); });
 })();

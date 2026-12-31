@@ -6,7 +6,7 @@ const SEASON = {
   countries: ['JP'], zones: ['Asia/Tokyo'], // zones は国が分からないときに端末の時間帯で見分けるため
   // ほかの国の方には小さなボタンを出し、選んだ方にだけ同じものを見せる。[見る, 元に戻す]
   invite: { ja: ['日本のお正月を見る', 'いつもの画面に戻す'], en: ['See Japan’s New Year', 'Back to the usual view'], zh: ['看看日本的新年', '恢复平常的画面'], tw: ['看看日本的新年', '恢復平常的畫面'], ko: ['일본의 새해 보기', '원래 화면으로'] },
-  // ひとこと。words は greetFrom を過ぎてから出る。それまでは絵だけ
+  // ひとこと。words は greetFrom を過ぎてから出る。それまでは絵だけ。トップページの羊の横と、全ページのロゴの飾りの隣に出る
   words: 'Happy New Year!!', greetFrom: '2027-01-01T00:00:00+09:00',
   // ドット絵。#=黒 o=白 .=透明。blink はまばたきのときに差し替える行
   face: `.....###.#####.###.....
@@ -120,9 +120,10 @@ p.pprrppppprrpp.p
   const here = async () => {
     if (abroad) return false;
     if (preview) return true;
+    try { const v = sessionStorage.getItem('brco-here'); if (v) return v === SEASON.countries.join() + '1'; } catch (e) { /* 毎回聞く */ } // ページを移るたびに飾りが遅れて出ないよう、答えを覚えておく
     try {
       const r = await fetch('/region?in=' + SEASON.countries.join(','), { signal: AbortSignal.timeout(4000) });
-      const v = (await r.json()).in; if (typeof v === 'boolean') return v;
+      const v = (await r.json()).in; if (typeof v === 'boolean') { try { sessionStorage.setItem('brco-here', SEASON.countries.join() + (v ? 1 : 0)); } catch (e) { /* 毎回聞く */ } return v; }
     } catch (e) { /* 判断できないときは端末の時間帯で見る */ }
     try { return SEASON.zones.includes(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; }
   };
@@ -145,6 +146,15 @@ p.pprrppppprrpp.p
     style(`html,body{${cur(SEASON.pointer, 'auto')}}a,a *,button,button *,summary,summary *,label,select,[role=button],input:is([type=checkbox],[type=radio],[type=submit]){${cur(SEASON.over, 'pointer')}}`);
   };
 
+  const FONT = { // 高さ7、下に出る字は9
+    H: '#...#|#...#|#...#|#####|#...#|#...#|#...#', N: '#...#|##..#|#.#.#|#.#.#|#..##|#...#|#...#', Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..',
+    a: '....|....|.##.|...#|.###|#..#|.###', p: '....|....|###.|#..#|#..#|#..#|###.|#...|#...', y: '....|....|#..#|#..#|#..#|#..#|.###|...#|.##.', e: '....|....|.##.|#..#|####|#...|.###',
+    w: '.....|.....|#...#|#...#|#.#.#|#.#.#|.#.#.', r: '...|...|#.#|##.|#..|#..|#..', '.': '.|.|.|.|.|.|#', '!': '#|#|#|#|#|.|#', ' ': '..',
+  };
+  // 言葉をドットの字に。[字の形, 置く位置, 全体の幅]
+  const letters = words => { const glyphs = [...words].map(ch => (FONT[ch] || FONT[' ']).split('|')); let w = 0; const at = glyphs.map(g => { const x = w; w += g[0].length + 1; return x; }); return [glyphs, at, w]; };
+  const due = () => preview || Date.now() >= Date.parse(SEASON.greetFrom);
+
   // --- ロゴの両脇の飾り（全ページ） ---
   const gate = () => {
     const logo = document.querySelector('nav .logo'); if (!logo || !SEASON.gate) return;
@@ -152,14 +162,20 @@ p.pprrppppprrpp.p
     pair.forEach(c => { c.className = 'season-gate'; c.setAttribute('aria-hidden', 'true'); }); logo.prepend(pair[0]); logo.append(pair[1]); made.push(...pair);
     // 1ドットは、広い画面で2、スマホで1.5（狭い機種は1）
     style('nav .logo{display:flex;align-items:center;gap:9px}.season-gate{width:34px;height:44px;flex:none;image-rendering:pixelated}@media(max-width:820px){nav .logo{gap:6px}.season-gate{width:25.5px;height:33px}}@media(max-width:389px){nav .logo{gap:5px}.season-gate{width:17px;height:22px}}');
+    if (!SEASON.words) return;
+    // 飾りの隣のひとこと。字の高さはロゴの字とそろえ、色もロゴに合わせる。横に入らない画面では、ロゴの下に置く
+    const [glyphs, at, w] = letters(SEASON.words), sign = Object.assign(document.createElement('canvas'), { width: w * 4, height: 36 }), t = document.createElement('span'), nav = logo.parentElement;
+    glyphs.forEach((g, i) => paint(g, 4, { x: at[i], canvas: sign })); t.className = 'season-words'; t.setAttribute('aria-hidden', 'true');
+    const size = () => {
+      const d = devicePixelRatio || 1, dot = u => { u = Math.max(1, u) / d; t.style.width = w * u + 'px'; t.style.height = 9 * u + 'px'; }; t.classList.remove('under'); dot(Math.round(parseFloat(getComputedStyle(logo).fontSize) / 10 * d));
+      const next = [...nav.children].find(e => e !== logo && e.offsetWidth); t.classList.toggle('under', nav.scrollWidth > nav.clientWidth || (!!next && next.getBoundingClientRect().left - t.getBoundingClientRect().right < 14)); if (t.classList.contains('under')) dot(Math.floor(logo.offsetWidth / w * d)); // 下に置くときは、ロゴと飾りの幅に収める
+    };
+    style(`nav .logo{position:relative}.season-words{flex:none;margin:4px 0 0 5px;background:currentColor;-webkit-mask:url(${sign.toDataURL()}) 0 0/100% 100% no-repeat;mask:url(${sign.toDataURL()}) 0 0/100% 100% no-repeat;image-rendering:pixelated}.season-words.under{position:absolute;left:0;top:calc(100% + 6px);margin:0}`);
+    addEventListener('resize', () => { if (t.isConnected) size(); });
+    const put = () => { if (over) return; if (due()) { logo.append(t); made.push(t); size(); } else setTimeout(put, 1000); }; put();
   };
 
   // --- ひとこと：小さなドット絵が、少し間をおいてから話しかける ---
-  const FONT = { // 高さ7、下に出る字は9
-    H: '#...#|#...#|#...#|#####|#...#|#...#|#...#', N: '#...#|##..#|#.#.#|#.#.#|#..##|#...#|#...#', Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..',
-    a: '....|....|.##.|...#|.###|#..#|.###', p: '....|....|###.|#..#|#..#|#..#|###.|#...|#...', y: '....|....|#..#|#..#|#..#|#..#|.###|...#|.##.', e: '....|....|.##.|#..#|####|#...|.###',
-    w: '.....|.....|#...#|#...#|#.#.#|#.#.#|.#.#.', r: '...|...|#.#|##.|#..|#..|#..', '.': '.|.|.|.|.|.|#', '!': '#|#|#|#|#|.|#', ' ': '..',
-  };
   const greet = () => {
     const title = document.querySelector('.out .title'), h1 = title && title.querySelector('h1'); if (!h1 || !SEASON.face) return;
     const row = document.createElement('div'), face = SEASON.face.split('\n'), shut = face.map((r, i) => SEASON.blink[i] || r), open = face.map((r, i) => SEASON.call[i] || r), U = 4; row.className = 'season';
@@ -175,7 +191,7 @@ p.pprrppppprrpp.p
     const nod = () => { if (c.animate) c.animate([{ transform: 'none' }, { transform: 'translateY(calc(var(--u)*2))' }, { transform: 'none' }], { duration: 460, easing: 'steps(3)' }); };
     if (!still) (async () => { while (!over) { await wait(2600 + Math.random() * 3800); if (document.hidden) continue; await blink(); if (Math.random() < .3) { await wait(130); await blink(); } } })();
     const say = async () => {
-      const glyphs = [...SEASON.words].map(ch => (FONT[ch] || FONT[' ']).split('|')); let w = 0; const at = glyphs.map(g => { const x = w; w += g[0].length + 1; return x; });
+      const [glyphs, at, w] = letters(SEASON.words);
       const t = Object.assign(document.createElement('canvas'), { width: (w + 3) * U, height: 9 * U }), g = t.getContext('2d'); t.style.width = `calc(var(--u)*${w + 3})`; t.setAttribute('role', 'img'); t.setAttribute('aria-label', SEASON.words); row.append(t);
       const put = i => paint(glyphs[i], U, { ink: PAPER, x: at[i], canvas: t });
       if (still) return glyphs.forEach((_, i) => put(i));
@@ -185,7 +201,6 @@ p.pprrppppprrpp.p
       for (let i = 0; i < 5; i++) { caret(w, i % 2 === 1); await wait(420); } caret(w, false);
       await blink(); nod();
     };
-    const due = () => preview || Date.now() >= Date.parse(SEASON.greetFrom);
     const soon = () => { if (over) return; if (due()) say(); else setTimeout(soon, 1000); }; // 開いたまま0時を迎えたら、その場で話しかける
     setTimeout(soon, still ? 0 : 900);
   };
@@ -203,7 +218,7 @@ p.pprrppppprrpp.p
         while (next < until) {
           if (last) { last.gain.setTargetAtTime(0, next, .02); } // 続けて押されたら、前の声を引っこめて鳴き直す
           const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
-          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = .05; last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
+          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = matchMedia('(pointer:coarse)').matches ? .11 : .05; /* スマホの小さなスピーカーでは、同じ音量だと聞こえない */ last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
           setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: buf.duration })), Math.max(0, (next - ctx.currentTime) * 1000));
           next += r(14, 26);
         }
