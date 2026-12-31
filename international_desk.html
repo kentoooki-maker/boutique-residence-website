@@ -793,6 +793,7 @@
                 <!-- Netlify Form -->
                 <form id="intl-desk-form-jp" name="international-desk-jp" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6 fade-in-up">
                     <input type="hidden" name="form-name" value="international-desk-jp">
+                    <input type="hidden" name="ref" value="">
                     <p class="hidden"><label>記入しないでください: <input name="bot-field"></label></p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -876,6 +877,7 @@
             </div>
         </section>
 
+        <script src="form-copy.js"></script>
         <script>
         (function() {
             var form = document.getElementById('intl-desk-form-jp');
@@ -886,7 +888,9 @@
                 var btn = form.querySelector('button[type="submit"]');
                 if (btn.disabled) return; // 二重送信を防ぐ
                 btn.disabled = true;
+                if (window.brcoFormRef) { window.brcoFormRef(form); }
                 var data = new FormData(form);
+                if (window.brcoFormCopy) { window.brcoFormCopy(data); } // 控え（失敗しても受付は続ける）
                 fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
                     .then(function(res) {
                         if (!res.ok) { throw new Error('form error ' + res.status); }
