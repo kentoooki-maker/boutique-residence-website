@@ -39,8 +39,8 @@ An English-language desk for property in Fukuoka and Tokyo: pre-arrival consulta
 - [福岡 / Fukuoka](https://boutiqueresidenceandco.com/fukuoka): 福岡の国際金融誘致と外資集積、法人拠点開設支援、東京⇄福岡の二拠点対応
 - [Fukuoka (English)](https://boutiqueresidenceandco.com/fukuoka_en)
 - [International Desk (English)](https://boutiqueresidenceandco.com/international_desk_en)
-- [大木不動産 / OKI Realty](https://boutiqueresidenceandco.com/oki_realty): 仲介事業・募集条件・取引態様
-- [OKI Realty (English)](https://boutiqueresidenceandco.com/oki_realty_en)
+- [不動産仲介サービス](https://boutiqueresidenceandco.com/brokerage): 仲介事業・募集条件・取引態様
+- [Real Estate Brokerage (English)](https://boutiqueresidenceandco.com/brokerage_en)
 - [会社概要 / Company](https://boutiqueresidenceandco.com/representative): 会社情報・代表略歴
 - [物件を買う前のご相談](https://boutiqueresidenceandco.com/property_advisory): 使い方の見通しから物件探し・仲介まで
 - [Pre-purchase planning (English)](https://boutiqueresidenceandco.com/property_advisory_en)
