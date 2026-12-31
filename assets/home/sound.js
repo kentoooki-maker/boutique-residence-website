@@ -82,5 +82,7 @@ button.addEventListener('click', () => {
   try { localStorage.setItem('brco-sound', off ? 'off' : 'on'); } catch {}
   show();
 });
+// 季節の声があるときは、画面を押すたびに鳴く（音を消しているときは鳴かない）
+addEventListener('click', ev => { if (off || !voice || button.contains(ev.target)) return; voice.now(ctx.currentTime); if (sounding()) voice.fill(ctx.currentTime, ctx.currentTime + .01); }, { passive: true });
 document.addEventListener('visibilitychange', () => { if (ctx && !off) document.hidden ? ctx.suspend() : ctx.resume().catch(() => {}); });
 })();

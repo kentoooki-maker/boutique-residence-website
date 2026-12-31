@@ -64,6 +64,7 @@ const SEASON = {
 ...#ooooooooooooooo#...
 ....#ooo#ooooo#ooo#....
 .....###.#####.###.....`,
+  voice: 'assets/season/2027-sheep.mp3',
   // 音のボタン。期間中は、森の鳥の声に羊の声が加わる
   sound: { ja: '羊の声を出す', en: 'Hear the sheep', zh: '听听羊的叫声', tw: '聽聽羊的叫聲', ko: '양 울음소리 듣기' },
   // コマの並び：24コマの歩き、6コマの正面への振り向き、10コマの頭を下げる動き、4コマの草をはむ動き、6コマのこちらを見る動き
@@ -115,6 +116,8 @@ const SEASON = {
   const pointer = () => {
     if (!SEASON.pointer || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     const cur = (art, base) => { const r = art.split('\n'), one = paint(r, 2).toDataURL(), two = paint(r, 4).toDataURL(), at = SEASON.point.map(v => v * 2 + 1).join(' '); return `cursor:url(${one}) ${at},${base}!important;cursor:-webkit-image-set(url(${one}) 1x,url(${two}) 2x) ${at},${base}!important;cursor:image-set(url(${one}) 1x,url(${two}) 2x) ${at},${base}!important`; };
+    style(`html.season-call *{${cur(SEASON.over, 'auto')}}`); // 鳴いているあいだは、ポインターの羊も口を開ける
+    let shut = 0; addEventListener('brco-call', e => { document.documentElement.classList.add('season-call'); clearTimeout(shut); shut = setTimeout(() => document.documentElement.classList.remove('season-call'), e.detail * 800); });
     style(`html,body{${cur(SEASON.pointer, 'auto')}}a,a *,button,button *,summary,summary *,label,select,[role=button],input:is([type=checkbox],[type=radio],[type=submit]){${cur(SEASON.over, 'pointer')}}`);
   };
 
@@ -154,50 +157,20 @@ const SEASON = {
     setTimeout(soon, still ? 0 : 900);
   };
 
-  // --- 羊の声：録音は使わず、その場で合成する。のどの震えを、口の開き具合（m→e）に合わせて響かせる ---
-  // soft=やわらかさ（0〜1。高いほど、とげのない丸い声）、shiver=震えの深さ
-  const bleat = (ctx, f0, len, big, soft = .7, shiver = .5) => {
-    const sr = ctx.sampleRate, n = Math.floor(sr * len), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
-    // 響きの高さ：[閉じた口, 開いた口, 終わり]、幅、強さ
-    const bands = [[[260, 640, 560], 90, 1], [[1050, 1780, 1620], 150, .62], [[2300, 2650, 2500], 220, .34], [[3300, 3600, 3500], 320, .12]].map(([f, w, a]) => ({ f: f.map(v => v * big), w: w * big, a, y1: 0, y2: 0 }));
-    const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-    const wob = 6.6 + Math.random() * .8; let ph = 0, jit = 0, low2 = 0, low = 0, prev = 0, peak = 0;
-    for (let i = 0; i < n; i++) {
-      const t = i / sr, u = t / len, mouth = smooth((t - .09) / .11), fall = smooth((u - .55) / .45), shake = smooth((t - .16) / .18);
-      const q = Math.sin(2 * Math.PI * wob * t);
-      if (i % 64 === 0) jit += (Math.random() - .5) * .01 - jit * .12;
-      const f = f0 * (.8 + .26 * smooth(u / .32) - .2 * smooth((u - .4) / .6)) * (1 + .05 * shiver * q * shake + jit * .5); // 「メ」で上がり「ェ〜」で下りる
-      ph += f / sr; if (ph >= 1) ph -= 1;
-      const g = ph < .5 ? .5 - .5 * Math.cos(Math.PI * ph / .5) : ph < .64 ? Math.cos(Math.PI / 2 * (ph - .5) / .14) : 0; // 声帯の息の流れ：ゆっくり開いて、すっと閉じる
-      const breath = (Math.random() * 2 - 1) * .006 * (.3 + g);
-      let x = g - prev + breath * .25; prev = g; low += (x - low) * (.8 - .55 * soft); low2 += (low - low2) * (.9 - .5 * soft); x = low2;
-      const env = smooth(t / .05) * smooth((len - t) / (len * .3)) * (.45 + .55 * mouth) * (1 - (.4 + .3 * u) * shiver * shake * (.5 - .5 * q));
-      let y = 0;
-      for (const b of bands) {
-        const c = b.f[0] + (b.f[1] - b.f[0]) * mouth + (b.f[2] - b.f[1]) * fall, k = Math.exp(-Math.PI * b.w / sr);
-        const o = x * (1 - k) + 2 * k * Math.cos(2 * Math.PI * c / sr) * b.y1 - k * k * b.y2; b.y2 = b.y1; b.y1 = o; y += o * b.a * c / 640 * (b === bands[0] ? 1 : .25 + .75 * mouth);
-      }
-      d[i] = y * env; peak = Math.max(peak, Math.abs(d[i]));
-    }
-    for (let i = 0; i < n; i++) d[i] /= peak;
-    return buf;
-  };
+  // --- 羊の声：録音のひと鳴きを、間をあけて鳴らす ---
+  // 録音は「Sheep bleating」zachrau（freesound.org、383144、CC0）の、最初のひと鳴き
   window.brcoBleat = (ctx, out) => {
-    let next = 0;
-    const say = (t, f0, len, big, vol, pan, soft, shiver) => {
-      const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
-      s.buffer = bleat(ctx, f0, len, big, soft, shiver); g.gain.value = vol; p.pan.value = pan; s.connect(g); g.connect(p); p.connect(out); s.start(t);
-      setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: len })), Math.max(0, (t - ctx.currentTime) * 1000));
-    };
-    const r = (a, b) => a + Math.random() * (b - a);
+    let next = 0, buf = null, last = null; const r = (a, b) => a + Math.random() * (b - a);
+    fetch(SEASON.voice).then(x => x.arrayBuffer()).then(x => new Promise((ok, no) => ctx.decodeAudioData(x, ok, no))).then(b => { buf = b; }).catch(() => { /* 読めないときは、鳥の声だけ */ });
     return {
       now(t) { next = t; }, // ボタンを押したら、すぐ鳴く
       fill(from, until) {
-        next = Math.max(next, from);
+        if (!buf) return; next = Math.max(next, from);
         while (next < until) {
-          const len = r(.72, .88), pan = r(-.35, .35);
-          say(next, r(400, 440), len, 1.28, .075, pan, .7, .5);
-          if (Math.random() < .55) say(next + len + r(.3, .55), r(520, 580), r(.4, .52), 1.42, .05, -pan, .85, .4); // 子羊が返事をする
+          if (last) { last.gain.setTargetAtTime(0, next, .02); } // 続けて押されたら、前の声を引っこめて鳴き直す
+          const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
+          s.buffer = buf; s.playbackRate.value = r(.97, 1.04); g.gain.value = .11; last = g; p.pan.value = r(-.35, .35); s.connect(g); g.connect(p); p.connect(out); s.start(next);
+          setTimeout(() => dispatchEvent(new CustomEvent('brco-call', { detail: buf.duration })), Math.max(0, (next - ctx.currentTime) * 1000));
           next += r(14, 26);
         }
       }
