@@ -48,6 +48,8 @@ An English-language desk for property in Fukuoka and Tokyo: pre-arrival consulta
 - [Pre-purchase planning (English)](https://boutiqueresidenceandco.com/property_advisory_en)
 - [福岡でホテルにする物件を買う前に、整理したい5つのこと](https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka)
 - [Buying a property for a hotel in Fukuoka: five questions](https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka_en)
+- [プロジェクト一覧](https://boutiqueresidenceandco.com/projects): 完成した事例、計画中のプロジェクト、提案・構想を段階別に掲載
+- [Our projects (English)](https://boutiqueresidenceandco.com/projects_en)
 - [Mission & Value](https://boutiqueresidenceandco.com/mission): Elevate Every Street / A Refined Japan
 - [News](https://boutiqueresidenceandco.com/news): プレスリリース・お知らせ
 - [Sitemap](https://boutiqueresidenceandco.com/sitemap.xml)

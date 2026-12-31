@@ -293,10 +293,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/international_desk"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/artlounge_venue</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://boutiqueresidenceandco.com/guide_hotel_property_fukuoka</loc>
     <lastmod>2027-01-04</lastmod>
     <priority>0.7</priority>
@@ -380,10 +376,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/news"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/news_artlounge</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://boutiqueresidenceandco.com/news_becat</loc>
     <priority>0.7</priority>
   </url>
@@ -442,10 +434,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/privacy"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/project_artlounge</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://boutiqueresidenceandco.com/project_brf</loc>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_brf"/>
@@ -458,10 +446,6 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_brf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_brf_en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_brf"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/project_brooklyn</loc>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/project_houseo</loc>
@@ -478,36 +462,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_houseo"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/project_kumamoto</loc>
+    <loc>https://boutiqueresidenceandco.com/projects</loc>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_kumamoto_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/projects_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/projects"/>
   </url>
   <url>
-    <loc>https://boutiqueresidenceandco.com/project_kumamoto_en</loc>
+    <loc>https://boutiqueresidenceandco.com/projects_en</loc>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_kumamoto_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_kumamoto"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/project_overground</loc>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_overground"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_overground_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_overground"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/project_overground_en</loc>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/project_overground"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/project_overground_en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/project_overground"/>
-  </url>
-  <url>
-    <loc>https://boutiqueresidenceandco.com/project_soho</loc>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://boutiqueresidenceandco.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://boutiqueresidenceandco.com/projects_en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://boutiqueresidenceandco.com/projects"/>
   </url>
   <url>
     <loc>https://boutiqueresidenceandco.com/representative</loc>
